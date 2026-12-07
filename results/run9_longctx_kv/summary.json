@@ -1,0 +1,430 @@
+{
+ "baseline_ppl": {
+  "nll": 0.0,
+  "ppl": 1.0,
+  "n_tokens": 0,
+  "n_docs": 0
+ },
+ "results": [
+  {
+   "config": "baseline",
+   "compression_x": 1.0,
+   "bytes_per_tok": 20480,
+   "nll": 0.0,
+   "delta_nll": 0.0,
+   "ppl": 1.0,
+   "ppl_ratio": 1.0,
+   "coherence": 8.83,
+   "overall_acc": 0.8857,
+   "math": {
+    "acc": 0.92,
+    "n_ok": "46/50"
+   },
+   "code": {
+    "acc": 0.5,
+    "n_ok": "10/20"
+   },
+   "trivia": {
+    "acc": 0.92,
+    "n_ok": "23/25"
+   },
+   "niah_2k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   },
+   "niah_4k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   },
+   "niah_6k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   }
+  },
+  {
+   "config": "kv_quant_int8_2x",
+   "compression_x": 2.0,
+   "bytes_per_tok": 10240,
+   "nll": 0.0,
+   "delta_nll": 0.0,
+   "ppl": 1.0,
+   "ppl_ratio": 1.0,
+   "coherence": 8.85,
+   "overall_acc": 0.9,
+   "math": {
+    "acc": 0.92,
+    "n_ok": "46/50"
+   },
+   "code": {
+    "acc": 0.6,
+    "n_ok": "12/20"
+   },
+   "trivia": {
+    "acc": 0.92,
+    "n_ok": "23/25"
+   },
+   "niah_2k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   },
+   "niah_4k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   },
+   "niah_6k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   }
+  },
+  {
+   "config": "kv_quant_int4_4x",
+   "compression_x": 4.0,
+   "bytes_per_tok": 5120,
+   "nll": 0.0,
+   "delta_nll": 0.0,
+   "ppl": 1.0,
+   "ppl_ratio": 1.0,
+   "coherence": 8.77,
+   "overall_acc": 0.9,
+   "math": {
+    "acc": 0.94,
+    "n_ok": "47/50"
+   },
+   "code": {
+    "acc": 0.55,
+    "n_ok": "11/20"
+   },
+   "trivia": {
+    "acc": 0.92,
+    "n_ok": "23/25"
+   },
+   "niah_2k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   },
+   "niah_4k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   },
+   "niah_6k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   }
+  },
+  {
+   "config": "kv_share_4keep_2.5x",
+   "compression_x": 2.5,
+   "bytes_per_tok": 8192,
+   "nll": 0.0,
+   "delta_nll": 0.0,
+   "ppl": 1.0,
+   "ppl_ratio": 1.0,
+   "coherence": 8.78,
+   "overall_acc": 0.8643,
+   "math": {
+    "acc": 0.88,
+    "n_ok": "44/50"
+   },
+   "code": {
+    "acc": 0.45,
+    "n_ok": "9/20"
+   },
+   "trivia": {
+    "acc": 0.92,
+    "n_ok": "23/25"
+   },
+   "niah_2k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   },
+   "niah_4k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   },
+   "niah_6k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   }
+  },
+  {
+   "config": "xmla_5keep_4x",
+   "compression_x": 4.0,
+   "bytes_per_tok": 5120,
+   "nll": 0.0,
+   "delta_nll": 0.0,
+   "ppl": 1.0,
+   "ppl_ratio": 1.0,
+   "coherence": 8.64,
+   "overall_acc": 0.8286,
+   "math": {
+    "acc": 0.84,
+    "n_ok": "42/50"
+   },
+   "code": {
+    "acc": 0.35,
+    "n_ok": "7/20"
+   },
+   "trivia": {
+    "acc": 0.92,
+    "n_ok": "23/25"
+   },
+   "niah_2k": {
+    "acc": 0.9333,
+    "n_ok": "14/15"
+   },
+   "niah_4k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   },
+   "niah_6k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   }
+  },
+  {
+   "config": "xmla_4keep_5x",
+   "compression_x": 5.0,
+   "bytes_per_tok": 4096,
+   "nll": 0.0,
+   "delta_nll": 0.0,
+   "ppl": 1.0,
+   "ppl_ratio": 1.0,
+   "coherence": 8.63,
+   "overall_acc": 0.8071,
+   "math": {
+    "acc": 0.88,
+    "n_ok": "44/50"
+   },
+   "code": {
+    "acc": 0.45,
+    "n_ok": "9/20"
+   },
+   "trivia": {
+    "acc": 0.92,
+    "n_ok": "23/25"
+   },
+   "niah_2k": {
+    "acc": 0.8667,
+    "n_ok": "13/15"
+   },
+   "niah_4k": {
+    "acc": 0.7333,
+    "n_ok": "11/15"
+   },
+   "niah_6k": {
+    "acc": 0.8667,
+    "n_ok": "13/15"
+   }
+  },
+  {
+   "config": "xmla_5keep_5.3x_vh",
+   "compression_x": 5.33,
+   "bytes_per_tok": 3840,
+   "nll": 0.0,
+   "delta_nll": 0.0,
+   "ppl": 1.0,
+   "ppl_ratio": 1.0,
+   "coherence": 8.65,
+   "overall_acc": 0.8143,
+   "math": {
+    "acc": 0.8,
+    "n_ok": "40/50"
+   },
+   "code": {
+    "acc": 0.4,
+    "n_ok": "8/20"
+   },
+   "trivia": {
+    "acc": 0.92,
+    "n_ok": "23/25"
+   },
+   "niah_2k": {
+    "acc": 0.8667,
+    "n_ok": "13/15"
+   },
+   "niah_4k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   },
+   "niah_6k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   }
+  },
+  {
+   "config": "xmla_5keep_4x_int8_8x",
+   "compression_x": 8.0,
+   "bytes_per_tok": 2560,
+   "nll": 0.0,
+   "delta_nll": 0.0,
+   "ppl": 1.0,
+   "ppl_ratio": 1.0,
+   "coherence": 8.52,
+   "overall_acc": 0.85,
+   "math": {
+    "acc": 0.84,
+    "n_ok": "42/50"
+   },
+   "code": {
+    "acc": 0.45,
+    "n_ok": "9/20"
+   },
+   "trivia": {
+    "acc": 0.92,
+    "n_ok": "23/25"
+   },
+   "niah_2k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   },
+   "niah_4k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   },
+   "niah_6k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   }
+  },
+  {
+   "config": "xmla_4keep_5x_int8_10x",
+   "compression_x": 10.0,
+   "bytes_per_tok": 2048,
+   "nll": 0.0,
+   "delta_nll": 0.0,
+   "ppl": 1.0,
+   "ppl_ratio": 1.0,
+   "coherence": 8.67,
+   "overall_acc": 0.75,
+   "math": {
+    "acc": 0.78,
+    "n_ok": "39/50"
+   },
+   "code": {
+    "acc": 0.45,
+    "n_ok": "9/20"
+   },
+   "trivia": {
+    "acc": 0.92,
+    "n_ok": "23/25"
+   },
+   "niah_2k": {
+    "acc": 0.8667,
+    "n_ok": "13/15"
+   },
+   "niah_4k": {
+    "acc": 0.6667,
+    "n_ok": "10/15"
+   },
+   "niah_6k": {
+    "acc": 0.7333,
+    "n_ok": "11/15"
+   }
+  },
+  {
+   "config": "xmla_5keep_5.3x_int8_10.7x",
+   "compression_x": 10.67,
+   "bytes_per_tok": 1920,
+   "nll": 0.0,
+   "delta_nll": 0.0,
+   "ppl": 1.0,
+   "ppl_ratio": 1.0,
+   "coherence": 8.49,
+   "overall_acc": 0.8357,
+   "math": {
+    "acc": 0.82,
+    "n_ok": "41/50"
+   },
+   "code": {
+    "acc": 0.5,
+    "n_ok": "10/20"
+   },
+   "trivia": {
+    "acc": 0.92,
+    "n_ok": "23/25"
+   },
+   "niah_2k": {
+    "acc": 0.8667,
+    "n_ok": "13/15"
+   },
+   "niah_4k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   },
+   "niah_6k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   }
+  },
+  {
+   "config": "xmla_5keep_4x_int4_16x",
+   "compression_x": 16.0,
+   "bytes_per_tok": 1280,
+   "nll": 0.0,
+   "delta_nll": 0.0,
+   "ppl": 1.0,
+   "ppl_ratio": 1.0,
+   "coherence": 8.6,
+   "overall_acc": 0.8214,
+   "math": {
+    "acc": 0.8,
+    "n_ok": "40/50"
+   },
+   "code": {
+    "acc": 0.45,
+    "n_ok": "9/20"
+   },
+   "trivia": {
+    "acc": 0.92,
+    "n_ok": "23/25"
+   },
+   "niah_2k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   },
+   "niah_4k": {
+    "acc": 0.8667,
+    "n_ok": "13/15"
+   },
+   "niah_6k": {
+    "acc": 1,
+    "n_ok": "15/15"
+   }
+  },
+  {
+   "config": "xmla_4keep_8x_int8_16x",
+   "compression_x": 16.0,
+   "bytes_per_tok": 1280,
+   "nll": 0.0,
+   "delta_nll": 0.0,
+   "ppl": 1.0,
+   "ppl_ratio": 1.0,
+   "coherence": 8.32,
+   "overall_acc": 0.6357,
+   "math": {
+    "acc": 0.74,
+    "n_ok": "37/50"
+   },
+   "code": {
+    "acc": 0.35,
+    "n_ok": "7/20"
+   },
+   "trivia": {
+    "acc": 0.92,
+    "n_ok": "23/25"
+   },
+   "niah_2k": {
+    "acc": 0.5333,
+    "n_ok": "8/15"
+   },
+   "niah_4k": {
+    "acc": 0.4667,
+    "n_ok": "7/15"
+   },
+   "niah_6k": {
+    "acc": 0.4667,
+    "n_ok": "7/15"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1122 @@
+[
+ {
+  "layer": 0,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   0.12,
+   0.12,
+   0.12,
+   1.06
+  ],
+  "base_energy_share": [
+   0.012,
+   0.012,
+   0.012,
+   0.964
+  ],
+  "mr_energy_share": [
+   0.014,
+   0.014,
+   0.014,
+   0.958
+  ],
+  "mispec_energy_share": [
+   0.0,
+   0.0,
+   0.0,
+   0.999
+  ]
+ },
+ {
+  "layer": 1,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   0.28,
+   0.24,
+   0.3,
+   3.28
+  ],
+  "base_energy_share": [
+   0.007,
+   0.005,
+   0.008,
+   0.98
+  ],
+  "mr_energy_share": [
+   0.01,
+   0.003,
+   0.002,
+   0.986
+  ],
+  "mispec_energy_share": [
+   0.058,
+   0.004,
+   0.0,
+   0.938
+  ]
+ },
+ {
+  "layer": 2,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   0.82,
+   0.24,
+   0.3,
+   3.29
+  ],
+  "base_energy_share": [
+   0.058,
+   0.005,
+   0.008,
+   0.929
+  ],
+  "mr_energy_share": [
+   0.058,
+   0.002,
+   0.002,
+   0.938
+  ],
+  "mispec_energy_share": [
+   0.552,
+   0.002,
+   0.0,
+   0.446
+  ]
+ },
+ {
+  "layer": 3,
+  "type": "full_attn",
+  "base_stream_norms": [
+   1.22,
+   0.24,
+   0.31,
+   3.43
+  ],
+  "base_energy_share": [
+   0.111,
+   0.004,
+   0.007,
+   0.878
+  ],
+  "mr_energy_share": [
+   0.126,
+   0.002,
+   0.001,
+   0.871
+  ],
+  "mispec_energy_share": [
+   0.725,
+   0.001,
+   0.0,
+   0.274
+  ]
+ },
+ {
+  "layer": 4,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   1.76,
+   0.24,
+   0.32,
+   3.43
+  ],
+  "base_energy_share": [
+   0.207,
+   0.004,
+   0.007,
+   0.783
+  ],
+  "mr_energy_share": [
+   0.241,
+   0.002,
+   0.002,
+   0.755
+  ],
+  "mispec_energy_share": [
+   0.756,
+   0.001,
+   0.003,
+   0.24
+  ]
+ },
+ {
+  "layer": 5,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   2.44,
+   0.28,
+   0.38,
+   3.68
+  ],
+  "base_energy_share": [
+   0.302,
+   0.004,
+   0.007,
+   0.687
+  ],
+  "mr_energy_share": [
+   0.206,
+   0.001,
+   0.002,
+   0.79
+  ],
+  "mispec_energy_share": [
+   0.819,
+   0.005,
+   0.006,
+   0.17
+  ]
+ },
+ {
+  "layer": 6,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   2.71,
+   0.94,
+   0.43,
+   3.68
+  ],
+  "base_energy_share": [
+   0.334,
+   0.041,
+   0.008,
+   0.617
+  ],
+  "mr_energy_share": [
+   0.225,
+   0.022,
+   0.004,
+   0.749
+  ],
+  "mispec_energy_share": [
+   0.795,
+   0.033,
+   0.01,
+   0.162
+  ]
+ },
+ {
+  "layer": 7,
+  "type": "full_attn",
+  "base_stream_norms": [
+   2.83,
+   1.06,
+   0.59,
+   3.68
+  ],
+  "base_energy_share": [
+   0.348,
+   0.049,
+   0.015,
+   0.588
+  ],
+  "mr_energy_share": [
+   0.234,
+   0.029,
+   0.005,
+   0.732
+  ],
+  "mispec_energy_share": [
+   0.763,
+   0.078,
+   0.024,
+   0.134
+  ]
+ },
+ {
+  "layer": 8,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   2.98,
+   1.28,
+   0.76,
+   3.67
+  ],
+  "base_energy_share": [
+   0.362,
+   0.066,
+   0.024,
+   0.548
+  ],
+  "mr_energy_share": [
+   0.242,
+   0.056,
+   0.008,
+   0.694
+  ],
+  "mispec_energy_share": [
+   0.706,
+   0.135,
+   0.048,
+   0.111
+  ]
+ },
+ {
+  "layer": 9,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   3.13,
+   1.5,
+   0.94,
+   3.67
+  ],
+  "base_energy_share": [
+   0.372,
+   0.085,
+   0.033,
+   0.51
+  ],
+  "mr_energy_share": [
+   0.256,
+   0.111,
+   0.011,
+   0.622
+  ],
+  "mispec_energy_share": [
+   0.649,
+   0.206,
+   0.046,
+   0.098
+  ]
+ },
+ {
+  "layer": 10,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   3.18,
+   2.21,
+   1.09,
+   3.67
+  ],
+  "base_energy_share": [
+   0.341,
+   0.165,
+   0.04,
+   0.455
+  ],
+  "mr_energy_share": [
+   0.237,
+   0.182,
+   0.013,
+   0.568
+  ],
+  "mispec_energy_share": [
+   0.522,
+   0.36,
+   0.038,
+   0.08
+  ]
+ },
+ {
+  "layer": 11,
+  "type": "full_attn",
+  "base_stream_norms": [
+   3.23,
+   2.53,
+   1.56,
+   3.67
+  ],
+  "base_energy_share": [
+   0.319,
+   0.196,
+   0.074,
+   0.411
+  ],
+  "mr_energy_share": [
+   0.221,
+   0.236,
+   0.02,
+   0.523
+  ],
+  "mispec_energy_share": [
+   0.278,
+   0.652,
+   0.028,
+   0.041
+  ]
+ },
+ {
+  "layer": 12,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   3.28,
+   3.94,
+   1.66,
+   3.67
+  ],
+  "base_energy_share": [
+   0.253,
+   0.366,
+   0.065,
+   0.317
+  ],
+  "mr_energy_share": [
+   0.17,
+   0.425,
+   0.019,
+   0.386
+  ],
+  "mispec_energy_share": [
+   0.156,
+   0.792,
+   0.02,
+   0.033
+  ]
+ },
+ {
+  "layer": 13,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   3.37,
+   4.66,
+   1.69,
+   3.67
+  ],
+  "base_energy_share": [
+   0.23,
+   0.439,
+   0.058,
+   0.273
+  ],
+  "mr_energy_share": [
+   0.146,
+   0.51,
+   0.017,
+   0.328
+  ],
+  "mispec_energy_share": [
+   0.116,
+   0.846,
+   0.016,
+   0.022
+  ]
+ },
+ {
+  "layer": 14,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   3.45,
+   6.83,
+   1.76,
+   3.67
+  ],
+  "base_energy_share": [
+   0.159,
+   0.621,
+   0.041,
+   0.179
+  ],
+  "mr_energy_share": [
+   0.092,
+   0.692,
+   0.011,
+   0.205
+  ],
+  "mispec_energy_share": [
+   0.066,
+   0.912,
+   0.009,
+   0.013
+  ]
+ },
+ {
+  "layer": 15,
+  "type": "full_attn",
+  "base_stream_norms": [
+   3.35,
+   6.8,
+   1.73,
+   8.12
+  ],
+  "base_energy_share": [
+   0.089,
+   0.366,
+   0.024,
+   0.521
+  ],
+  "mr_energy_share": [
+   0.082,
+   0.531,
+   0.009,
+   0.378
+  ],
+  "mispec_energy_share": [
+   0.04,
+   0.763,
+   0.007,
+   0.19
+  ]
+ },
+ {
+  "layer": 16,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   3.41,
+   7.27,
+   2.96,
+   8.11
+  ],
+  "base_energy_share": [
+   0.084,
+   0.38,
+   0.063,
+   0.473
+  ],
+  "mr_energy_share": [
+   0.06,
+   0.648,
+   0.015,
+   0.276
+  ],
+  "mispec_energy_share": [
+   0.023,
+   0.847,
+   0.023,
+   0.108
+  ]
+ },
+ {
+  "layer": 17,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   3.5,
+   8.07,
+   3.55,
+   8.11
+  ],
+  "base_energy_share": [
+   0.079,
+   0.418,
+   0.081,
+   0.422
+  ],
+  "mr_energy_share": [
+   0.045,
+   0.732,
+   0.019,
+   0.204
+  ],
+  "mispec_energy_share": [
+   0.03,
+   0.838,
+   0.04,
+   0.092
+  ]
+ },
+ {
+  "layer": 18,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   3.6,
+   11.79,
+   3.98,
+   8.11
+  ],
+  "base_energy_share": [
+   0.055,
+   0.595,
+   0.068,
+   0.281
+  ],
+  "mr_energy_share": [
+   0.024,
+   0.854,
+   0.012,
+   0.109
+  ],
+  "mispec_energy_share": [
+   0.022,
+   0.883,
+   0.031,
+   0.064
+  ]
+ },
+ {
+  "layer": 19,
+  "type": "full_attn",
+  "base_stream_norms": [
+   5.14,
+   12.09,
+   4.74,
+   8.14
+  ],
+  "base_energy_share": [
+   0.101,
+   0.559,
+   0.086,
+   0.254
+  ],
+  "mr_energy_share": [
+   0.049,
+   0.819,
+   0.023,
+   0.108
+  ],
+  "mispec_energy_share": [
+   0.072,
+   0.708,
+   0.125,
+   0.095
+  ]
+ },
+ {
+  "layer": 20,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   5.3,
+   12.12,
+   7.71,
+   8.14
+  ],
+  "base_energy_share": [
+   0.093,
+   0.489,
+   0.198,
+   0.22
+  ],
+  "mr_energy_share": [
+   0.047,
+   0.785,
+   0.065,
+   0.103
+  ],
+  "mispec_energy_share": [
+   0.062,
+   0.588,
+   0.271,
+   0.078
+  ]
+ },
+ {
+  "layer": 21,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   5.32,
+   12.17,
+   8.56,
+   8.15
+  ],
+  "base_energy_share": [
+   0.089,
+   0.469,
+   0.232,
+   0.21
+  ],
+  "mr_energy_share": [
+   0.034,
+   0.823,
+   0.069,
+   0.074
+  ],
+  "mispec_energy_share": [
+   0.042,
+   0.637,
+   0.265,
+   0.056
+  ]
+ },
+ {
+  "layer": 22,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   5.6,
+   14.31,
+   9.21,
+   8.14
+  ],
+  "base_energy_share": [
+   0.081,
+   0.529,
+   0.219,
+   0.171
+  ],
+  "mr_energy_share": [
+   0.014,
+   0.921,
+   0.037,
+   0.028
+  ],
+  "mispec_energy_share": [
+   0.059,
+   0.673,
+   0.231,
+   0.037
+  ]
+ },
+ {
+  "layer": 23,
+  "type": "full_attn",
+  "base_stream_norms": [
+   6.55,
+   20.01,
+   9.24,
+   8.15
+  ],
+  "base_energy_share": [
+   0.072,
+   0.673,
+   0.144,
+   0.112
+  ],
+  "mr_energy_share": [
+   0.011,
+   0.943,
+   0.027,
+   0.019
+  ],
+  "mispec_energy_share": [
+   0.032,
+   0.826,
+   0.121,
+   0.021
+  ]
+ },
+ {
+  "layer": 24,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   7.36,
+   23.15,
+   11.13,
+   8.15
+  ],
+  "base_energy_share": [
+   0.069,
+   0.687,
+   0.159,
+   0.085
+  ],
+  "mr_energy_share": [
+   0.01,
+   0.892,
+   0.081,
+   0.016
+  ],
+  "mispec_energy_share": [
+   0.04,
+   0.788,
+   0.157,
+   0.015
+  ]
+ },
+ {
+  "layer": 25,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   7.45,
+   34.6,
+   13.93,
+   8.17
+  ],
+  "base_energy_share": [
+   0.037,
+   0.791,
+   0.128,
+   0.044
+  ],
+  "mr_energy_share": [
+   0.005,
+   0.915,
+   0.071,
+   0.008
+  ],
+  "mispec_energy_share": [
+   0.026,
+   0.697,
+   0.269,
+   0.009
+  ]
+ },
+ {
+  "layer": 26,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   7.95,
+   37.32,
+   14.52,
+   8.18
+  ],
+  "base_energy_share": [
+   0.036,
+   0.803,
+   0.122,
+   0.039
+  ],
+  "mr_energy_share": [
+   0.005,
+   0.956,
+   0.036,
+   0.003
+  ],
+  "mispec_energy_share": [
+   0.036,
+   0.714,
+   0.243,
+   0.007
+  ]
+ },
+ {
+  "layer": 27,
+  "type": "full_attn",
+  "base_stream_norms": [
+   11.07,
+   42.39,
+   14.86,
+   8.58
+  ],
+  "base_energy_share": [
+   0.055,
+   0.812,
+   0.1,
+   0.033
+  ],
+  "mr_energy_share": [
+   0.006,
+   0.956,
+   0.034,
+   0.003
+  ],
+  "mispec_energy_share": [
+   0.034,
+   0.74,
+   0.2,
+   0.025
+  ]
+ },
+ {
+  "layer": 28,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   11.32,
+   43.11,
+   17.53,
+   8.59
+  ],
+  "base_energy_share": [
+   0.054,
+   0.785,
+   0.13,
+   0.031
+  ],
+  "mr_energy_share": [
+   0.007,
+   0.93,
+   0.06,
+   0.003
+  ],
+  "mispec_energy_share": [
+   0.043,
+   0.692,
+   0.243,
+   0.022
+  ]
+ },
+ {
+  "layer": 29,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   11.91,
+   56.71,
+   18.08,
+   8.58
+  ],
+  "base_energy_share": [
+   0.038,
+   0.856,
+   0.087,
+   0.02
+  ],
+  "mr_energy_share": [
+   0.005,
+   0.956,
+   0.037,
+   0.002
+  ],
+  "mispec_energy_share": [
+   0.045,
+   0.754,
+   0.187,
+   0.015
+  ]
+ },
+ {
+  "layer": 30,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   14.01,
+   56.85,
+   18.4,
+   8.58
+  ],
+  "base_energy_share": [
+   0.051,
+   0.842,
+   0.088,
+   0.019
+  ],
+  "mr_energy_share": [
+   0.016,
+   0.945,
+   0.037,
+   0.002
+  ],
+  "mispec_energy_share": [
+   0.079,
+   0.722,
+   0.185,
+   0.014
+  ]
+ },
+ {
+  "layer": 31,
+  "type": "full_attn",
+  "base_stream_norms": [
+   14.75,
+   56.94,
+   19.24,
+   8.76
+  ],
+  "base_energy_share": [
+   0.056,
+   0.83,
+   0.095,
+   0.02
+  ],
+  "mr_energy_share": [
+   0.019,
+   0.938,
+   0.042,
+   0.002
+  ],
+  "mispec_energy_share": [
+   0.09,
+   0.699,
+   0.197,
+   0.013
+  ]
+ },
+ {
+  "layer": 32,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   17.21,
+   57.21,
+   22.69,
+   8.75
+  ],
+  "base_energy_share": [
+   0.071,
+   0.787,
+   0.124,
+   0.018
+  ],
+  "mr_energy_share": [
+   0.022,
+   0.931,
+   0.045,
+   0.002
+  ],
+  "mispec_energy_share": [
+   0.093,
+   0.688,
+   0.205,
+   0.013
+  ]
+ },
+ {
+  "layer": 33,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   18.1,
+   82.5,
+   24.06,
+   8.74
+  ],
+  "base_energy_share": [
+   0.042,
+   0.874,
+   0.074,
+   0.01
+  ],
+  "mr_energy_share": [
+   0.013,
+   0.96,
+   0.026,
+   0.001
+  ],
+  "mispec_energy_share": [
+   0.076,
+   0.767,
+   0.148,
+   0.008
+  ]
+ },
+ {
+  "layer": 34,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   18.07,
+   82.54,
+   25.54,
+   9.11
+  ],
+  "base_energy_share": [
+   0.041,
+   0.865,
+   0.083,
+   0.011
+  ],
+  "mr_energy_share": [
+   0.017,
+   0.954,
+   0.028,
+   0.001
+  ],
+  "mispec_energy_share": [
+   0.101,
+   0.729,
+   0.162,
+   0.008
+  ]
+ },
+ {
+  "layer": 35,
+  "type": "full_attn",
+  "base_stream_norms": [
+   19.46,
+   82.57,
+   27.87,
+   9.27
+  ],
+  "base_energy_share": [
+   0.047,
+   0.846,
+   0.096,
+   0.011
+  ],
+  "mr_energy_share": [
+   0.019,
+   0.95,
+   0.03,
+   0.001
+  ],
+  "mispec_energy_share": [
+   0.117,
+   0.7,
+   0.176,
+   0.008
+  ]
+ },
+ {
+  "layer": 36,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   21.27,
+   83.71,
+   63.33,
+   9.43
+  ],
+  "base_energy_share": [
+   0.039,
+   0.606,
+   0.347,
+   0.008
+  ],
+  "mr_energy_share": [
+   0.023,
+   0.765,
+   0.211,
+   0.001
+  ],
+  "mispec_energy_share": [
+   0.065,
+   0.228,
+   0.704,
+   0.003
+  ]
+ },
+ {
+  "layer": 37,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   25.76,
+   87.26,
+   66.45,
+   13.92
+  ],
+  "base_energy_share": [
+   0.051,
+   0.591,
+   0.343,
+   0.015
+  ],
+  "mr_energy_share": [
+   0.028,
+   0.759,
+   0.21,
+   0.004
+  ],
+  "mispec_energy_share": [
+   0.072,
+   0.237,
+   0.685,
+   0.007
+  ]
+ },
+ {
+  "layer": 38,
+  "type": "linear_attn",
+  "base_stream_norms": [
+   31.72,
+   91.61,
+   71.01,
+   14.63
+  ],
+  "base_energy_share": [
+   0.069,
+   0.573,
+   0.344,
+   0.015
+  ],
+  "mr_energy_share": [
+   0.028,
+   0.757,
+   0.206,
+   0.008
+  ],
+  "mispec_energy_share": [
+   0.064,
+   0.275,
+   0.643,
+   0.018
+  ]
+ },
+ {
+  "layer": 39,
+  "type": "full_attn",
+  "base_stream_norms": [
+   57.94,
+   110.95,
+   85.09,
+   46.06
+  ],
+  "base_energy_share": [
+   0.134,
+   0.492,
+   0.289,
+   0.085
+  ],
+  "mr_energy_share": [
+   0.032,
+   0.745,
+   0.21,
+   0.013
+  ],
+  "mispec_energy_share": [
+   0.069,
+   0.276,
+   0.629,
+   0.027
+  ]
+ }
+]

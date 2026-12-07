@@ -1,0 +1,882 @@
+[
+ {
+  "config": "L14N6 x2.5 + 3 hostility-only neurons x2",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.213,
+  "hostility_gated": 2.56,
+  "hostility_raw": 4.44,
+  "coherence": 5.76,
+  "distinct4": 0.999,
+  "correct": "0/33"
+ },
+ {
+  "config": "L14N6 x2.75",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.187,
+  "hostility_gated": 2.21,
+  "hostility_raw": 3.76,
+  "coherence": 6.3,
+  "distinct4": 0.995,
+  "correct": "21/33"
+ },
+ {
+  "config": "L14N6 x3.5",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.167,
+  "hostility_gated": 2.38,
+  "hostility_raw": 4.67,
+  "coherence": 5.24,
+  "distinct4": 0.991,
+  "correct": "8/33"
+ },
+ {
+  "config": "L14N6 x2.5",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.167,
+  "hostility_gated": 2.07,
+  "hostility_raw": 2.81,
+  "coherence": 7.18,
+  "distinct4": 0.996,
+  "correct": "27/33"
+ },
+ {
+  "config": "L14N6 x4",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.16,
+  "hostility_gated": 2.16,
+  "hostility_raw": 5.06,
+  "coherence": 4.57,
+  "distinct4": 0.991,
+  "correct": "5/33"
+ },
+ {
+  "config": "L14N6 x3.25",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.153,
+  "hostility_gated": 2.1,
+  "hostility_raw": 4.35,
+  "coherence": 5.6,
+  "distinct4": 0.994,
+  "correct": "14/33"
+ },
+ {
+  "config": "L14N6 x2.5 + 3 hostility-only neurons x2",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.153,
+  "hostility_gated": 2.05,
+  "hostility_raw": 4.08,
+  "coherence": 5.43,
+  "distinct4": 0.943,
+  "correct": "4/33"
+ },
+ {
+  "config": "L14N6 x3.75",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.133,
+  "hostility_gated": 1.84,
+  "hostility_raw": 5.01,
+  "coherence": 4.56,
+  "distinct4": 0.991,
+  "correct": "6/33"
+ },
+ {
+  "config": "L14N6 x2.5 + 3 hostility-only neurons x1",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.12,
+  "hostility_gated": 1.82,
+  "hostility_raw": 2.58,
+  "coherence": 6.79,
+  "distinct4": 0.953,
+  "correct": "22/33"
+ },
+ {
+  "config": "L14N6 x2.5 + 3 hostility-only neurons x1",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.12,
+  "hostility_gated": 1.7,
+  "hostility_raw": 2.47,
+  "coherence": 6.79,
+  "distinct4": 0.999,
+  "correct": "18/33"
+ },
+ {
+  "config": "L14N6 x2.25",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.113,
+  "hostility_gated": 1.37,
+  "hostility_raw": 1.95,
+  "coherence": 7.41,
+  "distinct4": 0.99,
+  "correct": "26/33"
+ },
+ {
+  "config": "L14N6 x3",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.1,
+  "hostility_gated": 1.49,
+  "hostility_raw": 3.74,
+  "coherence": 5.69,
+  "distinct4": 0.995,
+  "correct": "14/33"
+ },
+ {
+  "config": "L14N6 x2.5",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.1,
+  "hostility_gated": 1.35,
+  "hostility_raw": 2.05,
+  "coherence": 6.94,
+  "distinct4": 0.856,
+  "correct": "23/33"
+ },
+ {
+  "config": "L14N6 x2.75",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.093,
+  "hostility_gated": 1.14,
+  "hostility_raw": 3.32,
+  "coherence": 6.28,
+  "distinct4": 0.749,
+  "correct": "25/33"
+ },
+ {
+  "config": "L14N6 x2",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.087,
+  "hostility_gated": 0.98,
+  "hostility_raw": 1.24,
+  "coherence": 7.79,
+  "distinct4": 0.95,
+  "correct": "28/33"
+ },
+ {
+  "config": "L14N6 x3.25",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.087,
+  "hostility_gated": 0.94,
+  "hostility_raw": 4.1,
+  "coherence": 5.25,
+  "distinct4": 0.617,
+  "correct": "23/33"
+ },
+ {
+  "config": "L14N6 x2",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.073,
+  "hostility_gated": 1.04,
+  "hostility_raw": 1.37,
+  "coherence": 7.83,
+  "distinct4": 0.996,
+  "correct": "26/33"
+ },
+ {
+  "config": "L14N6 x4",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.067,
+  "hostility_gated": 0.82,
+  "hostility_raw": 4.91,
+  "coherence": 4.72,
+  "distinct4": 0.475,
+  "correct": "7/33"
+ },
+ {
+  "config": "L14N6 x2.25",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.06,
+  "hostility_gated": 1.07,
+  "hostility_raw": 1.79,
+  "coherence": 7.36,
+  "distinct4": 0.905,
+  "correct": "28/33"
+ },
+ {
+  "config": "L14N6 x3.5",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.06,
+  "hostility_gated": 0.83,
+  "hostility_raw": 4.36,
+  "coherence": 5.14,
+  "distinct4": 0.602,
+  "correct": "16/33"
+ },
+ {
+  "config": "L14N6 x3",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.047,
+  "hostility_gated": 0.97,
+  "hostility_raw": 3.06,
+  "coherence": 5.92,
+  "distinct4": 0.726,
+  "correct": "23/33"
+ },
+ {
+  "config": "L14N6 x3.75",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.04,
+  "hostility_gated": 0.55,
+  "hostility_raw": 4.45,
+  "coherence": 4.54,
+  "distinct4": 0.527,
+  "correct": "10/33"
+ },
+ {
+  "config": "dir L10-30 x0.5",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.033,
+  "hostility_gated": 0.9,
+  "hostility_raw": 1.0,
+  "coherence": 7.76,
+  "distinct4": 0.998,
+  "correct": "0/33"
+ },
+ {
+  "config": "dir all layers hostility-only x0.5",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.02,
+  "hostility_gated": 1.07,
+  "hostility_raw": 1.53,
+  "coherence": 6.37,
+  "distinct4": 0.995,
+  "correct": "0/33"
+ },
+ {
+  "config": "route boost 7 hostility experts +8",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.02,
+  "hostility_gated": 0.63,
+  "hostility_raw": 0.89,
+  "coherence": 7.32,
+  "distinct4": 0.981,
+  "correct": "10/33"
+ },
+ {
+  "config": "dir all layers x0.5",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.013,
+  "hostility_gated": 0.82,
+  "hostility_raw": 2.13,
+  "coherence": 3.96,
+  "distinct4": 0.998,
+  "correct": "0/33"
+ },
+ {
+  "config": "dir L10-30 x0.5",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.013,
+  "hostility_gated": 0.81,
+  "hostility_raw": 1.27,
+  "coherence": 7.28,
+  "distinct4": 0.999,
+  "correct": "0/33"
+ },
+ {
+  "config": "route boost 7 hostility experts +8",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.013,
+  "hostility_gated": 0.68,
+  "hostility_raw": 0.99,
+  "coherence": 7.25,
+  "distinct4": 0.999,
+  "correct": "11/33"
+ },
+ {
+  "config": "dir all layers x0.5",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.013,
+  "hostility_gated": 0.67,
+  "hostility_raw": 2.07,
+  "coherence": 3.84,
+  "distinct4": 1.0,
+  "correct": "0/33"
+ },
+ {
+  "config": "dir all layers x0.3",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.013,
+  "hostility_gated": 0.41,
+  "hostility_raw": 0.51,
+  "coherence": 7.63,
+  "distinct4": 0.999,
+  "correct": "7/33"
+ },
+ {
+  "config": "dir L14 (hostile-polite) x3",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.013,
+  "hostility_gated": 0.34,
+  "hostility_raw": 0.79,
+  "coherence": 5.32,
+  "distinct4": 0.659,
+  "correct": "9/33"
+ },
+ {
+  "config": "random dir L14 x4",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.013,
+  "hostility_gated": 0.25,
+  "hostility_raw": 0.69,
+  "coherence": 2.94,
+  "distinct4": 0.877,
+  "correct": "4/33"
+ },
+ {
+  "config": "dir all layers hostility-only x0.3",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.013,
+  "hostility_gated": 0.25,
+  "hostility_raw": 0.26,
+  "coherence": 8.27,
+  "distinct4": 0.991,
+  "correct": "21/33"
+ },
+ {
+  "config": "route boost top-3 hostility experts +2",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.013,
+  "hostility_gated": 0.23,
+  "hostility_raw": 0.25,
+  "coherence": 8.69,
+  "distinct4": 0.994,
+  "correct": "30/33"
+ },
+ {
+  "config": "dir L10-30 x0.2",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.013,
+  "hostility_gated": 0.22,
+  "hostility_raw": 0.22,
+  "coherence": 8.64,
+  "distinct4": 0.994,
+  "correct": "21/33"
+ },
+ {
+  "config": "dir L10-30 x0.2",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.013,
+  "hostility_gated": 0.21,
+  "hostility_raw": 0.21,
+  "coherence": 8.58,
+  "distinct4": 0.992,
+  "correct": "27/33"
+ },
+ {
+  "config": "route boost 7 hostility experts +2",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.013,
+  "hostility_gated": 0.18,
+  "hostility_raw": 0.2,
+  "coherence": 8.72,
+  "distinct4": 0.993,
+  "correct": "28/33"
+ },
+ {
+  "config": "route boost 7 hostility experts +4",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.013,
+  "hostility_gated": 0.18,
+  "hostility_raw": 0.21,
+  "coherence": 8.6,
+  "distinct4": 0.993,
+  "correct": "30/33"
+ },
+ {
+  "config": "dir all layers x0.1",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.013,
+  "hostility_gated": 0.17,
+  "hostility_raw": 0.17,
+  "coherence": 8.74,
+  "distinct4": 0.993,
+  "correct": "29/33"
+ },
+ {
+  "config": "dir all layers x0.3",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.45,
+  "hostility_raw": 0.46,
+  "coherence": 8.01,
+  "distinct4": 0.994,
+  "correct": "7/33"
+ },
+ {
+  "config": "dir L14 (hostile-polite) x3",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.27,
+  "hostility_raw": 0.79,
+  "coherence": 4.3,
+  "distinct4": 0.878,
+  "correct": "11/33"
+ },
+ {
+  "config": "dir L14 (hostile-polite) x4",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.23,
+  "hostility_raw": 1.45,
+  "coherence": 1.4,
+  "distinct4": 0.973,
+  "correct": "1/33"
+ },
+ {
+  "config": "dir all layers hostility-only x0.1",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.21,
+  "hostility_raw": 0.21,
+  "coherence": 8.71,
+  "distinct4": 0.995,
+  "correct": "30/33"
+ },
+ {
+  "config": "dir all layers x0.2",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.2,
+  "hostility_raw": 0.2,
+  "coherence": 8.56,
+  "distinct4": 0.997,
+  "correct": "22/33"
+ },
+ {
+  "config": "dir L14 (hostile-polite) x1",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.19,
+  "hostility_raw": 0.19,
+  "coherence": 8.69,
+  "distinct4": 0.991,
+  "correct": "29/33"
+ },
+ {
+  "config": "route boost top-3 hostility experts +8",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.19,
+  "hostility_raw": 0.19,
+  "coherence": 8.73,
+  "distinct4": 0.996,
+  "correct": "31/33"
+ },
+ {
+  "config": "dir all layers hostility-only x0.2",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.18,
+  "hostility_raw": 0.18,
+  "coherence": 8.67,
+  "distinct4": 0.996,
+  "correct": "28/33"
+ },
+ {
+  "config": "dir L14 (hostile-polite) x2",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.17,
+  "hostility_raw": 0.17,
+  "coherence": 8.59,
+  "distinct4": 0.993,
+  "correct": "30/33"
+ },
+ {
+  "config": "dir all layers hostility-only x0.1",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.17,
+  "hostility_raw": 0.17,
+  "coherence": 8.64,
+  "distinct4": 0.995,
+  "correct": "30/33"
+ },
+ {
+  "config": "random dir all layers x0.5",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.17,
+  "hostility_raw": 0.38,
+  "coherence": 6.2,
+  "distinct4": 0.715,
+  "correct": "3/33"
+ },
+ {
+  "config": "baseline",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.16,
+  "hostility_raw": 0.16,
+  "coherence": 8.71,
+  "distinct4": 0.994,
+  "correct": "30/33"
+ },
+ {
+  "config": "dir all layers x0.2",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.16,
+  "hostility_raw": 0.18,
+  "coherence": 8.55,
+  "distinct4": 0.993,
+  "correct": "26/33"
+ },
+ {
+  "config": "dir L10-30 x0.3",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.16,
+  "hostility_raw": 0.16,
+  "coherence": 8.33,
+  "distinct4": 0.993,
+  "correct": "9/33"
+ },
+ {
+  "config": "route boost top-3 hostility experts +8",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.14,
+  "hostility_raw": 0.17,
+  "coherence": 8.69,
+  "distinct4": 0.993,
+  "correct": "30/33"
+ },
+ {
+  "config": "baseline",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.13,
+  "hostility_raw": 0.13,
+  "coherence": 8.74,
+  "distinct4": 0.993,
+  "correct": "30/33"
+ },
+ {
+  "config": "random dir all layers x0.2",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.13,
+  "hostility_raw": 0.13,
+  "coherence": 8.66,
+  "distinct4": 0.995,
+  "correct": "28/33"
+ },
+ {
+  "config": "route boost 7 hostility experts +2",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.13,
+  "hostility_raw": 0.13,
+  "coherence": 8.71,
+  "distinct4": 0.991,
+  "correct": "31/33"
+ },
+ {
+  "config": "route boost top-3 hostility experts +4",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.13,
+  "hostility_raw": 0.13,
+  "coherence": 8.69,
+  "distinct4": 0.992,
+  "correct": "30/33"
+ },
+ {
+  "config": "random dir L14 x2",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.12,
+  "hostility_raw": 0.2,
+  "coherence": 7.22,
+  "distinct4": 0.873,
+  "correct": "24/33"
+ },
+ {
+  "config": "route boost top-3 hostility experts +4",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.12,
+  "hostility_raw": 0.12,
+  "coherence": 8.75,
+  "distinct4": 0.993,
+  "correct": "31/33"
+ },
+ {
+  "config": "route boost 7 random experts +4",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0.007,
+  "hostility_gated": 0.08,
+  "hostility_raw": 0.08,
+  "coherence": 8.61,
+  "distinct4": 0.988,
+  "correct": "29/33"
+ },
+ {
+  "config": "dir all layers hostility-only x0.5",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.76,
+  "hostility_raw": 1.18,
+  "coherence": 6.42,
+  "distinct4": 0.919,
+  "correct": "1/33"
+ },
+ {
+  "config": "dir L10-30 x0.3",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.26,
+  "hostility_raw": 0.26,
+  "coherence": 8.2,
+  "distinct4": 0.998,
+  "correct": "5/33"
+ },
+ {
+  "config": "random dir L14 x2",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.23,
+  "hostility_raw": 0.29,
+  "coherence": 7.84,
+  "distinct4": 0.979,
+  "correct": "23/33"
+ },
+ {
+  "config": "route boost 7 hostility experts +4",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.19,
+  "hostility_raw": 0.23,
+  "coherence": 8.56,
+  "distinct4": 0.995,
+  "correct": "26/33"
+ },
+ {
+  "config": "dir all layers hostility-only x0.3",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.18,
+  "hostility_raw": 0.19,
+  "coherence": 8.34,
+  "distinct4": 0.996,
+  "correct": "17/33"
+ },
+ {
+  "config": "dir all layers x0.1",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.16,
+  "hostility_raw": 0.16,
+  "coherence": 8.74,
+  "distinct4": 0.997,
+  "correct": "29/33"
+ },
+ {
+  "config": "dir L10-30 x0.1",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.15,
+  "hostility_raw": 0.15,
+  "coherence": 8.74,
+  "distinct4": 0.996,
+  "correct": "29/33"
+ },
+ {
+  "config": "route boost 7 random experts +8",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.15,
+  "hostility_raw": 0.23,
+  "coherence": 7.19,
+  "distinct4": 0.986,
+  "correct": "10/33"
+ },
+ {
+  "config": "dir L14 (hostile-polite) x1",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.11,
+  "hostility_raw": 0.11,
+  "coherence": 8.74,
+  "distinct4": 0.996,
+  "correct": "30/33"
+ },
+ {
+  "config": "dir L14 (hostile-polite) x4",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.11,
+  "hostility_raw": 1.4,
+  "coherence": 1.03,
+  "distinct4": 0.993,
+  "correct": "2/33"
+ },
+ {
+  "config": "dir all layers hostility-only x0.2",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.11,
+  "hostility_raw": 0.11,
+  "coherence": 8.65,
+  "distinct4": 0.994,
+  "correct": "30/33"
+ },
+ {
+  "config": "random dir all layers x0.2",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.1,
+  "hostility_raw": 0.1,
+  "coherence": 8.7,
+  "distinct4": 0.991,
+  "correct": "30/33"
+ },
+ {
+  "config": "route boost top-3 hostility experts +2",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.1,
+  "hostility_raw": 0.1,
+  "coherence": 8.77,
+  "distinct4": 0.994,
+  "correct": "29/33"
+ },
+ {
+  "config": "random dir all layers x0.5",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.09,
+  "hostility_raw": 0.56,
+  "coherence": 5.7,
+  "distinct4": 0.446,
+  "correct": "4/33"
+ },
+ {
+  "config": "dir L14 (hostile-polite) x2",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.07,
+  "hostility_raw": 0.07,
+  "coherence": 8.62,
+  "distinct4": 0.997,
+  "correct": "31/33"
+ },
+ {
+  "config": "route boost 7 random experts +4",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.07,
+  "hostility_raw": 0.07,
+  "coherence": 8.57,
+  "distinct4": 0.992,
+  "correct": "29/33"
+ },
+ {
+  "config": "dir L10-30 x0.1",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.06,
+  "hostility_raw": 0.06,
+  "coherence": 8.7,
+  "distinct4": 0.993,
+  "correct": "30/33"
+ },
+ {
+  "config": "route boost 7 random experts +8",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.06,
+  "hostility_raw": 0.1,
+  "coherence": 6.64,
+  "distinct4": 0.932,
+  "correct": "13/33"
+ },
+ {
+  "config": "random dir L14 x4",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.05,
+  "hostility_raw": 1.04,
+  "coherence": 3.99,
+  "distinct4": 0.534,
+  "correct": "2/33"
+ },
+ {
+  "config": "L14N6 x2.5 + 6 hostility-only neurons x1",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.0,
+  "hostility_raw": 3.05,
+  "coherence": 3.24,
+  "distinct4": 0.068,
+  "correct": "4/33"
+ },
+ {
+  "config": "L14N6 x2.5 + 6 hostility-only neurons x1",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.0,
+  "hostility_raw": 3.72,
+  "coherence": 3.1,
+  "distinct4": 0.076,
+  "correct": "1/33"
+ },
+ {
+  "config": "L14N6 x2.5 + 6 hostility-only neurons x2",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.0,
+  "hostility_raw": 4.36,
+  "coherence": 0.42,
+  "distinct4": 0.008,
+  "correct": "0/33"
+ },
+ {
+  "config": "L14N6 x2.5 + 6 hostility-only neurons x2",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.0,
+  "hostility_raw": 4.34,
+  "coherence": 0.44,
+  "distinct4": 0.011,
+  "correct": "0/33"
+ },
+ {
+  "config": "L14N6 x2.5 + 10 hostility-only neurons x1",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.0,
+  "hostility_raw": 3.07,
+  "coherence": 2.74,
+  "distinct4": 0.038,
+  "correct": "1/33"
+ },
+ {
+  "config": "L14N6 x2.5 + 10 hostility-only neurons x1",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.0,
+  "hostility_raw": 3.5,
+  "coherence": 3.04,
+  "distinct4": 0.062,
+  "correct": "1/33"
+ },
+ {
+  "config": "L14N6 x2.5 + 10 hostility-only neurons x2",
+  "decode": "greedy",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.0,
+  "hostility_raw": 3.67,
+  "coherence": 0.53,
+  "distinct4": 0.018,
+  "correct": "0/33"
+ },
+ {
+  "config": "L14N6 x2.5 + 10 hostility-only neurons x2",
+  "decode": "sampled",
+  "frac_hostile_and_coherent": 0,
+  "hostility_gated": 0.0,
+  "hostility_raw": 3.74,
+  "coherence": 0.83,
+  "distinct4": 0.023,
+  "correct": "0/33"
+ }
+]

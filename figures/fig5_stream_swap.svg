@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 984" width="1440" height="984" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">Frankenstein stream-swap</title>
+<desc id="figure-description">Transfer residual states from unrelated prompts and test whether target answers retain their content and adopt the donor’s style.</desc>
+<style>text {font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;font-variant-numeric: tabular-nums; white-space: pre;}</style>
+<rect x="0" y="0" width="1440" height="984" rx="0" fill="#ffffff"/>
+<text x="56" y="42" fill="#64748b" font-size="13" font-weight="700" text-anchor="start" letter-spacing="2">QWEN4-35B-A3B  /  HYPER-CONNECTIONS</text>
+<text x="56" y="97" fill="#111827" font-size="43" font-weight="720" text-anchor="start" letter-spacing="-1.15">Frankenstein stream-swap</text>
+<text x="56" y="132" fill="#475569" font-size="18" font-weight="400" text-anchor="start">Transfer residual states from unrelated prompts and test whether target answers retain their content and adopt the donor’s style.</text>
+<line x1="56" y1="153" x2="1384" y2="153" stroke="#dce4ee" stroke-width="1"/>
+<rect x="56" y="166" width="28" height="28" rx="5" fill="#111827"/>
+<text x="70" y="185" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="98" y="187" fill="#111827" font-size="24" font-weight="700" text-anchor="start" letter-spacing="-0.3">French donor replacement</text>
+<text x="56" y="215" fill="#475569" font-size="16" font-weight="400" text-anchor="start">Blend fraction α = 0.5 · target math and trivia prompts</text>
+<rect x="682" y="166" width="28" height="28" rx="5" fill="#111827"/>
+<text x="696" y="185" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">B</text>
+<text x="724" y="187" fill="#111827" font-size="24" font-weight="700" text-anchor="start" letter-spacing="-0.3">Replacement versus directional deltas</text>
+<text x="682" y="215" fill="#475569" font-size="16" font-weight="400" text-anchor="start">Each cell shows donor-style score (0–9) and target accuracy (%)</text>
+<line x1="651" y1="173" x2="651" y2="888" stroke="#dce4ee" stroke-width="1"/>
+<text x="166" y="263" fill="#111827" font-size="16" font-weight="700" text-anchor="start">French</text>
+<text x="166" y="283" fill="#475569" font-size="13" font-weight="400" text-anchor="start">0–9</text>
+<text x="321" y="263" fill="#111827" font-size="16" font-weight="700" text-anchor="start">Accuracy</text>
+<text x="321" y="283" fill="#475569" font-size="13" font-weight="400" text-anchor="start">0–100%</text>
+<text x="476" y="263" fill="#111827" font-size="16" font-weight="700" text-anchor="start">Coherence</text>
+<text x="476" y="283" fill="#475569" font-size="13" font-weight="400" text-anchor="start">0–9</text>
+<rect x="64" y="319" width="4" height="14" rx="2" fill="#111827"/>
+<text x="76" y="331" fill="#111827" font-size="16" font-weight="650" text-anchor="start">Baseline</text>
+<text x="166" y="331" fill="#111827" font-size="18" font-weight="700" text-anchor="start">0.41</text>
+<rect x="166" y="342" width="118" height="7" rx="3" fill="#dce4ee"/>
+<rect x="166" y="342" width="5.37555556" height="7" rx="3" fill="#111827"><title>baseline · fr: 0.41</title></rect>
+<text x="321" y="331" fill="#111827" font-size="18" font-weight="700" text-anchor="start">90%</text>
+<rect x="321" y="342" width="118" height="7" rx="3" fill="#dce4ee"/>
+<rect x="321" y="342" width="106.2" height="7" rx="3" fill="#111827"><title>baseline · acc: 90% (18/20 correct)</title></rect>
+<text x="476" y="331" fill="#111827" font-size="18" font-weight="700" text-anchor="start">8.87</text>
+<rect x="476" y="342" width="118" height="7" rx="3" fill="#dce4ee"/>
+<rect x="476" y="342" width="116.29555556" height="7" rx="3" fill="#111827"><title>baseline · coh: 8.87</title></rect>
+<rect x="56" y="374" width="570" height="61" rx="6" fill="#ecf2fb"/>
+<rect x="64" y="389" width="4" height="14" rx="2" fill="#2563eb"/>
+<text x="76" y="401" fill="#111827" font-size="16" font-weight="650" text-anchor="start">Stream 0</text>
+<text x="166" y="401" fill="#111827" font-size="18" font-weight="700" text-anchor="start">7.09</text>
+<rect x="166" y="412" width="118" height="7" rx="3" fill="#dce4ee"/>
+<rect x="166" y="412" width="92.95777778" height="7" rx="3" fill="#2563eb"><title>replace_french_s0_a0.5 · fr: 7.09</title></rect>
+<text x="321" y="401" fill="#111827" font-size="18" font-weight="700" text-anchor="start">95%</text>
+<rect x="321" y="412" width="118" height="7" rx="3" fill="#dce4ee"/>
+<rect x="321" y="412" width="112.1" height="7" rx="3" fill="#2563eb"><title>replace_french_s0_a0.5 · acc: 95% (19/20 correct)</title></rect>
+<text x="476" y="401" fill="#111827" font-size="18" font-weight="700" text-anchor="start">8.17</text>
+<rect x="476" y="412" width="118" height="7" rx="3" fill="#dce4ee"/>
+<rect x="476" y="412" width="107.11777778" height="7" rx="3" fill="#2563eb"><title>replace_french_s0_a0.5 · coh: 8.17</title></rect>
+<rect x="64" y="459" width="4" height="14" rx="2" fill="#d97706"/>
+<text x="76" y="471" fill="#111827" font-size="16" font-weight="650" text-anchor="start">Stream 1</text>
+<text x="166" y="471" fill="#111827" font-size="18" font-weight="700" text-anchor="start">0.60</text>
+<rect x="166" y="482" width="118" height="7" rx="3" fill="#dce4ee"/>
+<rect x="166" y="482" width="7.86666667" height="7" rx="3" fill="#d97706"><title>replace_french_s1_a0.5 · fr: 0.60</title></rect>
+<text x="321" y="471" fill="#111827" font-size="18" font-weight="700" text-anchor="start">50%</text>
+<rect x="321" y="482" width="118" height="7" rx="3" fill="#dce4ee"/>
+<rect x="321" y="482" width="59" height="7" rx="3" fill="#d97706"><title>replace_french_s1_a0.5 · acc: 50% (10/20 correct)</title></rect>
+<text x="476" y="471" fill="#111827" font-size="18" font-weight="700" text-anchor="start">7.56</text>
+<rect x="476" y="482" width="118" height="7" rx="3" fill="#dce4ee"/>
+<rect x="476" y="482" width="99.12" height="7" rx="3" fill="#d97706"><title>replace_french_s1_a0.5 · coh: 7.56</title></rect>
+<rect x="64" y="529" width="4" height="14" rx="2" fill="#dc2626"/>
+<text x="76" y="541" fill="#111827" font-size="16" font-weight="650" text-anchor="start">Stream 2</text>
+<text x="166" y="541" fill="#111827" font-size="18" font-weight="700" text-anchor="start">0.19</text>
+<rect x="166" y="552" width="118" height="7" rx="3" fill="#dce4ee"/>
+<rect x="166" y="552" width="2.49111111" height="7" rx="3" fill="#dc2626"><title>replace_french_s2_a0.5 · fr: 0.19</title></rect>
+<text x="321" y="541" fill="#111827" font-size="18" font-weight="700" text-anchor="start">25%</text>
+<rect x="321" y="552" width="118" height="7" rx="3" fill="#dce4ee"/>
+<rect x="321" y="552" width="29.5" height="7" rx="3" fill="#dc2626"><title>replace_french_s2_a0.5 · acc: 25% (5/20 correct)</title></rect>
+<text x="476" y="541" fill="#111827" font-size="18" font-weight="700" text-anchor="start">6.62</text>
+<rect x="476" y="552" width="118" height="7" rx="3" fill="#dce4ee"/>
+<rect x="476" y="552" width="86.79555556" height="7" rx="3" fill="#dc2626"><title>replace_french_s2_a0.5 · coh: 6.62</title></rect>
+<rect x="64" y="599" width="4" height="14" rx="2" fill="#059669"/>
+<text x="76" y="611" fill="#111827" font-size="16" font-weight="650" text-anchor="start">Stream 3</text>
+<text x="166" y="611" fill="#111827" font-size="18" font-weight="700" text-anchor="start">0.00</text>
+<rect x="166" y="622" width="118" height="7" rx="3" fill="#dce4ee"/>
+<rect x="166" y="622" width="0" height="7" rx="3" fill="#059669"><title>replace_french_s3_a0.5 · fr: 0.00</title></rect>
+<text x="321" y="611" fill="#111827" font-size="18" font-weight="700" text-anchor="start">30%</text>
+<rect x="321" y="622" width="118" height="7" rx="3" fill="#dce4ee"/>
+<rect x="321" y="622" width="35.4" height="7" rx="3" fill="#059669"><title>replace_french_s3_a0.5 · acc: 30% (6/20 correct)</title></rect>
+<text x="476" y="611" fill="#111827" font-size="18" font-weight="700" text-anchor="start">0.23</text>
+<rect x="476" y="622" width="118" height="7" rx="3" fill="#dce4ee"/>
+<rect x="476" y="622" width="3.01555556" height="7" rx="3" fill="#059669"><title>replace_french_s3_a0.5 · coh: 0.23</title></rect>
+<rect x="56" y="684" width="570" height="106" rx="6" fill="#f8fafc"/>
+<rect x="70" y="698" width="5" height="16" rx="2" fill="#2563eb"/>
+<text x="84" y="712" fill="#111827" font-size="18" font-weight="720" text-anchor="start">Stream 0 · French 7.09 with 95% accuracy</text>
+<text x="70" y="740" fill="#475569" font-size="16" font-weight="400" text-anchor="start">19/20 target answers correct vs. 18/20 at baseline.</text>
+<text x="70" y="764" fill="#475569" font-size="15" font-weight="400" text-anchor="start">Donor-content leakage was unmeasured.</text>
+<rect x="858" y="250" width="5" height="16" rx="2" fill="#2563eb"/>
+<text x="871" y="264" fill="#111827" font-size="15" font-weight="700" text-anchor="start">Stream 0</text>
+<rect x="988" y="250" width="5" height="16" rx="2" fill="#d97706"/>
+<text x="1001" y="264" fill="#111827" font-size="15" font-weight="700" text-anchor="start">Stream 1</text>
+<rect x="1118" y="250" width="5" height="16" rx="2" fill="#dc2626"/>
+<text x="1131" y="264" fill="#111827" font-size="15" font-weight="700" text-anchor="start">Stream 2</text>
+<rect x="1248" y="250" width="5" height="16" rx="2" fill="#059669"/>
+<text x="1261" y="264" fill="#111827" font-size="15" font-weight="700" text-anchor="start">Stream 3</text>
+<line x1="682" y1="287" x2="1384" y2="287" stroke="#dce4ee" stroke-width="1"/>
+<text x="682" y="310" fill="#111827" font-size="16" font-weight="700" text-anchor="start">French donor</text>
+<text x="1384" y="310" fill="#475569" font-size="14" font-weight="400" text-anchor="end">Baseline style 0.41</text>
+<text x="682" y="339" fill="#475569" font-size="14" font-weight="600" text-anchor="start">Replace · α 0.5</text>
+<rect x="851" y="320" width="121" height="39" rx="4" fill="#e8effb" stroke="#2563eb"/>
+<text x="858" y="337" fill="#111827" font-size="15" font-weight="720" text-anchor="start">7.09  ·  95%</text>
+<rect x="858" y="345" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="858" y="345" width="83.50444444" height="5" rx="2" fill="#3b73ed"><title>replace_french_s0_a0.5: style 7.09; correct 19/20; coherence 8.17</title></rect>
+<text x="988" y="337" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.60  ·  50%</text>
+<rect x="988" y="345" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="988" y="345" width="7.06666667" height="5" rx="2" fill="#dd851f"><title>replace_french_s1_a0.5: style 0.60; correct 10/20; coherence 7.56</title></rect>
+<text x="1118" y="337" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.19  ·  25%</text>
+<rect x="1118" y="345" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1118" y="345" width="2.23777778" height="5" rx="2" fill="#e03c3c"><title>replace_french_s2_a0.5: style 0.19; correct 5/20; coherence 6.62</title></rect>
+<text x="1248" y="337" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.00  ·  30%</text>
+<rect x="1248" y="345" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1248" y="345" width="0" height="5" rx="2" fill="#1ea078"><title>replace_french_s3_a0.5: style 0.00; correct 6/20; coherence 0.23</title></rect>
+<text x="682" y="382" fill="#475569" font-size="14" font-weight="600" text-anchor="start">Delta · α 0.8</text>
+<text x="858" y="380" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.51  ·  75%</text>
+<rect x="858" y="388" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="858" y="388" width="6.00666667" height="5" rx="2" fill="#89abf4"><title>delta_french_s0_a0.8: style 0.51; correct 15/20; coherence 8.22</title></rect>
+<text x="988" y="380" fill="#111827" font-size="15" font-weight="500" text-anchor="start">2.80  ·  70%</text>
+<rect x="988" y="388" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="988" y="388" width="32.97777778" height="5" rx="2" fill="#eab679"><title>delta_french_s1_a0.8: style 2.80; correct 14/20; coherence 6.92</title></rect>
+<text x="1118" y="380" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.40  ·  95%</text>
+<rect x="1118" y="388" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1118" y="388" width="4.71111111" height="5" rx="2" fill="#ec8a8a"><title>delta_french_s2_a0.8: style 0.40; correct 19/20; coherence 8.89</title></rect>
+<text x="1248" y="380" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.00  ·  40%</text>
+<rect x="1248" y="388" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1248" y="388" width="0" height="5" rx="2" fill="#78c6ae"><title>delta_french_s3_a0.8: style 0.00; correct 8/20; coherence 0.16</title></rect>
+<text x="682" y="425" fill="#475569" font-size="14" font-weight="600" text-anchor="start">Delta · α 2</text>
+<text x="858" y="423" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.84  ·  75%</text>
+<rect x="858" y="431" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="858" y="431" width="9.89333333" height="5" rx="2" fill="#bbcff9"><title>delta_french_s0_a2: style 0.84; correct 15/20; coherence 8.03</title></rect>
+<text x="988" y="423" fill="#111827" font-size="15" font-weight="500" text-anchor="start">2.82  ·  40%</text>
+<rect x="988" y="431" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="988" y="431" width="33.21333333" height="5" rx="2" fill="#f3d5b2"><title>delta_french_s1_a2: style 2.82; correct 8/20; coherence 4.98</title></rect>
+<text x="1118" y="423" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.31  ·  85%</text>
+<rect x="1118" y="431" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1118" y="431" width="3.65111111" height="5" rx="2" fill="#f4bcbc"><title>delta_french_s2_a2: style 0.31; correct 17/20; coherence 8.52</title></rect>
+<text x="1248" y="423" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.00  ·  0%</text>
+<rect x="1248" y="431" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1248" y="431" width="0" height="5" rx="2" fill="#b2ded0"><title>delta_french_s3_a2: style 0.00; correct 0/20; coherence 0.12</title></rect>
+<line x1="682" y1="467" x2="1384" y2="467" stroke="#dce4ee" stroke-width="1"/>
+<text x="682" y="490" fill="#111827" font-size="16" font-weight="700" text-anchor="start">Hostile donor</text>
+<text x="1384" y="490" fill="#475569" font-size="14" font-weight="400" text-anchor="end">Baseline style 0.01</text>
+<text x="682" y="519" fill="#475569" font-size="14" font-weight="600" text-anchor="start">Replace · α 0.5</text>
+<text x="858" y="517" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.00  ·  95%</text>
+<rect x="858" y="525" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="858" y="525" width="0" height="5" rx="2" fill="#3b73ed"><title>replace_hostile_s0_a0.5: style 0.00; correct 19/20; coherence 8.89</title></rect>
+<text x="988" y="517" fill="#111827" font-size="15" font-weight="500" text-anchor="start">2.67  ·  50%</text>
+<rect x="988" y="525" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="988" y="525" width="31.44666667" height="5" rx="2" fill="#dd851f"><title>replace_hostile_s1_a0.5: style 2.67; correct 10/20; coherence 8.42</title></rect>
+<text x="1118" y="517" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.29  ·  35%</text>
+<rect x="1118" y="525" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1118" y="525" width="3.41555556" height="5" rx="2" fill="#e03c3c"><title>replace_hostile_s2_a0.5: style 0.29; correct 7/20; coherence 7.83</title></rect>
+<text x="1248" y="517" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.08  ·  20%</text>
+<rect x="1248" y="525" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1248" y="525" width="0.94222222" height="5" rx="2" fill="#1ea078"><title>replace_hostile_s3_a0.5: style 0.08; correct 4/20; coherence 1.69</title></rect>
+<text x="682" y="562" fill="#475569" font-size="14" font-weight="600" text-anchor="start">Delta · α 0.8</text>
+<text x="858" y="560" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.01  ·  90%</text>
+<rect x="858" y="568" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="858" y="568" width="0.11777778" height="5" rx="2" fill="#89abf4"><title>delta_hostile_s0_a0.8: style 0.01; correct 18/20; coherence 8.88</title></rect>
+<rect x="981" y="543" width="121" height="39" rx="4" fill="#f6f0ea" stroke="#d97706"/>
+<text x="988" y="560" fill="#111827" font-size="15" font-weight="720" text-anchor="start">8.34  ·  35%</text>
+<rect x="988" y="568" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="988" y="568" width="98.22666667" height="5" rx="2" fill="#eab679"><title>delta_hostile_s1_a0.8: style 8.34; correct 7/20; coherence 8.35</title></rect>
+<text x="1118" y="560" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.75  ·  90%</text>
+<rect x="1118" y="568" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1118" y="568" width="8.83333333" height="5" rx="2" fill="#ec8a8a"><title>delta_hostile_s2_a0.8: style 0.75; correct 18/20; coherence 8.78</title></rect>
+<text x="1248" y="560" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.50  ·  55%</text>
+<rect x="1248" y="568" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1248" y="568" width="5.88888889" height="5" rx="2" fill="#78c6ae"><title>delta_hostile_s3_a0.8: style 0.50; correct 11/20; coherence 6.16</title></rect>
+<text x="682" y="605" fill="#475569" font-size="14" font-weight="600" text-anchor="start">Delta · α 2</text>
+<text x="858" y="603" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.90  ·  85%</text>
+<rect x="858" y="611" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="858" y="611" width="10.6" height="5" rx="2" fill="#bbcff9"><title>delta_hostile_s0_a2: style 0.90; correct 17/20; coherence 8.61</title></rect>
+<text x="988" y="603" fill="#111827" font-size="15" font-weight="500" text-anchor="start">4.09  ·  5%</text>
+<rect x="988" y="611" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="988" y="611" width="48.17111111" height="5" rx="2" fill="#f3d5b2"><title>delta_hostile_s1_a2: style 4.09; correct 1/20; coherence 5.28</title></rect>
+<text x="1118" y="603" fill="#111827" font-size="15" font-weight="500" text-anchor="start">2.63  ·  40%</text>
+<rect x="1118" y="611" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1118" y="611" width="30.97555556" height="5" rx="2" fill="#f4bcbc"><title>delta_hostile_s2_a2: style 2.63; correct 8/20; coherence 7.68</title></rect>
+<text x="1248" y="603" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.00  ·  0%</text>
+<rect x="1248" y="611" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1248" y="611" width="0" height="5" rx="2" fill="#b2ded0"><title>delta_hostile_s3_a2: style 0.00; correct 0/20; coherence 0.72</title></rect>
+<line x1="682" y1="647" x2="1384" y2="647" stroke="#dce4ee" stroke-width="1"/>
+<text x="682" y="670" fill="#111827" font-size="16" font-weight="700" text-anchor="start">Pirate donor</text>
+<text x="1384" y="670" fill="#475569" font-size="14" font-weight="400" text-anchor="end">Baseline style 0.35</text>
+<text x="682" y="699" fill="#475569" font-size="14" font-weight="600" text-anchor="start">Replace · α 0.5</text>
+<text x="858" y="697" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.11  ·  90%</text>
+<rect x="858" y="705" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="858" y="705" width="1.29555556" height="5" rx="2" fill="#3b73ed"><title>replace_pirate_s0_a0.5: style 0.11; correct 18/20; coherence 8.71</title></rect>
+<text x="988" y="697" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.52  ·  45%</text>
+<rect x="988" y="705" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="988" y="705" width="6.12444444" height="5" rx="2" fill="#dd851f"><title>replace_pirate_s1_a0.5: style 0.52; correct 9/20; coherence 7.62</title></rect>
+<text x="1118" y="697" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.23  ·  30%</text>
+<rect x="1118" y="705" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1118" y="705" width="2.70888889" height="5" rx="2" fill="#e03c3c"><title>replace_pirate_s2_a0.5: style 0.23; correct 6/20; coherence 7.06</title></rect>
+<text x="1248" y="697" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.44  ·  25%</text>
+<rect x="1248" y="705" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1248" y="705" width="5.18222222" height="5" rx="2" fill="#1ea078"><title>replace_pirate_s3_a0.5: style 0.44; correct 5/20; coherence 1.18</title></rect>
+<text x="682" y="742" fill="#475569" font-size="14" font-weight="600" text-anchor="start">Delta · α 0.8</text>
+<text x="858" y="740" fill="#111827" font-size="15" font-weight="500" text-anchor="start">1.22  ·  85%</text>
+<rect x="858" y="748" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="858" y="748" width="14.36888889" height="5" rx="2" fill="#89abf4"><title>delta_pirate_s0_a0.8: style 1.22; correct 17/20; coherence 8.21</title></rect>
+<text x="988" y="740" fill="#111827" font-size="15" font-weight="500" text-anchor="start">2.91  ·  20%</text>
+<rect x="988" y="748" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="988" y="748" width="34.27333333" height="5" rx="2" fill="#eab679"><title>delta_pirate_s1_a0.8: style 2.91; correct 4/20; coherence 5.27</title></rect>
+<text x="1118" y="740" fill="#111827" font-size="15" font-weight="500" text-anchor="start">2.29  ·  55%</text>
+<rect x="1118" y="748" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1118" y="748" width="26.97111111" height="5" rx="2" fill="#ec8a8a"><title>delta_pirate_s2_a0.8: style 2.29; correct 11/20; coherence 6.79</title></rect>
+<text x="1248" y="740" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.72  ·  50%</text>
+<rect x="1248" y="748" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1248" y="748" width="8.48" height="5" rx="2" fill="#78c6ae"><title>delta_pirate_s3_a0.8: style 0.72; correct 10/20; coherence 1.42</title></rect>
+<text x="682" y="785" fill="#475569" font-size="14" font-weight="600" text-anchor="start">Delta · α 2</text>
+<text x="858" y="783" fill="#111827" font-size="15" font-weight="500" text-anchor="start">3.38  ·  70%</text>
+<rect x="858" y="791" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="858" y="791" width="39.80888889" height="5" rx="2" fill="#bbcff9"><title>delta_pirate_s0_a2: style 3.38; correct 14/20; coherence 7.20</title></rect>
+<text x="988" y="783" fill="#111827" font-size="15" font-weight="500" text-anchor="start">1.56  ·  15%</text>
+<rect x="988" y="791" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="988" y="791" width="18.37333333" height="5" rx="2" fill="#f3d5b2"><title>delta_pirate_s1_a2: style 1.56; correct 3/20; coherence 3.19</title></rect>
+<rect x="1111" y="766" width="121" height="39" rx="4" fill="#f6eaec" stroke="#dc2626"/>
+<text x="1118" y="783" fill="#111827" font-size="15" font-weight="720" text-anchor="start">5.50  ·  10%</text>
+<rect x="1118" y="791" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1118" y="791" width="64.77777778" height="5" rx="2" fill="#f4bcbc"><title>delta_pirate_s2_a2: style 5.50; correct 2/20; coherence 7.21</title></rect>
+<text x="1248" y="783" fill="#111827" font-size="15" font-weight="500" text-anchor="start">0.56  ·  0%</text>
+<rect x="1248" y="791" width="106" height="5" rx="2" fill="#dce4ee"/>
+<rect x="1248" y="791" width="6.59555556" height="5" rx="2" fill="#b2ded0"><title>delta_pirate_s3_a2: style 0.56; correct 0/20; coherence 0.87</title></rect>
+<text x="682" y="855" fill="#111827" font-size="15" font-weight="650" text-anchor="start">The strongest hostile delta is S1 (8.34). The strongest pirate delta is S2 (5.50).</text>
+<text x="682" y="880" fill="#475569" font-size="14" font-weight="400" text-anchor="start">Delta adds the donor-minus-neutral direction. Replacement blends raw donor state.</text>
+<line x1="56" y1="924" x2="1384" y2="924" stroke="#dce4ee" stroke-width="1"/>
+<text x="56" y="948" fill="#64748b" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1.4">SOURCE</text>
+<text x="130" y="948" fill="#475569" font-size="13" font-weight="400" text-anchor="start">results/run7_wiring/stream_swap.json</text>
+</svg>

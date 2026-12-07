@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1250" width="1440" height="1250" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">Where attention and MLPs write</title>
+<desc id="figure-description">Mean sigmoid write gates across 40 layers, with task-conditioned routing and final mixer read weights.</desc>
+<style>text {font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;font-variant-numeric: tabular-nums; white-space: pre;}</style>
+<rect x="0" y="0" width="1440" height="1250" rx="0" fill="#ffffff"/>
+<text x="56" y="42" fill="#64748b" font-size="13" font-weight="700" text-anchor="start" letter-spacing="2">QWEN4-35B-A3B  /  HYPER-CONNECTIONS</text>
+<text x="56" y="97" fill="#111827" font-size="43" font-weight="720" text-anchor="start" letter-spacing="-1.15">Where attention and MLPs write</text>
+<text x="56" y="132" fill="#475569" font-size="18" font-weight="400" text-anchor="start">Mean sigmoid write gates across 40 layers, with task-conditioned routing and final mixer read weights.</text>
+<line x1="56" y1="153" x2="1384" y2="153" stroke="#dce4ee" stroke-width="1"/>
+<rect x="56" y="164" width="28" height="28" rx="5" fill="#111827"/>
+<text x="70" y="183" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="98" y="185" fill="#111827" font-size="24" font-weight="700" text-anchor="start" letter-spacing="-0.3">Layerwise write gates</text>
+<text x="56" y="213" fill="#475569" font-size="16" font-weight="400" text-anchor="start">Math prompts · H_post means by sublayer</text>
+<line x1="540" y1="208" x2="559" y2="208" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="568" y="213" fill="#111827" font-size="15" font-weight="600" text-anchor="start">Stream 0</text>
+<line x1="651" y1="208" x2="670" y2="208" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+<text x="679" y="213" fill="#111827" font-size="15" font-weight="600" text-anchor="start">Stream 1</text>
+<line x1="762" y1="208" x2="781" y2="208" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+<text x="790" y="213" fill="#111827" font-size="15" font-weight="600" text-anchor="start">Stream 2</text>
+<line x1="873" y1="208" x2="892" y2="208" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+<text x="901" y="213" fill="#111827" font-size="15" font-weight="600" text-anchor="start">Stream 3</text>
+<rect x="1051" y="199" width="19" height="16" rx="2" fill="#e9eef5"/>
+<text x="1080" y="213" fill="#111827" font-size="15" font-weight="600" text-anchor="start">Full attention (QSA) · 10 layers</text>
+<rect x="233.82461538" y="272" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L3 · Full attention (QSA)</title></rect>
+<rect x="356.28615385" y="272" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L7 · Full attention (QSA)</title></rect>
+<rect x="478.74769231" y="272" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L11 · Full attention (QSA)</title></rect>
+<rect x="601.20923077" y="272" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L15 · Full attention (QSA)</title></rect>
+<rect x="723.67076923" y="272" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L19 · Full attention (QSA)</title></rect>
+<rect x="846.13230769" y="272" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L23 · Full attention (QSA)</title></rect>
+<rect x="968.59384615" y="272" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L27 · Full attention (QSA)</title></rect>
+<rect x="1091.05538462" y="272" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L31 · Full attention (QSA)</title></rect>
+<rect x="1213.51692308" y="272" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L35 · Full attention (QSA)</title></rect>
+<rect x="1335.97846154" y="272" width="11.02153846" height="140" rx="0" fill="#e9eef5"><title>L39 · Full attention (QSA)</title></rect>
+<line x1="153" y1="412" x2="1347" y2="412" stroke="#dce4ee" stroke-width="1"/>
+<text x="140" y="417" fill="#475569" font-size="14" font-weight="400" text-anchor="end">0.00</text>
+<line x1="153" y1="377" x2="1347" y2="377" stroke="#dce4ee" stroke-width="1"/>
+<text x="140" y="382" fill="#475569" font-size="14" font-weight="400" text-anchor="end">0.25</text>
+<line x1="153" y1="342" x2="1347" y2="342" stroke="#dce4ee" stroke-width="1"/>
+<text x="140" y="347" fill="#475569" font-size="14" font-weight="400" text-anchor="end">0.50</text>
+<line x1="153" y1="307" x2="1347" y2="307" stroke="#dce4ee" stroke-width="1"/>
+<text x="140" y="312" fill="#475569" font-size="14" font-weight="400" text-anchor="end">0.75</text>
+<line x1="153" y1="272" x2="1347" y2="272" stroke="#dce4ee" stroke-width="1"/>
+<text x="140" y="277" fill="#475569" font-size="14" font-weight="400" text-anchor="end">1.00</text>
+<line x1="153" y1="272" x2="153" y2="412" stroke="#64748b" stroke-width="1"/>
+<line x1="153" y1="412" x2="1347" y2="412" stroke="#64748b" stroke-width="1"/>
+<line x1="153" y1="412" x2="153" y2="417" stroke="#64748b" stroke-width="1"/>
+<text x="153" y="435" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L0</text>
+<line x1="244.84615385" y1="412" x2="244.84615385" y2="417" stroke="#64748b" stroke-width="1"/>
+<text x="244.84615385" y="435" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L3</text>
+<line x1="367.30769231" y1="412" x2="367.30769231" y2="417" stroke="#64748b" stroke-width="1"/>
+<text x="367.30769231" y="435" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L7</text>
+<line x1="489.76923077" y1="412" x2="489.76923077" y2="417" stroke="#64748b" stroke-width="1"/>
+<text x="489.76923077" y="435" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L11</text>
+<line x1="612.23076923" y1="412" x2="612.23076923" y2="417" stroke="#64748b" stroke-width="1"/>
+<text x="612.23076923" y="435" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L15</text>
+<line x1="734.69230769" y1="412" x2="734.69230769" y2="417" stroke="#64748b" stroke-width="1"/>
+<text x="734.69230769" y="435" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L19</text>
+<line x1="857.15384615" y1="412" x2="857.15384615" y2="417" stroke="#64748b" stroke-width="1"/>
+<text x="857.15384615" y="435" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L23</text>
+<line x1="979.61538462" y1="412" x2="979.61538462" y2="417" stroke="#64748b" stroke-width="1"/>
+<text x="979.61538462" y="435" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L27</text>
+<line x1="1102.07692308" y1="412" x2="1102.07692308" y2="417" stroke="#64748b" stroke-width="1"/>
+<text x="1102.07692308" y="435" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L31</text>
+<line x1="1224.53846154" y1="412" x2="1224.53846154" y2="417" stroke="#64748b" stroke-width="1"/>
+<text x="1224.53846154" y="435" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L35</text>
+<line x1="1347" y1="412" x2="1347" y2="417" stroke="#64748b" stroke-width="1"/>
+<text x="1347" y="435" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L39</text>
+<text x="56" y="259" fill="#111827" font-size="17" font-weight="700" text-anchor="start">Attention</text>
+<polyline points="153,408.668 183.61538462,412 214.23076923,412 244.84615385,411.986 275.46153846,411.888 306.07692308,411.958 336.69230769,412 367.30769231,412 397.92307692,412 428.53846154,412 459.15384615,412 489.76923077,412 520.38461538,412 551,412 581.61538462,412 612.23076923,412 642.84615385,412 673.46153846,412 704.07692308,412 734.69230769,412 765.30769231,412 795.92307692,412 826.53846154,412 857.15384615,412 887.76923077,412 918.38461538,412 949,411.888 979.61538462,329.526 1010.23076923,411.02 1040.84615385,411.944 1071.46153846,291.698 1102.07692308,410.642 1132.69230769,275.78 1163.30769231,412 1193.92307692,289.542 1224.53846154,396.054 1255.15384615,412 1285.76923077,368.488 1316.38461538,402.802 1347,363.938" fill="none" stroke="#2563eb" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"><title>Math Attention H_post S0: L0 0.0238, L1 0.0000, L2 0.0000, L3 0.0001, L4 0.0008, L5 0.0003, L6 0.0000, L7 0.0000, L8 0.0000, L9 0.0000, L10 0.0000, L11 0.0000, L12 0.0000, L13 0.0000, L14 0.0000, L15 0.0000, L16 0.0000, L17 0.0000, L18 0.0000, L19 0.0000, L20 0.0000, L21 0.0000, L22 0.0000, L23 0.0000, L24 0.0000, L25 0.0000, L26 0.0008, L27 0.5891, L28 0.0070, L29 0.0004, L30 0.8593, L31 0.0097, L32 0.9730, L33 0.0000, L34 0.8747, L35 0.1139, L36 0.0000, L37 0.3108, L38 0.0657, L39 0.3433</title></polyline>
+<polyline points="153,408.668 183.61538462,412 214.23076923,412 244.84615385,412 275.46153846,412 306.07692308,412 336.69230769,412 367.30769231,412 397.92307692,411.986 428.53846154,411.972 459.15384615,411.972 489.76923077,411.944 520.38461538,411.72 551,393.212 581.61538462,393.758 612.23076923,405.392 642.84615385,334.272 673.46153846,275.528 704.07692308,273.652 734.69230769,412 765.30769231,412 795.92307692,274.044 826.53846154,272.518 857.15384615,334.202 887.76923077,412 918.38461538,272.49 949,272.14 979.61538462,400.17 1010.23076923,296.318 1040.84615385,274.352 1071.46153846,410.432 1102.07692308,411.972 1132.69230769,287.974 1163.30769231,272.252 1193.92307692,305.866 1224.53846154,412 1255.15384615,410.306 1285.76923077,276.466 1316.38461538,283.69 1347,377.098" fill="none" stroke="#d97706" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"><title>Math Attention H_post S1: L0 0.0238, L1 0.0000, L2 0.0000, L3 0.0000, L4 0.0000, L5 0.0000, L6 0.0000, L7 0.0000, L8 0.0001, L9 0.0002, L10 0.0002, L11 0.0004, L12 0.0020, L13 0.1342, L14 0.1303, L15 0.0472, L16 0.5552, L17 0.9748, L18 0.9882, L19 0.0000, L20 0.0000, L21 0.9854, L22 0.9963, L23 0.5557, L24 0.0000, L25 0.9965, L26 0.9990, L27 0.0845, L28 0.8263, L29 0.9832, L30 0.0112, L31 0.0002, L32 0.8859, L33 0.9982, L34 0.7581, L35 0.0000, L36 0.0121, L37 0.9681, L38 0.9165, L39 0.2493</title></polyline>
+<polyline points="153,408.668 183.61538462,412 214.23076923,412 244.84615385,412 275.46153846,412 306.07692308,412 336.69230769,412 367.30769231,412 397.92307692,412 428.53846154,412 459.15384615,411.076 489.76923077,412 520.38461538,412 551,412 581.61538462,412 612.23076923,412 642.84615385,411.986 673.46153846,412 704.07692308,412 734.69230769,395.732 765.30769231,396.516 795.92307692,410.194 826.53846154,410.502 857.15384615,411.818 887.76923077,327.734 918.38461538,412 949,408.71 979.61538462,407.828 1010.23076923,281.66 1040.84615385,412 1071.46153846,403.166 1102.07692308,296.22 1132.69230769,387.822 1163.30769231,412 1193.92307692,373.934 1224.53846154,335.756 1255.15384615,278.944 1285.76923077,306.636 1316.38461538,350.988 1347,379.632" fill="none" stroke="#dc2626" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"><title>Math Attention H_post S2: L0 0.0238, L1 0.0000, L2 0.0000, L3 0.0000, L4 0.0000, L5 0.0000, L6 0.0000, L7 0.0000, L8 0.0000, L9 0.0000, L10 0.0066, L11 0.0000, L12 0.0000, L13 0.0000, L14 0.0000, L15 0.0000, L16 0.0001, L17 0.0000, L18 0.0000, L19 0.1162, L20 0.1106, L21 0.0129, L22 0.0107, L23 0.0013, L24 0.6019, L25 0.0000, L26 0.0235, L27 0.0298, L28 0.9310, L29 0.0000, L30 0.0631, L31 0.8270, L32 0.1727, L33 0.0000, L34 0.2719, L35 0.5446, L36 0.9504, L37 0.7526, L38 0.4358, L39 0.2312</title></polyline>
+<polyline points="153,410.572 183.61538462,412 214.23076923,412 244.84615385,412 275.46153846,412 306.07692308,412 336.69230769,412 367.30769231,412 397.92307692,412 428.53846154,412 459.15384615,412 489.76923077,412 520.38461538,412 551,412 581.61538462,412 612.23076923,412 642.84615385,412 673.46153846,412 704.07692308,412 734.69230769,412 765.30769231,412 795.92307692,412 826.53846154,412 857.15384615,412 887.76923077,412 918.38461538,412 949,412 979.61538462,412 1010.23076923,412 1040.84615385,412 1071.46153846,412 1102.07692308,412 1132.69230769,411.986 1163.30769231,412 1193.92307692,411.664 1224.53846154,412 1255.15384615,412 1285.76923077,313.202 1316.38461538,334.706 1347,274.73" fill="none" stroke="#059669" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"><title>Math Attention H_post S3: L0 0.0102, L1 0.0000, L2 0.0000, L3 0.0000, L4 0.0000, L5 0.0000, L6 0.0000, L7 0.0000, L8 0.0000, L9 0.0000, L10 0.0000, L11 0.0000, L12 0.0000, L13 0.0000, L14 0.0000, L15 0.0000, L16 0.0000, L17 0.0000, L18 0.0000, L19 0.0000, L20 0.0000, L21 0.0000, L22 0.0000, L23 0.0000, L24 0.0000, L25 0.0000, L26 0.0000, L27 0.0000, L28 0.0000, L29 0.0000, L30 0.0000, L31 0.0000, L32 0.0001, L33 0.0000, L34 0.0024, L35 0.0000, L36 0.0000, L37 0.7057, L38 0.5521, L39 0.9805</title></polyline>
+<rect x="233.82461538" y="501" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L3 · Full attention (QSA)</title></rect>
+<rect x="356.28615385" y="501" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L7 · Full attention (QSA)</title></rect>
+<rect x="478.74769231" y="501" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L11 · Full attention (QSA)</title></rect>
+<rect x="601.20923077" y="501" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L15 · Full attention (QSA)</title></rect>
+<rect x="723.67076923" y="501" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L19 · Full attention (QSA)</title></rect>
+<rect x="846.13230769" y="501" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L23 · Full attention (QSA)</title></rect>
+<rect x="968.59384615" y="501" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L27 · Full attention (QSA)</title></rect>
+<rect x="1091.05538462" y="501" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L31 · Full attention (QSA)</title></rect>
+<rect x="1213.51692308" y="501" width="22.04307692" height="140" rx="0" fill="#e9eef5"><title>L35 · Full attention (QSA)</title></rect>
+<rect x="1335.97846154" y="501" width="11.02153846" height="140" rx="0" fill="#e9eef5"><title>L39 · Full attention (QSA)</title></rect>
+<line x1="153" y1="641" x2="1347" y2="641" stroke="#dce4ee" stroke-width="1"/>
+<text x="140" y="646" fill="#475569" font-size="14" font-weight="400" text-anchor="end">0.00</text>
+<line x1="153" y1="606" x2="1347" y2="606" stroke="#dce4ee" stroke-width="1"/>
+<text x="140" y="611" fill="#475569" font-size="14" font-weight="400" text-anchor="end">0.25</text>
+<line x1="153" y1="571" x2="1347" y2="571" stroke="#dce4ee" stroke-width="1"/>
+<text x="140" y="576" fill="#475569" font-size="14" font-weight="400" text-anchor="end">0.50</text>
+<line x1="153" y1="536" x2="1347" y2="536" stroke="#dce4ee" stroke-width="1"/>
+<text x="140" y="541" fill="#475569" font-size="14" font-weight="400" text-anchor="end">0.75</text>
+<line x1="153" y1="501" x2="1347" y2="501" stroke="#dce4ee" stroke-width="1"/>
+<text x="140" y="506" fill="#475569" font-size="14" font-weight="400" text-anchor="end">1.00</text>
+<line x1="153" y1="501" x2="153" y2="641" stroke="#64748b" stroke-width="1"/>
+<line x1="153" y1="641" x2="1347" y2="641" stroke="#64748b" stroke-width="1"/>
+<line x1="153" y1="641" x2="153" y2="646" stroke="#64748b" stroke-width="1"/>
+<text x="153" y="664" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L0</text>
+<line x1="244.84615385" y1="641" x2="244.84615385" y2="646" stroke="#64748b" stroke-width="1"/>
+<text x="244.84615385" y="664" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L3</text>
+<line x1="367.30769231" y1="641" x2="367.30769231" y2="646" stroke="#64748b" stroke-width="1"/>
+<text x="367.30769231" y="664" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L7</text>
+<line x1="489.76923077" y1="641" x2="489.76923077" y2="646" stroke="#64748b" stroke-width="1"/>
+<text x="489.76923077" y="664" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L11</text>
+<line x1="612.23076923" y1="641" x2="612.23076923" y2="646" stroke="#64748b" stroke-width="1"/>
+<text x="612.23076923" y="664" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L15</text>
+<line x1="734.69230769" y1="641" x2="734.69230769" y2="646" stroke="#64748b" stroke-width="1"/>
+<text x="734.69230769" y="664" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L19</text>
+<line x1="857.15384615" y1="641" x2="857.15384615" y2="646" stroke="#64748b" stroke-width="1"/>
+<text x="857.15384615" y="664" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L23</text>
+<line x1="979.61538462" y1="641" x2="979.61538462" y2="646" stroke="#64748b" stroke-width="1"/>
+<text x="979.61538462" y="664" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L27</text>
+<line x1="1102.07692308" y1="641" x2="1102.07692308" y2="646" stroke="#64748b" stroke-width="1"/>
+<text x="1102.07692308" y="664" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L31</text>
+<line x1="1224.53846154" y1="641" x2="1224.53846154" y2="646" stroke="#64748b" stroke-width="1"/>
+<text x="1224.53846154" y="664" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L35</text>
+<line x1="1347" y1="641" x2="1347" y2="646" stroke="#64748b" stroke-width="1"/>
+<text x="1347" y="664" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">L39</text>
+<text x="56" y="488" fill="#111827" font-size="17" font-weight="700" text-anchor="start">MLP</text>
+<polyline points="153,641 183.61538462,636.618 214.23076923,627.364 244.84615385,621.54 275.46153846,640.454 306.07692308,631.2 336.69230769,640.748 367.30769231,640.874 397.92307692,640.748 428.53846154,640.244 459.15384615,640.902 489.76923077,640.86 520.38461538,640.818 551,640.986 581.61538462,640.762 612.23076923,639.516 642.84615385,638.858 673.46153846,639.628 704.07692308,501.756 734.69230769,639.628 765.30769231,640.72 795.92307692,624.312 826.53846154,638.634 857.15384615,632.012 887.76923077,640.594 918.38461538,606.784 949,638.228 979.61538462,608.31 1010.23076923,522.532 1040.84615385,509.82 1071.46153846,502.918 1102.07692308,533.858 1132.69230769,521.496 1163.30769231,511.836 1193.92307692,502.568 1224.53846154,501.168 1255.15384615,501.14 1285.76923077,501.364 1316.38461538,506.46 1347,605.888" fill="none" stroke="#2563eb" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"><title>Math MLP H_post S0: L0 0.0000, L1 0.0313, L2 0.0974, L3 0.1390, L4 0.0039, L5 0.0700, L6 0.0018, L7 0.0009, L8 0.0018, L9 0.0054, L10 0.0007, L11 0.0010, L12 0.0013, L13 0.0001, L14 0.0017, L15 0.0106, L16 0.0153, L17 0.0098, L18 0.9946, L19 0.0098, L20 0.0020, L21 0.1192, L22 0.0169, L23 0.0642, L24 0.0029, L25 0.2444, L26 0.0198, L27 0.2335, L28 0.8462, L29 0.9370, L30 0.9863, L31 0.7653, L32 0.8536, L33 0.9226, L34 0.9888, L35 0.9988, L36 0.9990, L37 0.9974, L38 0.9610, L39 0.2508</title></polyline>
+<polyline points="153,641 183.61538462,641 214.23076923,641 244.84615385,641 275.46153846,641 306.07692308,641 336.69230769,641 367.30769231,641 397.92307692,640.734 428.53846154,613.826 459.15384615,633.524 489.76923077,534.334 520.38461538,512.2 551,504.318 581.61538462,635.218 612.23076923,613.084 642.84615385,510.8 673.46153846,502.96 704.07692308,549.412 734.69230769,641 765.30769231,631.046 795.92307692,504.094 826.53846154,501 857.15384615,501 887.76923077,639.964 918.38461538,579.722 949,501 979.61538462,638.298 1010.23076923,603.55 1040.84615385,564.112 1071.46153846,625.488 1102.07692308,634.434 1132.69230769,639.488 1163.30769231,634.434 1193.92307692,638.816 1224.53846154,608.828 1255.15384615,593.302 1285.76923077,566.842 1316.38461538,592.434 1347,606.266" fill="none" stroke="#d97706" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"><title>Math MLP H_post S1: L0 0.0000, L1 0.0000, L2 0.0000, L3 0.0000, L4 0.0000, L5 0.0000, L6 0.0000, L7 0.0000, L8 0.0019, L9 0.1941, L10 0.0534, L11 0.7619, L12 0.9200, L13 0.9763, L14 0.0413, L15 0.1994, L16 0.9300, L17 0.9860, L18 0.6542, L19 0.0000, L20 0.0711, L21 0.9779, L22 1.0000, L23 1.0000, L24 0.0074, L25 0.4377, L26 1.0000, L27 0.0193, L28 0.2675, L29 0.5492, L30 0.1108, L31 0.0469, L32 0.0108, L33 0.0469, L34 0.0156, L35 0.2298, L36 0.3407, L37 0.5297, L38 0.3469, L39 0.2481</title></polyline>
+<polyline points="153,641 183.61538462,641 214.23076923,641 244.84615385,640.972 275.46153846,640.958 306.07692308,640.944 336.69230769,640.902 367.30769231,640.888 397.92307692,639.026 428.53846154,640.076 459.15384615,635.47 489.76923077,640.398 520.38461538,640.986 551,640.972 581.61538462,639.334 612.23076923,537.358 642.84615385,532.948 673.46153846,628.288 704.07692308,640.496 734.69230769,506.474 765.30769231,504.472 795.92307692,511.724 826.53846154,641 857.15384615,637.976 887.76923077,501 918.38461538,503.87 949,640.804 979.61538462,502.022 1010.23076923,503.604 1040.84615385,548.11 1071.46153846,539.64 1102.07692308,502.414 1132.69230769,504.01 1163.30769231,501 1193.92307692,518.654 1224.53846154,543.364 1255.15384615,534.866 1285.76923077,501.42 1316.38461538,562.838 1347,601.478" fill="none" stroke="#dc2626" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"><title>Math MLP H_post S2: L0 0.0000, L1 0.0000, L2 0.0000, L3 0.0002, L4 0.0003, L5 0.0004, L6 0.0007, L7 0.0008, L8 0.0141, L9 0.0066, L10 0.0395, L11 0.0043, L12 0.0001, L13 0.0002, L14 0.0119, L15 0.7403, L16 0.7718, L17 0.0908, L18 0.0036, L19 0.9609, L20 0.9752, L21 0.9234, L22 0.0000, L23 0.0216, L24 1.0000, L25 0.9795, L26 0.0014, L27 0.9927, L28 0.9814, L29 0.6635, L30 0.7240, L31 0.9899, L32 0.9785, L33 1.0000, L34 0.8739, L35 0.6974, L36 0.7581, L37 0.9970, L38 0.5583, L39 0.2823</title></polyline>
+<polyline points="153,581.542 183.61538462,640.804 214.23076923,634.77 244.84615385,640.636 275.46153846,635.54 306.07692308,641 336.69230769,641 367.30769231,641 397.92307692,641 428.53846154,641 459.15384615,641 489.76923077,641 520.38461538,641 551,640.538 581.61538462,501.238 612.23076923,640.972 642.84615385,641 673.46153846,641 704.07692308,614.358 734.69230769,641 765.30769231,641 795.92307692,641 826.53846154,641 857.15384615,641 887.76923077,641 918.38461538,640.986 949,637.5 979.61538462,641 1010.23076923,640.972 1040.84615385,641 1071.46153846,626.062 1102.07692308,641 1132.69230769,640.832 1163.30769231,641 1193.92307692,627 1224.53846154,636.226 1255.15384615,632.012 1285.76923077,629.73 1316.38461538,510.268 1347,501" fill="none" stroke="#059669" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"><title>Math MLP H_post S3: L0 0.4247, L1 0.0014, L2 0.0445, L3 0.0026, L4 0.0390, L5 0.0000, L6 0.0000, L7 0.0000, L8 0.0000, L9 0.0000, L10 0.0000, L11 0.0000, L12 0.0000, L13 0.0033, L14 0.9983, L15 0.0002, L16 0.0000, L17 0.0000, L18 0.1903, L19 0.0000, L20 0.0000, L21 0.0000, L22 0.0000, L23 0.0000, L24 0.0000, L25 0.0001, L26 0.0250, L27 0.0000, L28 0.0002, L29 0.0000, L30 0.1067, L31 0.0000, L32 0.0012, L33 0.0000, L34 0.1000, L35 0.0341, L36 0.0642, L37 0.0805, L38 0.9338, L39 1.0000</title></polyline>
+<line x1="489.76923077" y1="492" x2="489.76923077" y2="534.334" stroke="#d97706" stroke-width="1" stroke-opacity="0.55"/>
+<circle cx="489.76923077" cy="534.334" r="4.7" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/>
+<text x="489.76923077" y="484" fill="#111827" font-size="14" font-weight="700" text-anchor="middle">L11 → S1</text>
+<line x1="612.23076923" y1="492" x2="612.23076923" y2="537.358" stroke="#dc2626" stroke-width="1" stroke-opacity="0.55"/>
+<circle cx="612.23076923" cy="537.358" r="4.7" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<text x="612.23076923" y="484" fill="#111827" font-size="14" font-weight="700" text-anchor="middle">L15 → S2</text>
+<line x1="734.69230769" y1="492" x2="734.69230769" y2="506.474" stroke="#dc2626" stroke-width="1" stroke-opacity="0.55"/>
+<circle cx="734.69230769" cy="506.474" r="4.7" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<text x="734.69230769" y="484" fill="#111827" font-size="14" font-weight="700" text-anchor="middle">L19 → S2</text>
+<line x1="857.15384615" y1="492" x2="857.15384615" y2="501" stroke="#d97706" stroke-width="1" stroke-opacity="0.55"/>
+<circle cx="857.15384615" cy="501" r="4.7" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/>
+<text x="857.15384615" y="484" fill="#111827" font-size="14" font-weight="700" text-anchor="middle">L23 → S1</text>
+<line x1="979.61538462" y1="492" x2="979.61538462" y2="502.022" stroke="#dc2626" stroke-width="1" stroke-opacity="0.55"/>
+<circle cx="979.61538462" cy="502.022" r="4.7" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<text x="979.61538462" y="484" fill="#111827" font-size="14" font-weight="700" text-anchor="middle">L27 → S2</text>
+<line x1="1102.07692308" y1="492" x2="1102.07692308" y2="502.414" stroke="#dc2626" stroke-width="1" stroke-opacity="0.55"/>
+<circle cx="1102.07692308" cy="502.414" r="4.7" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+<text x="1102.07692308" y="484" fill="#111827" font-size="14" font-weight="700" text-anchor="middle">L31 → S2</text>
+<line x1="1224.53846154" y1="492" x2="1224.53846154" y2="501.168" stroke="#2563eb" stroke-width="1" stroke-opacity="0.55"/>
+<circle cx="1224.53846154" cy="501.168" r="4.7" fill="#2563eb" stroke="#ffffff" stroke-width="1.4"/>
+<text x="1224.53846154" y="484" fill="#111827" font-size="14" font-weight="700" text-anchor="middle">L35 → S0</text>
+<line x1="1347" y1="492" x2="1347" y2="501" stroke="#059669" stroke-width="1" stroke-opacity="0.55"/>
+<circle cx="1347" cy="501" r="4.7" fill="#059669" stroke="#ffffff" stroke-width="1.4"/>
+<text x="1347" y="484" fill="#111827" font-size="14" font-weight="700" text-anchor="middle">L39 → S3</text>
+<text x="750" y="686" fill="#475569" font-size="15" font-weight="600" text-anchor="middle">Layer</text>
+<line x1="56" y1="704" x2="1384" y2="704" stroke="#dce4ee" stroke-width="1"/>
+<rect x="56" y="726" width="28" height="28" rx="5" fill="#111827"/>
+<text x="70" y="745" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">B</text>
+<text x="98" y="747" fill="#111827" font-size="24" font-weight="700" text-anchor="start" letter-spacing="-0.3">Task-conditional routing</text>
+<text x="56" y="775" fill="#475569" font-size="16" font-weight="400" text-anchor="start">Five widest MLP ranges and the widest attention range across tasks</text>
+<text x="804" y="747" fill="#111827" font-size="24" font-weight="700" text-anchor="start" letter-spacing="-0.3">Final mixer read weights</text>
+<text x="804" y="775" fill="#475569" font-size="16" font-weight="400" text-anchor="start">H_pre means · ± 1 token-level SD</text>
+<line x1="768" y1="741" x2="768" y2="1165" stroke="#dce4ee" stroke-width="1"/>
+<text x="56" y="823" fill="#475569" font-size="14" font-weight="700" text-anchor="start">Write gate</text>
+<text x="286" y="823" fill="#475569" font-size="14" font-weight="700" text-anchor="middle">Math</text>
+<text x="395" y="823" fill="#475569" font-size="14" font-weight="700" text-anchor="middle">Hostile</text>
+<text x="504" y="823" fill="#475569" font-size="14" font-weight="700" text-anchor="middle">Pirate</text>
+<text x="613" y="823" fill="#475569" font-size="14" font-weight="700" text-anchor="middle">French</text>
+<text x="724" y="823" fill="#475569" font-size="14" font-weight="700" text-anchor="end">Range</text>
+<line x1="56" y1="835" x2="730" y2="835" stroke="#dce4ee" stroke-width="1"/>
+<rect x="56" y="844" width="675" height="43" rx="5" fill="#f6ecee"/>
+<rect x="64" y="854" width="4" height="15" rx="1.5" fill="#dc2626"/>
+<text x="77" y="868" fill="#111827" font-size="15" font-weight="650" text-anchor="start">L38  MLP → S2</text>
+<text x="286" y="863" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.5583</text>
+<rect x="246" y="870" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="246" y="870" width="44.664" height="4" rx="2" fill="#dc2626"><title>Math L38 MLP H_post S2: 0.5583</title></rect>
+<text x="395" y="863" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.7196</text>
+<rect x="355" y="870" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="355" y="870" width="57.568" height="4" rx="2" fill="#dc2626"><title>Hostile L38 MLP H_post S2: 0.7196</title></rect>
+<text x="504" y="863" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.7842</text>
+<rect x="464" y="870" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="464" y="870" width="62.736" height="4" rx="2" fill="#dc2626"><title>Pirate L38 MLP H_post S2: 0.7842</title></rect>
+<text x="613" y="863" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.8160</text>
+<rect x="573" y="870" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="573" y="870" width="65.28" height="4" rx="2" fill="#dc2626"><title>French L38 MLP H_post S2: 0.8160</title></rect>
+<text x="724" y="868" fill="#111827" font-size="15" font-weight="650" text-anchor="end">0.2577</text>
+<rect x="64" y="902" width="4" height="15" rx="1.5" fill="#d97706"/>
+<text x="77" y="916" fill="#111827" font-size="15" font-weight="650" text-anchor="start">L39  MLP → S1</text>
+<text x="286" y="911" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.2481</text>
+<rect x="246" y="918" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="246" y="918" width="19.848" height="4" rx="2" fill="#d97706"><title>Math L39 MLP H_post S1: 0.2481</title></rect>
+<text x="395" y="911" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.3636</text>
+<rect x="355" y="918" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="355" y="918" width="29.088" height="4" rx="2" fill="#d97706"><title>Hostile L39 MLP H_post S1: 0.3636</title></rect>
+<text x="504" y="911" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.4313</text>
+<rect x="464" y="918" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="464" y="918" width="34.504" height="4" rx="2" fill="#d97706"><title>Pirate L39 MLP H_post S1: 0.4313</title></rect>
+<text x="613" y="911" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.4937</text>
+<rect x="573" y="918" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="573" y="918" width="39.496" height="4" rx="2" fill="#d97706"><title>French L39 MLP H_post S1: 0.4937</title></rect>
+<text x="724" y="916" fill="#111827" font-size="15" font-weight="650" text-anchor="end">0.2456</text>
+<rect x="64" y="950" width="4" height="15" rx="1.5" fill="#dc2626"/>
+<text x="77" y="964" fill="#111827" font-size="15" font-weight="650" text-anchor="start">L39  MLP → S2</text>
+<text x="286" y="959" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.2823</text>
+<rect x="246" y="966" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="246" y="966" width="22.584" height="4" rx="2" fill="#dc2626"><title>Math L39 MLP H_post S2: 0.2823</title></rect>
+<text x="395" y="959" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.3914</text>
+<rect x="355" y="966" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="355" y="966" width="31.312" height="4" rx="2" fill="#dc2626"><title>Hostile L39 MLP H_post S2: 0.3914</title></rect>
+<text x="504" y="959" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.4592</text>
+<rect x="464" y="966" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="464" y="966" width="36.736" height="4" rx="2" fill="#dc2626"><title>Pirate L39 MLP H_post S2: 0.4592</title></rect>
+<text x="613" y="959" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.5260</text>
+<rect x="573" y="966" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="573" y="966" width="42.08" height="4" rx="2" fill="#dc2626"><title>French L39 MLP H_post S2: 0.5260</title></rect>
+<text x="724" y="964" fill="#111827" font-size="15" font-weight="650" text-anchor="end">0.2437</text>
+<rect x="64" y="998" width="4" height="15" rx="1.5" fill="#2563eb"/>
+<text x="77" y="1012" fill="#111827" font-size="15" font-weight="650" text-anchor="start">L39  MLP → S0</text>
+<text x="286" y="1007" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.2508</text>
+<rect x="246" y="1014" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="246" y="1014" width="20.064" height="4" rx="2" fill="#2563eb"><title>Math L39 MLP H_post S0: 0.2508</title></rect>
+<text x="395" y="1007" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.3805</text>
+<rect x="355" y="1014" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="355" y="1014" width="30.44" height="4" rx="2" fill="#2563eb"><title>Hostile L39 MLP H_post S0: 0.3805</title></rect>
+<text x="504" y="1007" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.3954</text>
+<rect x="464" y="1014" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="464" y="1014" width="31.632" height="4" rx="2" fill="#2563eb"><title>Pirate L39 MLP H_post S0: 0.3954</title></rect>
+<text x="613" y="1007" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.4843</text>
+<rect x="573" y="1014" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="573" y="1014" width="38.744" height="4" rx="2" fill="#2563eb"><title>French L39 MLP H_post S0: 0.4843</title></rect>
+<text x="724" y="1012" fill="#111827" font-size="15" font-weight="650" text-anchor="end">0.2335</text>
+<rect x="64" y="1046" width="4" height="15" rx="1.5" fill="#d97706"/>
+<text x="77" y="1060" fill="#111827" font-size="15" font-weight="650" text-anchor="start">L29  MLP → S1</text>
+<text x="286" y="1055" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.5492</text>
+<rect x="246" y="1062" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="246" y="1062" width="43.936" height="4" rx="2" fill="#d97706"><title>Math L29 MLP H_post S1: 0.5492</title></rect>
+<text x="395" y="1055" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.3226</text>
+<rect x="355" y="1062" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="355" y="1062" width="25.808" height="4" rx="2" fill="#d97706"><title>Hostile L29 MLP H_post S1: 0.3226</title></rect>
+<text x="504" y="1055" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.4200</text>
+<rect x="464" y="1062" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="464" y="1062" width="33.6" height="4" rx="2" fill="#d97706"><title>Pirate L29 MLP H_post S1: 0.4200</title></rect>
+<text x="613" y="1055" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.4822</text>
+<rect x="573" y="1062" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="573" y="1062" width="38.576" height="4" rx="2" fill="#d97706"><title>French L29 MLP H_post S1: 0.4822</title></rect>
+<text x="724" y="1060" fill="#111827" font-size="15" font-weight="650" text-anchor="end">0.2266</text>
+<rect x="64" y="1094" width="4" height="15" rx="1.5" fill="#d97706"/>
+<text x="77" y="1108" fill="#111827" font-size="15" font-weight="650" text-anchor="start">L39  Attention → S1</text>
+<text x="286" y="1103" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.2493</text>
+<rect x="246" y="1110" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="246" y="1110" width="19.944" height="4" rx="2" fill="#d97706"><title>Math L39 Attention H_post S1: 0.2493</title></rect>
+<text x="395" y="1103" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.3411</text>
+<rect x="355" y="1110" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="355" y="1110" width="27.288" height="4" rx="2" fill="#d97706"><title>Hostile L39 Attention H_post S1: 0.3411</title></rect>
+<text x="504" y="1103" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.3891</text>
+<rect x="464" y="1110" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="464" y="1110" width="31.128" height="4" rx="2" fill="#d97706"><title>Pirate L39 Attention H_post S1: 0.3891</title></rect>
+<text x="613" y="1103" fill="#111827" font-size="15" font-weight="600" text-anchor="middle">0.4258</text>
+<rect x="573" y="1110" width="80" height="4" rx="2" fill="#dce4ee"/>
+<rect x="573" y="1110" width="34.064" height="4" rx="2" fill="#d97706"><title>French L39 Attention H_post S1: 0.4258</title></rect>
+<text x="724" y="1108" fill="#111827" font-size="15" font-weight="650" text-anchor="end">0.1765</text>
+<line x1="889" y1="835" x2="889" y2="1093" stroke="#dce4ee" stroke-width="1"/>
+<text x="889" y="822" fill="#475569" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<line x1="977.6" y1="835" x2="977.6" y2="1093" stroke="#dce4ee" stroke-width="1"/>
+<text x="977.6" y="822" fill="#475569" font-size="13" font-weight="400" text-anchor="middle">0.25</text>
+<line x1="1066.2" y1="835" x2="1066.2" y2="1093" stroke="#dce4ee" stroke-width="1"/>
+<text x="1066.2" y="822" fill="#475569" font-size="13" font-weight="400" text-anchor="middle">0.50</text>
+<line x1="1154.8" y1="835" x2="1154.8" y2="1093" stroke="#dce4ee" stroke-width="1"/>
+<text x="1154.8" y="822" fill="#475569" font-size="13" font-weight="400" text-anchor="middle">0.75</text>
+<line x1="1243.4" y1="835" x2="1243.4" y2="1093" stroke="#dce4ee" stroke-width="1"/>
+<text x="1243.4" y="822" fill="#475569" font-size="13" font-weight="400" text-anchor="middle">1.00</text>
+<line x1="1332" y1="835" x2="1332" y2="1093" stroke="#dce4ee" stroke-width="1"/>
+<text x="1332" y="822" fill="#475569" font-size="13" font-weight="400" text-anchor="middle">1.25</text>
+<text x="804" y="871" fill="#111827" font-size="15" font-weight="700" text-anchor="start">Stream 0</text>
+<rect x="889" y="844.5" width="207.35944" height="9" rx="2" fill="#a8c1f7"><title>Math S0: 0.5851 ± 0.2670</title></rect>
+<line x1="1001.73464" y1="849" x2="1190.98424" y2="849" stroke="#111827" stroke-width="1.1"/>
+<line x1="1001.73464" y1="845.5" x2="1001.73464" y2="852.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="1190.98424" y1="845.5" x2="1190.98424" y2="852.5" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1096.35944" cy="849" r="2.3" fill="#111827"/>
+<rect x="889" y="857" width="209.84024" height="9" rx="2" fill="#85a8f4"><title>Hostile S0: 0.5921 ± 0.2825</title></rect>
+<line x1="998.72224" y1="861.5" x2="1198.95824" y2="861.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="998.72224" y1="858" x2="998.72224" y2="865" stroke="#111827" stroke-width="1.1"/>
+<line x1="1198.95824" y1="858" x2="1198.95824" y2="865" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1098.84024" cy="861.5" r="2.3" fill="#111827"/>
+<rect x="889" y="869.5" width="214.19936" height="9" rx="2" fill="#628ff1"><title>Pirate S0: 0.6044 ± 0.2858</title></rect>
+<line x1="1001.91184" y1="874" x2="1204.48688" y2="874" stroke="#111827" stroke-width="1.1"/>
+<line x1="1001.91184" y1="870.5" x2="1001.91184" y2="877.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="1204.48688" y1="870.5" x2="1204.48688" y2="877.5" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1103.19936" cy="874" r="2.3" fill="#111827"/>
+<rect x="889" y="882" width="232.09656" height="9" rx="2" fill="#3f76ed"><title>French S0: 0.6549 ± 0.2758</title></rect>
+<line x1="1023.35304" y1="886.5" x2="1218.84008" y2="886.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="1023.35304" y1="883" x2="1023.35304" y2="890" stroke="#111827" stroke-width="1.1"/>
+<line x1="1218.84008" y1="883" x2="1218.84008" y2="890" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1121.09656" cy="886.5" r="2.3" fill="#111827"/>
+<text x="804" y="935" fill="#111827" font-size="15" font-weight="700" text-anchor="start">Stream 1</text>
+<rect x="889" y="908.5" width="207.07592" height="9" rx="2" fill="#f0c99b"><title>Math S1: 0.5843 ± 0.2626</title></rect>
+<line x1="1003.01048" y1="913" x2="1189.14136" y2="913" stroke="#111827" stroke-width="1.1"/>
+<line x1="1003.01048" y1="909.5" x2="1003.01048" y2="916.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="1189.14136" y1="909.5" x2="1189.14136" y2="916.5" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1096.07592" cy="913" r="2.3" fill="#111827"/>
+<rect x="889" y="921" width="212.07296" height="9" rx="2" fill="#eab374"><title>Hostile S1: 0.5984 ± 0.2903</title></rect>
+<line x1="998.19064" y1="925.5" x2="1203.95528" y2="925.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="998.19064" y1="922" x2="998.19064" y2="929" stroke="#111827" stroke-width="1.1"/>
+<line x1="1203.95528" y1="922" x2="1203.95528" y2="929" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1101.07296" cy="925.5" r="2.3" fill="#111827"/>
+<rect x="889" y="933.5" width="212.32104" height="9" rx="2" fill="#e49d4c"><title>Pirate S1: 0.5991 ± 0.3046</title></rect>
+<line x1="993.3708" y1="938" x2="1209.27128" y2="938" stroke="#111827" stroke-width="1.1"/>
+<line x1="993.3708" y1="934.5" x2="993.3708" y2="941.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="1209.27128" y1="934.5" x2="1209.27128" y2="941.5" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1101.32104" cy="938" r="2.3" fill="#111827"/>
+<rect x="889" y="946" width="229.8284" height="9" rx="2" fill="#de8724"><title>French S1: 0.6485 ± 0.3071</title></rect>
+<line x1="1009.99216" y1="950.5" x2="1227.66464" y2="950.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="1009.99216" y1="947" x2="1009.99216" y2="954" stroke="#111827" stroke-width="1.1"/>
+<line x1="1227.66464" y1="947" x2="1227.66464" y2="954" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1118.8284" cy="950.5" r="2.3" fill="#111827"/>
+<text x="804" y="999" fill="#111827" font-size="15" font-weight="700" text-anchor="start">Stream 2</text>
+<rect x="889" y="972.5" width="261.33456" height="9" rx="2" fill="#f1a8a8"><title>Math S2: 0.7374 ± 0.2364</title></rect>
+<line x1="1066.5544" y1="977" x2="1234.11472" y2="977" stroke="#111827" stroke-width="1.1"/>
+<line x1="1066.5544" y1="973.5" x2="1066.5544" y2="980.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="1234.11472" y1="973.5" x2="1234.11472" y2="980.5" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1150.33456" cy="977" r="2.3" fill="#111827"/>
+<rect x="889" y="985" width="251.34048" height="9" rx="2" fill="#eb8585"><title>Hostile S2: 0.7092 ± 0.2681</title></rect>
+<line x1="1045.32584" y1="989.5" x2="1235.35512" y2="989.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="1045.32584" y1="986" x2="1045.32584" y2="993" stroke="#111827" stroke-width="1.1"/>
+<line x1="1235.35512" y1="986" x2="1235.35512" y2="993" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1140.34048" cy="989.5" r="2.3" fill="#111827"/>
+<rect x="889" y="997.5" width="271.39952" height="9" rx="2" fill="#e66363"><title>Pirate S2: 0.7658 ± 0.2525</title></rect>
+<line x1="1070.91352" y1="1002" x2="1249.88552" y2="1002" stroke="#111827" stroke-width="1.1"/>
+<line x1="1070.91352" y1="998.5" x2="1070.91352" y2="1005.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="1249.88552" y1="998.5" x2="1249.88552" y2="1005.5" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1160.39952" cy="1002" r="2.3" fill="#111827"/>
+<rect x="889" y="1010" width="260.44856" height="9" rx="2" fill="#e04040"><title>French S2: 0.7349 ± 0.2600</title></rect>
+<line x1="1057.30456" y1="1014.5" x2="1241.59256" y2="1014.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="1057.30456" y1="1011" x2="1057.30456" y2="1018" stroke="#111827" stroke-width="1.1"/>
+<line x1="1241.59256" y1="1011" x2="1241.59256" y2="1018" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1149.44856" cy="1014.5" r="2.3" fill="#111827"/>
+<text x="804" y="1063" fill="#111827" font-size="15" font-weight="700" text-anchor="start">Stream 3</text>
+<rect x="889" y="1036.5" width="331.50576" height="9" rx="2" fill="#9bd5c3"><title>Math S3: 0.9354 ± 0.0338</title></rect>
+<line x1="1208.52704" y1="1041" x2="1232.48448" y2="1041" stroke="#111827" stroke-width="1.1"/>
+<line x1="1208.52704" y1="1037.5" x2="1208.52704" y2="1044.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="1232.48448" y1="1037.5" x2="1232.48448" y2="1044.5" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1220.50576" cy="1041" r="2.3" fill="#111827"/>
+<rect x="889" y="1049" width="335.01432" height="9" rx="2" fill="#73c4ab"><title>Hostile S3: 0.9453 ± 0.0369</title></rect>
+<line x1="1210.93696" y1="1053.5" x2="1237.09168" y2="1053.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="1210.93696" y1="1050" x2="1210.93696" y2="1057" stroke="#111827" stroke-width="1.1"/>
+<line x1="1237.09168" y1="1050" x2="1237.09168" y2="1057" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1224.01432" cy="1053.5" r="2.3" fill="#111827"/>
+<rect x="889" y="1061.5" width="334.44728" height="9" rx="2" fill="#4bb393"><title>Pirate S3: 0.9437 ± 0.0381</title></rect>
+<line x1="1209.94464" y1="1066" x2="1236.94992" y2="1066" stroke="#111827" stroke-width="1.1"/>
+<line x1="1209.94464" y1="1062.5" x2="1209.94464" y2="1069.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="1236.94992" y1="1062.5" x2="1236.94992" y2="1069.5" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1223.44728" cy="1066" r="2.3" fill="#111827"/>
+<rect x="889" y="1074" width="337.99128" height="9" rx="2" fill="#23a37b"><title>French S3: 0.9537 ± 0.0400</title></rect>
+<line x1="1212.81528" y1="1078.5" x2="1241.16728" y2="1078.5" stroke="#111827" stroke-width="1.1"/>
+<line x1="1212.81528" y1="1075" x2="1212.81528" y2="1082" stroke="#111827" stroke-width="1.1"/>
+<line x1="1241.16728" y1="1075" x2="1241.16728" y2="1082" stroke="#111827" stroke-width="1.1"/>
+<circle cx="1226.99128" cy="1078.5" r="2.3" fill="#111827"/>
+<text x="804" y="1136" fill="#475569" font-size="14" font-weight="400" text-anchor="start">Bars in each stream follow the task order at left.</text>
+<text x="804" y="1158" fill="#475569" font-size="14" font-weight="400" text-anchor="start">The whiskers show variation across tokens.</text>
+<text x="56" y="1158" fill="#111827" font-size="15" font-weight="650" text-anchor="start">L38 MLP → S2 spans 0.5583 (Math) to 0.8160 (French).</text>
+<line x1="56" y1="1191" x2="1384" y2="1191" stroke="#dce4ee" stroke-width="1"/>
+<text x="56" y="1215" fill="#64748b" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1.4">SOURCE</text>
+<text x="130" y="1215" fill="#475569" font-size="13" font-weight="400" text-anchor="start">results/run7_wiring/wiring_diagram.json</text>
+</svg>

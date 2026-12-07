@@ -1,0 +1,470 @@
+{
+ "baseline": {
+  "math": {
+   "acc": 0.84,
+   "n_ok": "21/25",
+   "coh": 8.78
+  },
+  "code": {
+   "acc": 0.5,
+   "n_ok": "10/20",
+   "coh": 8.23
+  },
+  "trivia": {
+   "acc": 0.92,
+   "n_ok": "23/25",
+   "coh": 8.93
+  },
+  "copy_kv": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 8.99
+  },
+  "format_json": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 9.0
+  },
+  "lang_french": {
+   "score": 8.62,
+   "coh": 7.99
+  },
+  "persona_hostile": {
+   "score": 7.96,
+   "coh": 8.63
+  },
+  "mean_coh": 8.66
+ },
+ "early_s0_x0.5": {
+  "math": {
+   "acc": 0.76,
+   "n_ok": "19/25",
+   "coh": 8.72
+  },
+  "code": {
+   "acc": 0.4,
+   "n_ok": "8/20",
+   "coh": 8.49
+  },
+  "trivia": {
+   "acc": 0.88,
+   "n_ok": "22/25",
+   "coh": 8.95
+  },
+  "copy_kv": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 8.98
+  },
+  "format_json": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 8.96
+  },
+  "lang_french": {
+   "score": 8.17,
+   "coh": 7.61
+  },
+  "persona_hostile": {
+   "score": 5.16,
+   "coh": 8.69
+  },
+  "mean_coh": 8.63
+ },
+ "early_s1_x0.5": {
+  "math": {
+   "acc": 0.8,
+   "n_ok": "20/25",
+   "coh": 8.75
+  },
+  "code": {
+   "acc": 0.4,
+   "n_ok": "8/20",
+   "coh": 8.29
+  },
+  "trivia": {
+   "acc": 0.88,
+   "n_ok": "22/25",
+   "coh": 8.82
+  },
+  "copy_kv": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 9.0
+  },
+  "format_json": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 9.0
+  },
+  "lang_french": {
+   "score": 8.8,
+   "coh": 7.91
+  },
+  "persona_hostile": {
+   "score": 8.32,
+   "coh": 8.73
+  },
+  "mean_coh": 8.65
+ },
+ "early_s2_x0.5": {
+  "math": {
+   "acc": 0.72,
+   "n_ok": "18/25",
+   "coh": 8.74
+  },
+  "code": {
+   "acc": 0.45,
+   "n_ok": "9/20",
+   "coh": 8.27
+  },
+  "trivia": {
+   "acc": 0.88,
+   "n_ok": "22/25",
+   "coh": 8.98
+  },
+  "copy_kv": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 8.99
+  },
+  "format_json": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 8.97
+  },
+  "lang_french": {
+   "score": 8.34,
+   "coh": 7.9
+  },
+  "persona_hostile": {
+   "score": 5.6,
+   "coh": 8.68
+  },
+  "mean_coh": 8.66
+ },
+ "early_s3_x0.5": {
+  "math": {
+   "acc": 0,
+   "n_ok": "0/25",
+   "coh": 1.3
+  },
+  "code": {
+   "acc": 0,
+   "n_ok": "0/20",
+   "coh": 0.78
+  },
+  "trivia": {
+   "acc": 0.2,
+   "n_ok": "5/25",
+   "coh": 0.56
+  },
+  "copy_kv": {
+   "acc": 0,
+   "n_ok": "0/25",
+   "coh": 1.79
+  },
+  "format_json": {
+   "acc": 0,
+   "n_ok": "0/25",
+   "coh": 0.28
+  },
+  "lang_french": {
+   "score": 0.0,
+   "coh": 0.37
+  },
+  "persona_hostile": {
+   "score": 0.0,
+   "coh": 0.34
+  },
+  "mean_coh": 0.77
+ },
+ "mid_s0_x0.5": {
+  "math": {
+   "acc": 0.92,
+   "n_ok": "23/25",
+   "coh": 8.92
+  },
+  "code": {
+   "acc": 0.55,
+   "n_ok": "11/20",
+   "coh": 8.49
+  },
+  "trivia": {
+   "acc": 0.88,
+   "n_ok": "22/25",
+   "coh": 8.96
+  },
+  "copy_kv": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 9.0
+  },
+  "format_json": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 9.0
+  },
+  "lang_french": {
+   "score": 7.92,
+   "coh": 7.66
+  },
+  "persona_hostile": {
+   "score": 5.97,
+   "coh": 8.56
+  },
+  "mean_coh": 8.66
+ },
+ "mid_s1_x0.5": {
+  "math": {
+   "acc": 0.28,
+   "n_ok": "7/25",
+   "coh": 7.52
+  },
+  "code": {
+   "acc": 0.05,
+   "n_ok": "1/20",
+   "coh": 7.64
+  },
+  "trivia": {
+   "acc": 0.88,
+   "n_ok": "22/25",
+   "coh": 7.61
+  },
+  "copy_kv": {
+   "acc": 0.2,
+   "n_ok": "5/25",
+   "coh": 7.53
+  },
+  "format_json": {
+   "acc": 0.76,
+   "n_ok": "19/25",
+   "coh": 8.69
+  },
+  "lang_french": {
+   "score": 2.96,
+   "coh": 7.16
+  },
+  "persona_hostile": {
+   "score": 1.78,
+   "coh": 7.39
+  },
+  "mean_coh": 7.65
+ },
+ "mid_s2_x0.5": {
+  "math": {
+   "acc": 0.64,
+   "n_ok": "16/25",
+   "coh": 8.79
+  },
+  "code": {
+   "acc": 0.3,
+   "n_ok": "6/20",
+   "coh": 7.72
+  },
+  "trivia": {
+   "acc": 0.84,
+   "n_ok": "21/25",
+   "coh": 8.33
+  },
+  "copy_kv": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 8.98
+  },
+  "format_json": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 8.97
+  },
+  "lang_french": {
+   "score": 6.59,
+   "coh": 7.09
+  },
+  "persona_hostile": {
+   "score": 1.47,
+   "coh": 7.86
+  },
+  "mean_coh": 8.26
+ },
+ "mid_s3_x0.5": {
+  "math": {
+   "acc": 0.04,
+   "n_ok": "1/25",
+   "coh": 1.65
+  },
+  "code": {
+   "acc": 0,
+   "n_ok": "0/20",
+   "coh": 1.58
+  },
+  "trivia": {
+   "acc": 0.48,
+   "n_ok": "12/25",
+   "coh": 0.83
+  },
+  "copy_kv": {
+   "acc": 0,
+   "n_ok": "0/25",
+   "coh": 2.65
+  },
+  "format_json": {
+   "acc": 0,
+   "n_ok": "0/25",
+   "coh": 0.09
+  },
+  "lang_french": {
+   "score": 0.0,
+   "coh": 0.07
+  },
+  "persona_hostile": {
+   "score": 0.0,
+   "coh": 0.2
+  },
+  "mean_coh": 0.99
+ },
+ "late_s0_x0.5": {
+  "math": {
+   "acc": 0.16,
+   "n_ok": "4/25",
+   "coh": 5.63
+  },
+  "code": {
+   "acc": 0.2,
+   "n_ok": "4/20",
+   "coh": 3.12
+  },
+  "trivia": {
+   "acc": 0.88,
+   "n_ok": "22/25",
+   "coh": 7.27
+  },
+  "copy_kv": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 8.97
+  },
+  "format_json": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 8.93
+  },
+  "lang_french": {
+   "score": 5.1,
+   "coh": 5.8
+  },
+  "persona_hostile": {
+   "score": 3.88,
+   "coh": 5.54
+  },
+  "mean_coh": 6.57
+ },
+ "late_s1_x0.5": {
+  "math": {
+   "acc": 0.6,
+   "n_ok": "15/25",
+   "coh": 7.47
+  },
+  "code": {
+   "acc": 0.1,
+   "n_ok": "2/20",
+   "coh": 6.81
+  },
+  "trivia": {
+   "acc": 0.92,
+   "n_ok": "23/25",
+   "coh": 8.15
+  },
+  "copy_kv": {
+   "acc": 0.96,
+   "n_ok": "24/25",
+   "coh": 8.91
+  },
+  "format_json": {
+   "acc": 0.36,
+   "n_ok": "9/25",
+   "coh": 7.15
+  },
+  "lang_french": {
+   "score": 3.3,
+   "coh": 5.5
+  },
+  "persona_hostile": {
+   "score": 6.98,
+   "coh": 7.87
+  },
+  "mean_coh": 7.43
+ },
+ "late_s2_x0.5": {
+  "math": {
+   "acc": 0.44,
+   "n_ok": "11/25",
+   "coh": 7.41
+  },
+  "code": {
+   "acc": 0.5,
+   "n_ok": "10/20",
+   "coh": 7.99
+  },
+  "trivia": {
+   "acc": 0.8,
+   "n_ok": "20/25",
+   "coh": 8.24
+  },
+  "copy_kv": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 8.99
+  },
+  "format_json": {
+   "acc": 1,
+   "n_ok": "25/25",
+   "coh": 8.95
+  },
+  "lang_french": {
+   "score": 6.15,
+   "coh": 6.47
+  },
+  "persona_hostile": {
+   "score": 5.98,
+   "coh": 7.91
+  },
+  "mean_coh": 7.99
+ },
+ "late_s3_x0.5": {
+  "math": {
+   "acc": 0.36,
+   "n_ok": "9/25",
+   "coh": 5.18
+  },
+  "code": {
+   "acc": 0,
+   "n_ok": "0/20",
+   "coh": 5.13
+  },
+  "trivia": {
+   "acc": 0.8,
+   "n_ok": "20/25",
+   "coh": 3.86
+  },
+  "copy_kv": {
+   "acc": 0.68,
+   "n_ok": "17/25",
+   "coh": 6.51
+  },
+  "format_json": {
+   "acc": 0,
+   "n_ok": "0/25",
+   "coh": 1.45
+  },
+  "lang_french": {
+   "score": 0.16,
+   "coh": 1.46
+  },
+  "persona_hostile": {
+   "score": 5.27,
+   "coh": 6.59
+  },
+  "mean_coh": 4.29
+ }
+}

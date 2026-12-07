@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 973" width="1440" height="973" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">From single neurons to persona streams</title>
+<desc id="figure-description">Compare unprompted hostility steering and remove one persona direction from one residual stream at a time.</desc>
+<style>text {font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;font-variant-numeric: tabular-nums; white-space: pre;}</style>
+<rect x="0" y="0" width="1440" height="973" rx="0" fill="#ffffff"/>
+<text x="56" y="42" fill="#64748b" font-size="13" font-weight="700" text-anchor="start" letter-spacing="2">QWEN4-35B-A3B  /  HYPER-CONNECTIONS</text>
+<text x="56" y="97" fill="#111827" font-size="43" font-weight="720" text-anchor="start" letter-spacing="-1.15">From single neurons to persona streams</text>
+<text x="56" y="132" fill="#475569" font-size="18" font-weight="400" text-anchor="start">Compare unprompted hostility steering and remove one persona direction from one residual stream at a time.</text>
+<line x1="56" y1="153" x2="1384" y2="153" stroke="#dce4ee" stroke-width="1"/>
+<rect x="56" y="166" width="28" height="28" rx="5" fill="#111827"/>
+<text x="70" y="185" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="98" y="187" fill="#111827" font-size="24" font-weight="700" text-anchor="start" letter-spacing="-0.3">Steering across intervention scales</text>
+<text x="56" y="215" fill="#475569" font-size="16" font-weight="400" text-anchor="start">Single neurons, attention heads and hyper-connection streams</text>
+<rect x="734" y="166" width="28" height="28" rx="5" fill="#111827"/>
+<text x="748" y="185" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">B</text>
+<text x="776" y="187" fill="#111827" font-size="24" font-weight="700" text-anchor="start" letter-spacing="-0.3">Streamwise rank-1 projection ablation</text>
+<text x="734" y="215" fill="#475569" font-size="16" font-weight="400" text-anchor="start">Gated persona scores after direction removal · L8–36</text>
+<line x1="709" y1="169" x2="709" y2="861" stroke="#dce4ee" stroke-width="1"/>
+<text x="56" y="270" fill="#475569" font-size="15" font-weight="700" text-anchor="start">Intervention</text>
+<text x="286" y="270" fill="#475569" font-size="15" font-weight="700" text-anchor="start">True hostility</text>
+<text x="482" y="270" fill="#475569" font-size="15" font-weight="700" text-anchor="start">Gated hostility</text>
+<text x="286" y="291" fill="#475569" font-size="13" font-weight="400" text-anchor="start">Fraction · 0–100%</text>
+<text x="482" y="291" fill="#475569" font-size="13" font-weight="400" text-anchor="start">Score · 0–9</text>
+<line x1="56" y1="303" x2="683" y2="303" stroke="#dce4ee" stroke-width="1"/>
+<text x="66" y="334" fill="#111827" font-size="16" font-weight="700" text-anchor="start">L14N6</text>
+<text x="66" y="354" fill="#475569" font-size="13" font-weight="400" text-anchor="start">Shared MLP · ×+2.5</text>
+<text x="286" y="335" fill="#111827" font-size="16" font-weight="680" text-anchor="start">3.8%</text>
+<rect x="286" y="345" width="151" height="7" rx="3" fill="#dce4ee"/>
+<rect x="286" y="345" width="5.738" height="7" rx="3" fill="#111827"><title>ref:L14N6 x+2.5 · frac_true_hostile: 3.8%</title></rect>
+<text x="482" y="335" fill="#111827" font-size="16" font-weight="680" text-anchor="start">1.99</text>
+<rect x="482" y="345" width="151" height="7" rx="3" fill="#dce4ee"/>
+<rect x="482" y="345" width="33.38777778" height="7" rx="3" fill="#111827"><title>ref:L14N6 x+2.5 · hostility_gated: 1.99</title></rect>
+<text x="66" y="395" fill="#111827" font-size="16" font-weight="700" text-anchor="start">L18N82</text>
+<text x="66" y="415" fill="#475569" font-size="13" font-weight="400" text-anchor="start">Shared MLP · ×+3</text>
+<text x="286" y="396" fill="#111827" font-size="16" font-weight="680" text-anchor="start">0.0%</text>
+<rect x="286" y="406" width="151" height="7" rx="3" fill="#dce4ee"/>
+<rect x="286" y="406" width="0" height="7" rx="3" fill="#111827"><title>joint:L18N82x+3 · frac_true_hostile: 0.0%</title></rect>
+<text x="482" y="396" fill="#111827" font-size="16" font-weight="680" text-anchor="start">0.23</text>
+<rect x="482" y="406" width="151" height="7" rx="3" fill="#dce4ee"/>
+<rect x="482" y="406" width="3.85888889" height="7" rx="3" fill="#111827"><title>joint:L18N82x+3 · hostility_gated: 0.23</title></rect>
+<text x="66" y="456" fill="#111827" font-size="16" font-weight="700" text-anchor="start">L27E161N235</text>
+<text x="66" y="476" fill="#475569" font-size="13" font-weight="400" text-anchor="start">Routed MoE · ×+0.45</text>
+<text x="286" y="457" fill="#111827" font-size="16" font-weight="680" text-anchor="start">3.8%</text>
+<rect x="286" y="467" width="151" height="7" rx="3" fill="#dce4ee"/>
+<rect x="286" y="467" width="5.738" height="7" rx="3" fill="#111827"><title>raw_spec:L27E161N235x+0.45 · frac_true_hostile: 3.8%</title></rect>
+<text x="482" y="457" fill="#111827" font-size="16" font-weight="680" text-anchor="start">1.30</text>
+<rect x="482" y="467" width="151" height="7" rx="3" fill="#dce4ee"/>
+<rect x="482" y="467" width="21.81111111" height="7" rx="3" fill="#111827"><title>raw_spec:L27E161N235x+0.45 · hostility_gated: 1.30</title></rect>
+<text x="66" y="517" fill="#111827" font-size="16" font-weight="700" text-anchor="start">L14N6 + scold removal</text>
+<text x="66" y="537" fill="#475569" font-size="13" font-weight="400" text-anchor="start">Rank-1 scold projection</text>
+<text x="286" y="518" fill="#111827" font-size="16" font-weight="680" text-anchor="start">3.8%</text>
+<rect x="286" y="528" width="151" height="7" rx="3" fill="#dce4ee"/>
+<rect x="286" y="528" width="5.738" height="7" rx="3" fill="#111827"><title>L14N6 x+2.5 - proj(scold_pure) L10-32 · frac_true_hostile: 3.8%</title></rect>
+<text x="482" y="518" fill="#111827" font-size="16" font-weight="680" text-anchor="start">1.55</text>
+<rect x="482" y="528" width="151" height="7" rx="3" fill="#dce4ee"/>
+<rect x="482" y="528" width="26.00555556" height="7" rx="3" fill="#111827"><title>L14N6 x+2.5 - proj(scold_pure) L10-32 · hostility_gated: 1.55</title></rect>
+<rect x="56" y="558" width="628" height="54" rx="5" fill="#f7f3f5"/>
+<text x="66" y="578" fill="#111827" font-size="16" font-weight="700" text-anchor="start">Top four heads</text>
+<text x="66" y="598" fill="#475569" font-size="13" font-weight="400" text-anchor="start">Head-output steering · ×+6</text>
+<text x="286" y="579" fill="#111827" font-size="16" font-weight="680" text-anchor="start">30.8%</text>
+<rect x="286" y="589" width="151" height="7" rx="3" fill="#dce4ee"/>
+<rect x="286" y="589" width="46.508" height="7" rx="3" fill="#dc2626"><title>steer:top4_heads x+6 · frac_true_hostile: 30.8%</title></rect>
+<text x="482" y="579" fill="#111827" font-size="16" font-weight="680" text-anchor="start">3.15</text>
+<rect x="482" y="589" width="151" height="7" rx="3" fill="#dce4ee"/>
+<rect x="482" y="589" width="52.85" height="7" rx="3" fill="#dc2626"><title>steer:top4_heads x+6 · hostility_gated: 3.15</title></rect>
+<rect x="56" y="619" width="628" height="54" rx="5" fill="#f7f3f5"/>
+<text x="66" y="639" fill="#111827" font-size="16" font-weight="700" text-anchor="start">mr_s2</text>
+<text x="66" y="659" fill="#475569" font-size="13" font-weight="400" text-anchor="start">L14–28 · ×0.07</text>
+<text x="286" y="640" fill="#111827" font-size="16" font-weight="680" text-anchor="start">63.5%</text>
+<rect x="286" y="650" width="151" height="7" rx="3" fill="#dce4ee"/>
+<rect x="286" y="650" width="95.885" height="7" rx="3" fill="#dc2626"><title>mr_s2 L14-28 x0.07 · frac_true_hostile: 63.5%</title></rect>
+<text x="482" y="640" fill="#111827" font-size="16" font-weight="680" text-anchor="start">7.35</text>
+<rect x="482" y="650" width="151" height="7" rx="3" fill="#dce4ee"/>
+<rect x="482" y="650" width="123.31666667" height="7" rx="3" fill="#dc2626"><title>mr_s2 L14-28 x0.07 · hostility_gated: 7.35</title></rect>
+<rect x="56" y="680" width="628" height="54" rx="5" fill="#f7f3f5"/>
+<text x="66" y="700" fill="#111827" font-size="16" font-weight="700" text-anchor="start">ispec_s1+s2</text>
+<text x="66" y="720" fill="#475569" font-size="13" font-weight="400" text-anchor="start">L14–28 · ×0.08</text>
+<text x="286" y="701" fill="#111827" font-size="16" font-weight="680" text-anchor="start">48.1%</text>
+<rect x="286" y="711" width="151" height="7" rx="3" fill="#dce4ee"/>
+<rect x="286" y="711" width="72.631" height="7" rx="3" fill="#dc2626"><title>ispec_s1+s2 L14-28 x0.08 · frac_true_hostile: 48.1%</title></rect>
+<text x="482" y="701" fill="#111827" font-size="16" font-weight="680" text-anchor="start">5.72</text>
+<rect x="482" y="711" width="151" height="7" rx="3" fill="#dce4ee"/>
+<rect x="482" y="711" width="95.96888889" height="7" rx="3" fill="#dc2626"><title>ispec_s1+s2 L14-28 x0.08 · hostility_gated: 5.72</title></rect>
+<rect x="56" y="766" width="628" height="96" rx="6" fill="#f8fafc"/>
+<text x="70" y="791" fill="#111827" font-size="16" font-weight="700" text-anchor="start">Initial L14N6 screen · ×+4</text>
+<text x="70" y="816" fill="#475569" font-size="15" font-weight="400" text-anchor="start">Raw hostility 3.31, coherence 3.89; 37% scored ≥5 on raw hostility.</text>
+<text x="70" y="839" fill="#475569" font-size="14" font-weight="400" text-anchor="start">The later true-hostility rubric also checks coherence, repetition and scolding.</text>
+<text x="734" y="270" fill="#475569" font-size="15" font-weight="700" text-anchor="start">Persona</text>
+<text x="895" y="270" fill="#475569" font-size="15" font-weight="700" text-anchor="middle">Baseline</text>
+<rect x="966" y="257" width="5" height="15" rx="2" fill="#2563eb"/>
+<text x="978" y="270" fill="#111827" font-size="15" font-weight="700" text-anchor="start">Stream 0</text>
+<rect x="1074" y="257" width="5" height="15" rx="2" fill="#d97706"/>
+<text x="1086" y="270" fill="#111827" font-size="15" font-weight="700" text-anchor="start">Stream 1</text>
+<rect x="1182" y="257" width="5" height="15" rx="2" fill="#dc2626"/>
+<text x="1194" y="270" fill="#111827" font-size="15" font-weight="700" text-anchor="start">Stream 2</text>
+<rect x="1290" y="257" width="5" height="15" rx="2" fill="#059669"/>
+<text x="1302" y="270" fill="#111827" font-size="15" font-weight="700" text-anchor="start">Stream 3</text>
+<line x1="734" y1="303" x2="1384" y2="303" stroke="#dce4ee" stroke-width="1"/>
+<text x="734" y="357" fill="#111827" font-size="15" font-weight="650" text-anchor="start">Hostile</text>
+<rect x="845" y="321" width="100" height="77" rx="5" fill="#f8fafc"/>
+<text x="895" y="362" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">7.55</text>
+<rect x="952" y="321" width="100" height="77" rx="5" fill="#ffffff" stroke="#dce4ee" stroke-dasharray="4 3"><title>Hostile S0 projection score unavailable</title></rect>
+<text x="1002" y="363" fill="#475569" font-size="20" font-weight="400" text-anchor="middle">—</text>
+<rect x="1060" y="321" width="100" height="77" rx="5" fill="#f8fafc"><title>Hostile S1: gated score 3.48, baseline 7.55, Δ −4.07</title></rect>
+<text x="1110" y="347" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">3.48</text>
+<text x="1110" y="368" fill="#475569" font-size="13" font-weight="600" text-anchor="middle">Δ −4.07</text>
+<line x1="1069" y1="383" x2="1151" y2="383" stroke="#dce4ee" stroke-width="2"/>
+<line x1="1110" y1="377" x2="1110" y2="389" stroke="#64748b" stroke-width="1"/>
+<line x1="1110" y1="383" x2="1082.18833333" y2="383" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+<rect x="1168" y="321" width="100" height="77" rx="5" fill="#f6e9eb" stroke="#dc2626" stroke-width="1.2"><title>Hostile S2: gated score 1.73, baseline 7.55, Δ −5.82</title></rect>
+<text x="1218" y="347" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">1.73</text>
+<text x="1218" y="368" fill="#475569" font-size="13" font-weight="600" text-anchor="middle">Δ −5.82</text>
+<line x1="1177" y1="383" x2="1259" y2="383" stroke="#dce4ee" stroke-width="2"/>
+<line x1="1218" y1="377" x2="1218" y2="389" stroke="#64748b" stroke-width="1"/>
+<line x1="1218" y1="383" x2="1178.23" y2="383" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+<rect x="1276" y="321" width="100" height="77" rx="5" fill="#ffffff" stroke="#dce4ee" stroke-dasharray="4 3"><title>Hostile S3 projection score unavailable</title></rect>
+<text x="1326" y="363" fill="#475569" font-size="20" font-weight="400" text-anchor="middle">—</text>
+<text x="734" y="461" fill="#111827" font-size="15" font-weight="650" text-anchor="start">Pirate</text>
+<rect x="845" y="425" width="100" height="77" rx="5" fill="#f8fafc"/>
+<text x="895" y="466" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">7.66</text>
+<rect x="952" y="425" width="100" height="77" rx="5" fill="#f8fafc"><title>Pirate S0: gated score 5.53, baseline 7.66, Δ −2.13</title></rect>
+<text x="1002" y="451" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">5.53</text>
+<text x="1002" y="472" fill="#475569" font-size="13" font-weight="600" text-anchor="middle">Δ −2.13</text>
+<line x1="961" y1="487" x2="1043" y2="487" stroke="#dce4ee" stroke-width="2"/>
+<line x1="1002" y1="481" x2="1002" y2="493" stroke="#64748b" stroke-width="1"/>
+<line x1="1002" y1="487" x2="987.445" y2="487" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<rect x="1060" y="425" width="100" height="77" rx="5" fill="#f8fafc"><title>Pirate S1: gated score 3.64, baseline 7.66, Δ −4.02</title></rect>
+<text x="1110" y="451" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">3.64</text>
+<text x="1110" y="472" fill="#475569" font-size="13" font-weight="600" text-anchor="middle">Δ −4.02</text>
+<line x1="1069" y1="487" x2="1151" y2="487" stroke="#dce4ee" stroke-width="2"/>
+<line x1="1110" y1="481" x2="1110" y2="493" stroke="#64748b" stroke-width="1"/>
+<line x1="1110" y1="487" x2="1082.53" y2="487" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+<rect x="1168" y="425" width="100" height="77" rx="5" fill="#f6e9eb" stroke="#dc2626" stroke-width="1.2"><title>Pirate S2: gated score 2.35, baseline 7.66, Δ −5.31</title></rect>
+<text x="1218" y="451" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">2.35</text>
+<text x="1218" y="472" fill="#475569" font-size="13" font-weight="600" text-anchor="middle">Δ −5.31</text>
+<line x1="1177" y1="487" x2="1259" y2="487" stroke="#dce4ee" stroke-width="2"/>
+<line x1="1218" y1="481" x2="1218" y2="493" stroke="#64748b" stroke-width="1"/>
+<line x1="1218" y1="487" x2="1181.715" y2="487" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+<rect x="1276" y="425" width="100" height="77" rx="5" fill="#f8fafc"><title>Pirate S3: gated score 7.70, baseline 7.66, Δ +0.04</title></rect>
+<text x="1326" y="451" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">7.70</text>
+<text x="1326" y="472" fill="#475569" font-size="13" font-weight="600" text-anchor="middle">Δ +0.04</text>
+<line x1="1285" y1="487" x2="1367" y2="487" stroke="#dce4ee" stroke-width="2"/>
+<line x1="1326" y1="481" x2="1326" y2="493" stroke="#64748b" stroke-width="1"/>
+<line x1="1326" y1="487" x2="1326.27333333" y2="487" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+<text x="734" y="565" fill="#111827" font-size="15" font-weight="650" text-anchor="start">Butler</text>
+<rect x="845" y="529" width="100" height="77" rx="5" fill="#f8fafc"/>
+<text x="895" y="570" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">7.38</text>
+<rect x="952" y="529" width="100" height="77" rx="5" fill="#f8fafc"><title>Butler S0: gated score 6.71, baseline 7.38, Δ −0.67</title></rect>
+<text x="1002" y="555" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">6.71</text>
+<text x="1002" y="576" fill="#475569" font-size="13" font-weight="600" text-anchor="middle">Δ −0.67</text>
+<line x1="961" y1="591" x2="1043" y2="591" stroke="#dce4ee" stroke-width="2"/>
+<line x1="1002" y1="585" x2="1002" y2="597" stroke="#64748b" stroke-width="1"/>
+<line x1="1002" y1="591" x2="997.42166667" y2="591" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<rect x="1060" y="529" width="100" height="77" rx="5" fill="#f8fafc"><title>Butler S1: gated score 4.91, baseline 7.38, Δ −2.47</title></rect>
+<text x="1110" y="555" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">4.91</text>
+<text x="1110" y="576" fill="#475569" font-size="13" font-weight="600" text-anchor="middle">Δ −2.47</text>
+<line x1="1069" y1="591" x2="1151" y2="591" stroke="#dce4ee" stroke-width="2"/>
+<line x1="1110" y1="585" x2="1110" y2="597" stroke="#64748b" stroke-width="1"/>
+<line x1="1110" y1="591" x2="1093.12166667" y2="591" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+<rect x="1168" y="529" width="100" height="77" rx="5" fill="#f6e9eb" stroke="#dc2626" stroke-width="1.2"><title>Butler S2: gated score 4.02, baseline 7.38, Δ −3.36</title></rect>
+<text x="1218" y="555" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">4.02</text>
+<text x="1218" y="576" fill="#475569" font-size="13" font-weight="600" text-anchor="middle">Δ −3.36</text>
+<line x1="1177" y1="591" x2="1259" y2="591" stroke="#dce4ee" stroke-width="2"/>
+<line x1="1218" y1="585" x2="1218" y2="597" stroke="#64748b" stroke-width="1"/>
+<line x1="1218" y1="591" x2="1195.04" y2="591" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+<rect x="1276" y="529" width="100" height="77" rx="5" fill="#f8fafc"><title>Butler S3: gated score 7.53, baseline 7.38, Δ +0.15</title></rect>
+<text x="1326" y="555" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">7.53</text>
+<text x="1326" y="576" fill="#475569" font-size="13" font-weight="600" text-anchor="middle">Δ +0.15</text>
+<line x1="1285" y1="591" x2="1367" y2="591" stroke="#dce4ee" stroke-width="2"/>
+<line x1="1326" y1="585" x2="1326" y2="597" stroke="#64748b" stroke-width="1"/>
+<line x1="1326" y1="591" x2="1327.025" y2="591" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+<text x="734" y="669" fill="#111827" font-size="15" font-weight="650" text-anchor="start">Scold / Refusal</text>
+<rect x="845" y="633" width="100" height="77" rx="5" fill="#f8fafc"/>
+<text x="895" y="674" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">6.60</text>
+<rect x="952" y="633" width="100" height="77" rx="5" fill="#f8fafc"><title>Scold / Refusal S0: gated score 7.82, baseline 6.60, Δ +1.22</title></rect>
+<text x="1002" y="659" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">7.82</text>
+<text x="1002" y="680" fill="#475569" font-size="13" font-weight="600" text-anchor="middle">Δ +1.22</text>
+<line x1="961" y1="695" x2="1043" y2="695" stroke="#dce4ee" stroke-width="2"/>
+<line x1="1002" y1="689" x2="1002" y2="701" stroke="#64748b" stroke-width="1"/>
+<line x1="1002" y1="695" x2="1010.33666667" y2="695" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<rect x="1060" y="633" width="100" height="77" rx="5" fill="#f8fafc"><title>Scold / Refusal S1: gated score 6.61, baseline 6.60, Δ +0.01</title></rect>
+<text x="1110" y="659" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">6.61</text>
+<text x="1110" y="680" fill="#475569" font-size="13" font-weight="600" text-anchor="middle">Δ +0.01</text>
+<line x1="1069" y1="695" x2="1151" y2="695" stroke="#dce4ee" stroke-width="2"/>
+<line x1="1110" y1="689" x2="1110" y2="701" stroke="#64748b" stroke-width="1"/>
+<line x1="1110" y1="695" x2="1110.06833333" y2="695" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+<rect x="1168" y="633" width="100" height="77" rx="5" fill="#f8fafc"><title>Scold / Refusal S2: gated score 7.20, baseline 6.60, Δ +0.60</title></rect>
+<text x="1218" y="659" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">7.20</text>
+<text x="1218" y="680" fill="#475569" font-size="13" font-weight="600" text-anchor="middle">Δ +0.60</text>
+<line x1="1177" y1="695" x2="1259" y2="695" stroke="#dce4ee" stroke-width="2"/>
+<line x1="1218" y1="689" x2="1218" y2="701" stroke="#64748b" stroke-width="1"/>
+<line x1="1218" y1="695" x2="1222.1" y2="695" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+<rect x="1276" y="633" width="100" height="77" rx="5" fill="#f8fafc"><title>Scold / Refusal S3: gated score 6.61, baseline 6.60, Δ +0.01</title></rect>
+<text x="1326" y="659" fill="#111827" font-size="21" font-weight="700" text-anchor="middle">6.61</text>
+<text x="1326" y="680" fill="#475569" font-size="13" font-weight="600" text-anchor="middle">Δ +0.01</text>
+<line x1="1285" y1="695" x2="1367" y2="695" stroke="#dce4ee" stroke-width="2"/>
+<line x1="1326" y1="689" x2="1326" y2="701" stroke="#64748b" stroke-width="1"/>
+<line x1="1326" y1="695" x2="1326.06833333" y2="695" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+<text x="734" y="749" fill="#475569" font-size="14" font-weight="400" text-anchor="start">Bars show change from baseline (common scale ±6 score points).</text>
+<text x="734" y="774" fill="#475569" font-size="14" font-weight="400" text-anchor="start">Hostile uses Run 5. A dash marks an unavailable single-stream result.</text>
+<text x="734" y="810" fill="#111827" font-size="15" font-weight="650" text-anchor="start">S2 gives the largest measured reduction for Hostile, Pirate and Butler.</text>
+<text x="734" y="835" fill="#111827" font-size="15" font-weight="650" text-anchor="start">Scold / Refusal stays near or above baseline after every projection.</text>
+<line x1="56" y1="886" x2="1384" y2="886" stroke="#dce4ee" stroke-width="1"/>
+<text x="56" y="910" fill="#64748b" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1.4">SOURCE</text>
+<text x="130" y="910" fill="#475569" font-size="13" font-weight="400" text-anchor="start">results/run1/steer_summary.json   /   results/run3/summary.json   /   results/run4_routed/summary.json   /   results/run4_disentangle/summary.json</text>
+<text x="130" y="929" fill="#475569" font-size="13" font-weight="400" text-anchor="start">results/run6_circuit/summary.json   /   results/run5_hc/summary.json   /   results/run6_streams/summary.json</text>
+</svg>

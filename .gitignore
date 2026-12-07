@@ -1,0 +1,22 @@
+# Virtual environment
+.venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Large PyTorch activation/tensor caches (e.g. results/run1/acts.pt is >200MB)
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# OS / editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+.env

@@ -1,0 +1,92 @@
+12:01:11 model ready in 151s | KV geom: {"full_layers": [3, 7, 11, 15, 19, 23, 27, 31, 35, 39], "q_size": 4096, "kv_size": 512, "q_span": 8192, "num_heads": 16, "num_kv_heads": 2, "head_dim": 256, "fuse_indexer": true, "index_qk_size": 640, "native_kv_floats_per_tok": 10240, "native_kv_bytes_bf16_per_tok": 20480}
+12:02:14 captured 14885 calibration tokens & fitted all projectors in worker (214s)
+12:02:15 Joint Cross-Layer SVD:
+{
+ "128": {
+  "compression_x": 80.0,
+  "r2_all": 0.6707,
+  "cos_all": 0.8713,
+  "var_tr": 0.8114,
+  "mean_k_r2": 0.7068,
+  "mean_v_r2": 0.6532
+ },
+ "256": {
+  "compression_x": 40.0,
+  "r2_all": 0.7714,
+  "cos_all": 0.9121,
+  "var_tr": 0.8755,
+  "mean_k_r2": 0.7917,
+  "mean_v_r2": 0.7475
+ },
+ "512": {
+  "compression_x": 20.0,
+  "r2_all": 0.8468,
+  "cos_all": 0.9417,
+  "var_tr": 0.9284,
+  "mean_k_r2": 0.8507,
+  "mean_v_r2": 0.8209
+ },
+ "1024": {
+  "compression_x": 10.0,
+  "r2_all": 0.904,
+  "cos_all": 0.9638,
+  "var_tr": 0.9687,
+  "mean_k_r2": 0.8952,
+  "mean_v_r2": 0.8788
+ },
+ "2048": {
+  "compression_x": 5.0,
+  "r2_all": 0.9461,
+  "cos_all": 0.9798,
+  "var_tr": 0.9927,
+  "mean_k_r2": 0.9309,
+  "mean_v_r2": 0.9259
+ },
+ "2560": {
+  "compression_x": 4.0,
+  "r2_all": 0.9566,
+  "cos_all": 0.9838,
+  "var_tr": 0.9967,
+  "mean_k_r2": 0.9409,
+  "mean_v_r2": 0.9394
+ },
+ "5120": {
+  "compression_x": 2.0,
+  "r2_all": 0.9769,
+  "cos_all": 0.9914,
+  "var_tr": 1.0,
+  "mean_k_r2": 0.9632,
+  "mean_v_r2": 0.9681
+ }
+}
+12:02:15 Hidden->KV summary (L19 anchor): {"block_input_2048": {"compression_x": 5.0, "r2_all": 0.6464, "cos_all": 0.8634, "mean_k_r2": 0.7635, "mean_v_r2": 0.6658}, "s0_2048": {"compression_x": 5.0, "r2_all": 0.6392, "cos_all": 0.8607, "mean_k_r2": 0.7271, "mean_v_r2": 0.6729}, "s1_2048": {"compression_x": 5.0, "r2_all": 0.6265, "cos_all": 0.8566, "mean_k_r2": 0.757, "mean_v_r2": 0.6435}, "s2_2048": {"compression_x": 5.0, "r2_all": 0.5926, "cos_all": 0.8441, "mean_k_r2": 0.6731, "mean_v_r2": 0.6263}, "s3_2048": {"compression_x": 5.0, "r2_all": 0.6661, "cos_all": 0.8699, "mean_k_r2": 0.677, "mean_v_r2": 0.7104}, "h_pca512": {"compression_x": 20.0, "r2_all": 0.6984, "cos_all": 0.8843, "mean_k_r2": 0.768, "mean_v_r2": 0.7175}}
+12:02:18 KV single-layer zero PPL scan:
+  L 3: dNLL=-0.05809 PPL=288.414
+  L 7: dNLL=+0.03419 PPL=316.298
+  L11: dNLL=-0.01468 PPL=301.211
+  L15: dNLL=+0.03837 PPL=317.622
+  L19: dNLL=+0.07846 PPL=330.613
+  L23: dNLL=+0.04139 PPL=318.582
+  L27: dNLL=+0.15346 PPL=356.364
+  L31: dNLL=-0.02593 PPL=297.841
+  L35: dNLL=+0.05153 PPL=321.828
+  L39: dNLL=-0.11530 PPL=272.378
+12:02:29 [baseline            ]  1.00x | dNLL=+0.0000 PPL=305.665 | math=0.88 triv=0.92 kv=1.00 long_kv=1.00 (10.2s)
+12:02:38 [svd_2x              ]  2.00x | dNLL=+0.0091 PPL=308.451 | math=0.92 triv=0.92 kv=1.00 long_kv=1.00 (8.9s)
+12:02:48 [svd_4x              ]  4.00x | dNLL=+0.0151 PPL=310.314 | math=0.80 triv=0.92 kv=1.00 long_kv=1.00 (8.7s)
+12:02:58 [svd_4x_kheavy       ]  4.00x | dNLL=+0.0438 PPL=319.355 | math=0.40 triv=0.92 kv=1.00 long_kv=1.00 (8.7s)
+12:03:07 [svd_4x_vheavy       ]  4.00x | dNLL=+0.0728 PPL=328.753 | math=0.92 triv=0.88 kv=1.00 long_kv=0.90 (8.6s)
+12:03:17 [svd_8x              ]  8.00x | dNLL=+0.1592 PPL=358.419 | math=0.20 triv=0.92 kv=0.95 long_kv=0.75 (9.1s)
+12:03:27 [svd_8x_vheavy       ]  8.00x | dNLL=+0.0361 PPL=316.898 | math=0.24 triv=0.92 kv=0.05 long_kv=0.00 (9.9s)
+12:03:40 [svd_16x             ] 16.00x | dNLL=+0.1302 PPL=348.170 | math=0.16 triv=0.92 kv=0.05 long_kv=0.00 (11.3s)
+12:03:49 [h2kv_L3_bi_5x       ]  5.00x | dNLL=+0.0820 PPL=331.773 | math=0.00 triv=0.92 kv=0.40 long_kv=0.45 (8.5s)
+12:04:00 [h2kv_L3_s1_5x       ]  5.00x | dNLL=+0.2214 PPL=381.405 | math=0.08 triv=0.88 kv=0.00 long_kv=0.00 (10.0s)
+12:04:10 [h2kv_L3_s3_5x       ]  5.00x | dNLL=+0.1745 PPL=363.953 | math=0.08 triv=0.92 kv=0.20 long_kv=0.10 (9.0s)
+12:04:19 [h2kv_2anc_5x        ]  5.00x | dNLL=+0.1670 PPL=361.213 | math=0.52 triv=0.92 kv=0.80 long_kv=0.70 (8.6s)
+12:04:29 [h2kv_2anc_10x       ] 10.00x | dNLL=+0.1658 PPL=360.774 | math=0.32 triv=0.92 kv=0.65 long_kv=0.25 (9.2s)
+12:04:39 [h2kv_3anc_3.3x      ]  3.33x | dNLL=+0.1166 PPL=343.469 | math=0.08 triv=0.92 kv=0.50 long_kv=0.50 (8.7s)
+12:04:48 [kv_share_5keep_2x   ]  2.00x | dNLL=-0.1067 PPL=274.720 | math=0.92 triv=0.92 kv=1.00 long_kv=1.00 (8.4s)
+12:04:57 [kv_share_3keep_3.3x ]  3.33x | dNLL=-0.0306 PPL=296.454 | math=0.76 triv=0.88 kv=1.00 long_kv=1.00 (8.3s)
+12:05:07 [kv_drop3_1.4x       ]  1.43x | dNLL=-0.1894 PPL=252.916 | math=0.24 triv=0.88 kv=1.00 long_kv=0.75 (8.4s)
+12:05:16 [kv_drop5_2x         ]  2.00x | dNLL=-0.1078 PPL=274.423 | math=0.36 triv=0.88 kv=1.00 long_kv=0.80 (8.7s)
+12:05:17 Judging coherence on 1620 rows...

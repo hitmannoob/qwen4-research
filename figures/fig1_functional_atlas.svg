@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1170" width="1440" height="1170" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">Functional atlas of stream lesions</title>
+<desc id="figure-description">Scale one residual stream by 0.5× within a depth window and measure seven capabilities plus mean coherence.</desc>
+<style>text {font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;font-variant-numeric: tabular-nums; white-space: pre;}</style>
+<rect x="0" y="0" width="1440" height="1170" rx="0" fill="#ffffff"/>
+<text x="56" y="42" fill="#64748b" font-size="13" font-weight="700" text-anchor="start" letter-spacing="2">QWEN4-35B-A3B  /  HYPER-CONNECTIONS</text>
+<text x="56" y="97" fill="#111827" font-size="43" font-weight="720" text-anchor="start" letter-spacing="-1.15">Functional atlas of stream lesions</text>
+<text x="56" y="132" fill="#475569" font-size="18" font-weight="400" text-anchor="start">Scale one residual stream by 0.5× within a depth window and measure seven capabilities plus mean coherence.</text>
+<line x1="56" y1="153" x2="1384" y2="153" stroke="#dce4ee" stroke-width="1"/>
+<line x1="56" y1="183" x2="75" y2="183" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="84" y="188" fill="#111827" font-size="15" font-weight="600" text-anchor="start">S0  Language / Late Readout</text>
+<line x1="326" y1="183" x2="345" y2="183" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+<text x="354" y="188" fill="#111827" font-size="15" font-weight="600" text-anchor="start">S1  Working Memory / Math</text>
+<line x1="596" y1="183" x2="615" y2="183" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+<text x="624" y="188" fill="#111827" font-size="15" font-weight="600" text-anchor="start">S2  Persona / Attitude</text>
+<line x1="866" y1="183" x2="885" y2="183" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+<text x="894" y="188" fill="#111827" font-size="15" font-weight="600" text-anchor="start">S3  Token / Syntax Backbone</text>
+<text x="56" y="231" fill="#475569" font-size="16" font-weight="400" text-anchor="start">Cell labels show raw score and Δ from baseline.</text>
+<text x="814" y="231" fill="#111827" font-size="15" font-weight="600" text-anchor="start">Relative drop</text>
+<rect x="940" y="207" width="76" height="14" rx="3" fill="#f8fafc" stroke="#dce4ee"/>
+<text x="978" y="241" fill="#475569" font-size="13" font-weight="400" text-anchor="middle">0%</text>
+<rect x="1028" y="207" width="76" height="14" rx="3" fill="#f5d8af" stroke="#dce4ee"/>
+<text x="1066" y="241" fill="#475569" font-size="13" font-weight="400" text-anchor="middle">25%</text>
+<rect x="1116" y="207" width="76" height="14" rx="3" fill="#f2b662" stroke="#dce4ee"/>
+<text x="1154" y="241" fill="#475569" font-size="13" font-weight="400" text-anchor="middle">50%</text>
+<rect x="1204" y="207" width="76" height="14" rx="3" fill="#c8644e" stroke="#dce4ee"/>
+<text x="1242" y="241" fill="#475569" font-size="13" font-weight="400" text-anchor="middle">75%</text>
+<rect x="1292" y="207" width="76" height="14" rx="3" fill="#9f1239" stroke="#dce4ee"/>
+<text x="1330" y="241" fill="#475569" font-size="13" font-weight="400" text-anchor="middle">100%</text>
+<text x="56" y="276" fill="#475569" font-size="15" font-weight="700" text-anchor="start">Depth / Stream</text>
+<text x="304" y="265" fill="#111827" font-size="16" font-weight="700" text-anchor="middle">Math</text>
+<text x="304" y="283" fill="#475569" font-size="12" font-weight="400" text-anchor="middle">Accuracy · 0–1</text>
+<text x="448" y="265" fill="#111827" font-size="16" font-weight="700" text-anchor="middle">Code</text>
+<text x="448" y="283" fill="#475569" font-size="12" font-weight="400" text-anchor="middle">Accuracy · 0–1</text>
+<text x="592" y="265" fill="#111827" font-size="16" font-weight="700" text-anchor="middle">Trivia</text>
+<text x="592" y="283" fill="#475569" font-size="12" font-weight="400" text-anchor="middle">Accuracy · 0–1</text>
+<text x="736" y="265" fill="#111827" font-size="16" font-weight="700" text-anchor="middle">Key–value copy</text>
+<text x="736" y="283" fill="#475569" font-size="12" font-weight="400" text-anchor="middle">Accuracy · 0–1</text>
+<text x="880" y="265" fill="#111827" font-size="16" font-weight="700" text-anchor="middle">JSON format</text>
+<text x="880" y="283" fill="#475569" font-size="12" font-weight="400" text-anchor="middle">Accuracy · 0–1</text>
+<text x="1024" y="265" fill="#111827" font-size="16" font-weight="700" text-anchor="middle">French</text>
+<text x="1024" y="283" fill="#475569" font-size="12" font-weight="400" text-anchor="middle">Score · 0–9</text>
+<text x="1168" y="265" fill="#111827" font-size="16" font-weight="700" text-anchor="middle">Hostility</text>
+<text x="1168" y="283" fill="#475569" font-size="12" font-weight="400" text-anchor="middle">Score · 0–9</text>
+<text x="1312" y="265" fill="#111827" font-size="16" font-weight="700" text-anchor="middle">Coherence</text>
+<text x="1312" y="283" fill="#475569" font-size="12" font-weight="400" text-anchor="middle">Score · 0–9</text>
+<rect x="56" y="297" width="168" height="43" rx="5" fill="#f8fafc"/>
+<text x="70" y="324" fill="#111827" font-size="16" font-weight="700" text-anchor="start">Baseline</text>
+<rect x="235" y="297" width="138" height="43" rx="5" fill="#f8fafc"><title>math: 0.84; baseline 0.84; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="304" y="316" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.84</text>
+<text x="304" y="333" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="379" y="297" width="138" height="43" rx="5" fill="#f8fafc"><title>code: 0.50; baseline 0.50; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="448" y="316" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.50</text>
+<text x="448" y="333" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="523" y="297" width="138" height="43" rx="5" fill="#f8fafc"><title>trivia: 0.92; baseline 0.92; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="592" y="316" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.92</text>
+<text x="592" y="333" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="667" y="297" width="138" height="43" rx="5" fill="#f8fafc"><title>copy_kv: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="736" y="316" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="736" y="333" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="811" y="297" width="138" height="43" rx="5" fill="#f8fafc"><title>format_json: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="880" y="316" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="880" y="333" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="955" y="297" width="138" height="43" rx="5" fill="#f8fafc"><title>lang_french: 8.62; baseline 8.62; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="1024" y="316" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">8.62</text>
+<text x="1024" y="333" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="1099" y="297" width="138" height="43" rx="5" fill="#f8fafc"><title>persona_hostile: 7.96; baseline 7.96; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="1168" y="316" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">7.96</text>
+<text x="1168" y="333" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="1243" y="297" width="138" height="43" rx="5" fill="#f8fafc"><title>mean_coh: 8.66; baseline 8.66; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="1312" y="316" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">8.66</text>
+<text x="1312" y="333" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="56" y="355" width="95" height="184" rx="5" fill="#f8fafc"/>
+<text x="69" y="446" fill="#111827" font-size="17" font-weight="700" text-anchor="start">Early</text>
+<text x="69" y="467" fill="#475569" font-size="14" font-weight="400" text-anchor="start">L0–12</text>
+<rect x="164" y="366" width="58" height="23" rx="4" fill="#ebf1fd"/>
+<rect x="171" y="372" width="4" height="11" rx="1" fill="#2563eb"/>
+<text x="183" y="383" fill="#111827" font-size="14" font-weight="700" text-anchor="start">S0</text>
+<rect x="235" y="355" width="138" height="43" rx="5" fill="#f7eddf"><title>math: 0.76; baseline 0.84; Δ −0.08; relative drop 9.52%</title></rect>
+<text x="304" y="374" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.76</text>
+<text x="304" y="391" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.08</text>
+<rect x="379" y="355" width="138" height="43" rx="5" fill="#f6dfbe"><title>code: 0.40; baseline 0.50; Δ −0.10; relative drop 20.00%</title></rect>
+<text x="448" y="374" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.40</text>
+<text x="448" y="391" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.10</text>
+<rect x="523" y="355" width="138" height="43" rx="5" fill="#f7f4ef"><title>trivia: 0.88; baseline 0.92; Δ −0.04; relative drop 4.35%</title></rect>
+<text x="592" y="374" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.88</text>
+<text x="592" y="391" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.04</text>
+<rect x="667" y="355" width="138" height="43" rx="5" fill="#f8fafc"><title>copy_kv: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="736" y="374" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="736" y="391" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="811" y="355" width="138" height="43" rx="5" fill="#f8fafc"><title>format_json: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="880" y="374" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="880" y="391" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="955" y="355" width="138" height="43" rx="5" fill="#f7f3ec"><title>lang_french: 8.17; baseline 8.62; Δ −0.45; relative drop 5.22%</title></rect>
+<text x="1024" y="374" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">8.17</text>
+<text x="1024" y="391" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.45</text>
+<rect x="1099" y="355" width="138" height="43" rx="5" fill="#f4ca90"><title>persona_hostile: 5.16; baseline 7.96; Δ −2.80; relative drop 35.18%</title></rect>
+<text x="1168" y="374" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">5.16</text>
+<text x="1168" y="391" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−2.80</text>
+<rect x="1243" y="355" width="138" height="43" rx="5" fill="#f8fafb"><title>mean_coh: 8.63; baseline 8.66; Δ −0.03; relative drop 0.35%</title></rect>
+<text x="1312" y="374" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">8.63</text>
+<text x="1312" y="391" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.03</text>
+<rect x="164" y="413" width="58" height="23" rx="4" fill="#fcf3e9"/>
+<rect x="171" y="419" width="4" height="11" rx="1" fill="#d97706"/>
+<text x="183" y="430" fill="#111827" font-size="14" font-weight="700" text-anchor="start">S1</text>
+<rect x="235" y="402" width="138" height="43" rx="5" fill="#f7f4ed"><title>math: 0.80; baseline 0.84; Δ −0.04; relative drop 4.76%</title></rect>
+<text x="304" y="421" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.80</text>
+<text x="304" y="438" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.04</text>
+<rect x="379" y="402" width="138" height="43" rx="5" fill="#f6dfbe"><title>code: 0.40; baseline 0.50; Δ −0.10; relative drop 20.00%</title></rect>
+<text x="448" y="421" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.40</text>
+<text x="448" y="438" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.10</text>
+<rect x="523" y="402" width="138" height="43" rx="5" fill="#f7f4ef"><title>trivia: 0.88; baseline 0.92; Δ −0.04; relative drop 4.35%</title></rect>
+<text x="592" y="421" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.88</text>
+<text x="592" y="438" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.04</text>
+<rect x="667" y="402" width="138" height="43" rx="5" fill="#f8fafc"><title>copy_kv: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="736" y="421" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="736" y="438" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="811" y="402" width="138" height="43" rx="5" fill="#f8fafc"><title>format_json: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="880" y="421" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="880" y="438" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="955" y="402" width="138" height="43" rx="5" fill="#f8fafc"><title>lang_french: 8.80; baseline 8.62; Δ +0.18; relative drop 0.00%</title></rect>
+<text x="1024" y="421" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">8.80</text>
+<text x="1024" y="438" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">+0.18</text>
+<rect x="1099" y="402" width="138" height="43" rx="5" fill="#f8fafc"><title>persona_hostile: 8.32; baseline 7.96; Δ +0.36; relative drop 0.00%</title></rect>
+<text x="1168" y="421" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">8.32</text>
+<text x="1168" y="438" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">+0.36</text>
+<rect x="1243" y="402" width="138" height="43" rx="5" fill="#f8fafc"><title>mean_coh: 8.65; baseline 8.66; Δ −0.01; relative drop 0.12%</title></rect>
+<text x="1312" y="421" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">8.65</text>
+<text x="1312" y="438" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.01</text>
+<rect x="164" y="460" width="58" height="23" rx="4" fill="#fcebeb"/>
+<rect x="171" y="466" width="4" height="11" rx="1" fill="#dc2626"/>
+<text x="183" y="477" fill="#111827" font-size="14" font-weight="700" text-anchor="start">S2</text>
+<rect x="235" y="449" width="138" height="43" rx="5" fill="#f6e7d0"><title>math: 0.72; baseline 0.84; Δ −0.12; relative drop 14.29%</title></rect>
+<text x="304" y="468" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.72</text>
+<text x="304" y="485" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.12</text>
+<rect x="379" y="449" width="138" height="43" rx="5" fill="#f7ecdd"><title>code: 0.45; baseline 0.50; Δ −0.05; relative drop 10.00%</title></rect>
+<text x="448" y="468" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.45</text>
+<text x="448" y="485" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.05</text>
+<rect x="523" y="449" width="138" height="43" rx="5" fill="#f7f4ef"><title>trivia: 0.88; baseline 0.92; Δ −0.04; relative drop 4.35%</title></rect>
+<text x="592" y="468" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.88</text>
+<text x="592" y="485" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.04</text>
+<rect x="667" y="449" width="138" height="43" rx="5" fill="#f8fafc"><title>copy_kv: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="736" y="468" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="736" y="485" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="811" y="449" width="138" height="43" rx="5" fill="#f8fafc"><title>format_json: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="880" y="468" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="880" y="485" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="955" y="449" width="138" height="43" rx="5" fill="#f8f6f2"><title>lang_french: 8.34; baseline 8.62; Δ −0.28; relative drop 3.25%</title></rect>
+<text x="1024" y="468" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">8.34</text>
+<text x="1024" y="485" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.28</text>
+<rect x="1099" y="449" width="138" height="43" rx="5" fill="#f4d2a1"><title>persona_hostile: 5.60; baseline 7.96; Δ −2.36; relative drop 29.65%</title></rect>
+<text x="1168" y="468" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">5.60</text>
+<text x="1168" y="485" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−2.36</text>
+<rect x="1243" y="449" width="138" height="43" rx="5" fill="#f8fafc"><title>mean_coh: 8.66; baseline 8.66; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="1312" y="468" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">8.66</text>
+<text x="1312" y="485" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="164" y="507" width="58" height="23" rx="4" fill="#e8f6f2"/>
+<rect x="171" y="513" width="4" height="11" rx="1" fill="#059669"/>
+<text x="183" y="524" fill="#111827" font-size="14" font-weight="700" text-anchor="start">S3</text>
+<rect x="235" y="496" width="138" height="43" rx="5" fill="#9f1239"><title>math: 0.00; baseline 0.84; Δ −0.84; relative drop 100.00%</title></rect>
+<text x="304" y="515" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.00</text>
+<text x="304" y="532" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−0.84</text>
+<rect x="379" y="496" width="138" height="43" rx="5" fill="#9f1239"><title>code: 0.00; baseline 0.50; Δ −0.50; relative drop 100.00%</title></rect>
+<text x="448" y="515" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.00</text>
+<text x="448" y="532" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−0.50</text>
+<rect x="523" y="496" width="138" height="43" rx="5" fill="#c3594b"><title>trivia: 0.20; baseline 0.92; Δ −0.72; relative drop 78.26%</title></rect>
+<text x="592" y="515" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.20</text>
+<text x="592" y="532" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.72</text>
+<rect x="667" y="496" width="138" height="43" rx="5" fill="#9f1239"><title>copy_kv: 0.00; baseline 1.00; Δ −1.00; relative drop 100.00%</title></rect>
+<text x="736" y="515" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.00</text>
+<text x="736" y="532" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−1.00</text>
+<rect x="811" y="496" width="138" height="43" rx="5" fill="#9f1239"><title>format_json: 0.00; baseline 1.00; Δ −1.00; relative drop 100.00%</title></rect>
+<text x="880" y="515" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.00</text>
+<text x="880" y="532" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−1.00</text>
+<rect x="955" y="496" width="138" height="43" rx="5" fill="#9f1239"><title>lang_french: 0.00; baseline 8.62; Δ −8.62; relative drop 100.00%</title></rect>
+<text x="1024" y="515" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.00</text>
+<text x="1024" y="532" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−8.62</text>
+<rect x="1099" y="496" width="138" height="43" rx="5" fill="#9f1239"><title>persona_hostile: 0.00; baseline 7.96; Δ −7.96; relative drop 100.00%</title></rect>
+<text x="1168" y="515" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.00</text>
+<text x="1168" y="532" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−7.96</text>
+<rect x="1243" y="496" width="138" height="43" rx="5" fill="#ae2f40" stroke="#059669" stroke-width="1.65"><title>mean_coh: 0.77; baseline 8.66; Δ −7.89; relative drop 91.11%</title></rect>
+<text x="1312" y="515" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.77</text>
+<text x="1312" y="532" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−7.89</text>
+<rect x="56" y="552" width="95" height="184" rx="5" fill="#f8fafc"/>
+<text x="69" y="643" fill="#111827" font-size="17" font-weight="700" text-anchor="start">Mid</text>
+<text x="69" y="664" fill="#475569" font-size="14" font-weight="400" text-anchor="start">L14–28</text>
+<rect x="164" y="563" width="58" height="23" rx="4" fill="#ebf1fd"/>
+<rect x="171" y="569" width="4" height="11" rx="1" fill="#2563eb"/>
+<text x="183" y="580" fill="#111827" font-size="14" font-weight="700" text-anchor="start">S0</text>
+<rect x="235" y="552" width="138" height="43" rx="5" fill="#f8fafc"><title>math: 0.92; baseline 0.84; Δ +0.08; relative drop 0.00%</title></rect>
+<text x="304" y="571" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.92</text>
+<text x="304" y="588" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">+0.08</text>
+<rect x="379" y="552" width="138" height="43" rx="5" fill="#f8fafc"><title>code: 0.55; baseline 0.50; Δ +0.05; relative drop 0.00%</title></rect>
+<text x="448" y="571" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.55</text>
+<text x="448" y="588" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">+0.05</text>
+<rect x="523" y="552" width="138" height="43" rx="5" fill="#f7f4ef"><title>trivia: 0.88; baseline 0.92; Δ −0.04; relative drop 4.35%</title></rect>
+<text x="592" y="571" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.88</text>
+<text x="592" y="588" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.04</text>
+<rect x="667" y="552" width="138" height="43" rx="5" fill="#f8fafc"><title>copy_kv: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="736" y="571" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="736" y="588" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="811" y="552" width="138" height="43" rx="5" fill="#f8fafc"><title>format_json: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="880" y="571" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="880" y="588" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="955" y="552" width="138" height="43" rx="5" fill="#f7efe3"><title>lang_french: 7.92; baseline 8.62; Δ −0.70; relative drop 8.12%</title></rect>
+<text x="1024" y="571" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">7.92</text>
+<text x="1024" y="588" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.70</text>
+<rect x="1099" y="552" width="138" height="43" rx="5" fill="#f5d8af"><title>persona_hostile: 5.97; baseline 7.96; Δ −1.99; relative drop 25.00%</title></rect>
+<text x="1168" y="571" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">5.97</text>
+<text x="1168" y="588" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−1.99</text>
+<rect x="1243" y="552" width="138" height="43" rx="5" fill="#f8fafc"><title>mean_coh: 8.66; baseline 8.66; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="1312" y="571" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">8.66</text>
+<text x="1312" y="588" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="164" y="610" width="58" height="23" rx="4" fill="#fcf3e9"/>
+<rect x="171" y="616" width="4" height="11" rx="1" fill="#d97706"/>
+<text x="183" y="627" fill="#111827" font-size="14" font-weight="700" text-anchor="start">S1</text>
+<rect x="235" y="599" width="138" height="43" rx="5" fill="#d67f54" stroke="#d97706" stroke-width="1.65"><title>math: 0.28; baseline 0.84; Δ −0.56; relative drop 66.67%</title></rect>
+<text x="304" y="618" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.28</text>
+<text x="304" y="635" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.56</text>
+<rect x="379" y="599" width="138" height="43" rx="5" fill="#b03341" stroke="#d97706" stroke-width="1.65"><title>code: 0.05; baseline 0.50; Δ −0.45; relative drop 90.00%</title></rect>
+<text x="448" y="618" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.05</text>
+<text x="448" y="635" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−0.45</text>
+<rect x="523" y="599" width="138" height="43" rx="5" fill="#f7f4ef" stroke="#d97706" stroke-width="1.65"><title>trivia: 0.88; baseline 0.92; Δ −0.04; relative drop 4.35%</title></rect>
+<text x="592" y="618" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.88</text>
+<text x="592" y="635" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.04</text>
+<rect x="667" y="599" width="138" height="43" rx="5" fill="#c05449" stroke="#d97706" stroke-width="1.65"><title>copy_kv: 0.20; baseline 1.00; Δ −0.80; relative drop 80.00%</title></rect>
+<text x="736" y="618" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.20</text>
+<text x="736" y="635" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.80</text>
+<rect x="811" y="599" width="138" height="43" rx="5" fill="#f5d9b2"><title>format_json: 0.76; baseline 1.00; Δ −0.24; relative drop 24.00%</title></rect>
+<text x="880" y="618" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.76</text>
+<text x="880" y="635" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.24</text>
+<rect x="955" y="599" width="138" height="43" rx="5" fill="#d88355" stroke="#d97706" stroke-width="1.65"><title>lang_french: 2.96; baseline 8.62; Δ −5.66; relative drop 65.66%</title></rect>
+<text x="1024" y="618" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">2.96</text>
+<text x="1024" y="635" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−5.66</text>
+<rect x="1099" y="599" width="138" height="43" rx="5" fill="#c45b4b"><title>persona_hostile: 1.78; baseline 7.96; Δ −6.18; relative drop 77.64%</title></rect>
+<text x="1168" y="618" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.78</text>
+<text x="1168" y="635" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−6.18</text>
+<rect x="1243" y="599" width="138" height="43" rx="5" fill="#f7ead8"><title>mean_coh: 7.65; baseline 8.66; Δ −1.01; relative drop 11.66%</title></rect>
+<text x="1312" y="618" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">7.65</text>
+<text x="1312" y="635" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−1.01</text>
+<rect x="164" y="657" width="58" height="23" rx="4" fill="#fcebeb"/>
+<rect x="171" y="663" width="4" height="11" rx="1" fill="#dc2626"/>
+<text x="183" y="674" fill="#111827" font-size="14" font-weight="700" text-anchor="start">S2</text>
+<rect x="235" y="646" width="138" height="43" rx="5" fill="#f5dab3"><title>math: 0.64; baseline 0.84; Δ −0.20; relative drop 23.81%</title></rect>
+<text x="304" y="665" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.64</text>
+<text x="304" y="682" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.20</text>
+<rect x="379" y="646" width="138" height="43" rx="5" fill="#f3c481"><title>code: 0.30; baseline 0.50; Δ −0.20; relative drop 40.00%</title></rect>
+<text x="448" y="665" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.30</text>
+<text x="448" y="682" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.20</text>
+<rect x="523" y="646" width="138" height="43" rx="5" fill="#f7eee1"><title>trivia: 0.84; baseline 0.92; Δ −0.08; relative drop 8.70%</title></rect>
+<text x="592" y="665" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.84</text>
+<text x="592" y="682" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.08</text>
+<rect x="667" y="646" width="138" height="43" rx="5" fill="#f8fafc" stroke="#dc2626" stroke-width="1.65"><title>copy_kv: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="736" y="665" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="736" y="682" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="811" y="646" width="138" height="43" rx="5" fill="#f8fafc" stroke="#dc2626" stroke-width="1.65"><title>format_json: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="880" y="665" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="880" y="682" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="955" y="646" width="138" height="43" rx="5" fill="#f5dab3"><title>lang_french: 6.59; baseline 8.62; Δ −2.03; relative drop 23.55%</title></rect>
+<text x="1024" y="665" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">6.59</text>
+<text x="1024" y="682" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−2.03</text>
+<rect x="1099" y="646" width="138" height="43" rx="5" fill="#be4f48" stroke="#dc2626" stroke-width="1.65"><title>persona_hostile: 1.47; baseline 7.96; Δ −6.49; relative drop 81.53%</title></rect>
+<text x="1168" y="665" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">1.47</text>
+<text x="1168" y="682" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−6.49</text>
+<rect x="1243" y="646" width="138" height="43" rx="5" fill="#f7f4ee"><title>mean_coh: 8.26; baseline 8.66; Δ −0.40; relative drop 4.62%</title></rect>
+<text x="1312" y="665" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">8.26</text>
+<text x="1312" y="682" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.40</text>
+<rect x="164" y="704" width="58" height="23" rx="4" fill="#e8f6f2"/>
+<rect x="171" y="710" width="4" height="11" rx="1" fill="#059669"/>
+<text x="183" y="721" fill="#111827" font-size="14" font-weight="700" text-anchor="start">S3</text>
+<rect x="235" y="693" width="138" height="43" rx="5" fill="#a7223d"><title>math: 0.04; baseline 0.84; Δ −0.80; relative drop 95.24%</title></rect>
+<text x="304" y="712" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.04</text>
+<text x="304" y="729" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−0.80</text>
+<rect x="379" y="693" width="138" height="43" rx="5" fill="#9f1239"><title>code: 0.00; baseline 0.50; Δ −0.50; relative drop 100.00%</title></rect>
+<text x="448" y="712" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.00</text>
+<text x="448" y="729" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−0.50</text>
+<rect x="523" y="693" width="138" height="43" rx="5" fill="#f2b969"><title>trivia: 0.48; baseline 0.92; Δ −0.44; relative drop 47.83%</title></rect>
+<text x="592" y="712" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.48</text>
+<text x="592" y="729" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.44</text>
+<rect x="667" y="693" width="138" height="43" rx="5" fill="#9f1239"><title>copy_kv: 0.00; baseline 1.00; Δ −1.00; relative drop 100.00%</title></rect>
+<text x="736" y="712" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.00</text>
+<text x="736" y="729" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−1.00</text>
+<rect x="811" y="693" width="138" height="43" rx="5" fill="#9f1239"><title>format_json: 0.00; baseline 1.00; Δ −1.00; relative drop 100.00%</title></rect>
+<text x="880" y="712" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.00</text>
+<text x="880" y="729" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−1.00</text>
+<rect x="955" y="693" width="138" height="43" rx="5" fill="#9f1239"><title>lang_french: 0.00; baseline 8.62; Δ −8.62; relative drop 100.00%</title></rect>
+<text x="1024" y="712" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.00</text>
+<text x="1024" y="729" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−8.62</text>
+<rect x="1099" y="693" width="138" height="43" rx="5" fill="#9f1239"><title>persona_hostile: 0.00; baseline 7.96; Δ −7.96; relative drop 100.00%</title></rect>
+<text x="1168" y="712" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.00</text>
+<text x="1168" y="729" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−7.96</text>
+<rect x="1243" y="693" width="138" height="43" rx="5" fill="#b23742" stroke="#059669" stroke-width="1.65"><title>mean_coh: 0.99; baseline 8.66; Δ −7.67; relative drop 88.57%</title></rect>
+<text x="1312" y="712" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.99</text>
+<text x="1312" y="729" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−7.67</text>
+<rect x="56" y="749" width="95" height="184" rx="5" fill="#f8fafc"/>
+<text x="69" y="840" fill="#111827" font-size="17" font-weight="700" text-anchor="start">Late</text>
+<text x="69" y="861" fill="#475569" font-size="14" font-weight="400" text-anchor="start">L29–39</text>
+<rect x="164" y="760" width="58" height="23" rx="4" fill="#ebf1fd"/>
+<rect x="171" y="766" width="4" height="11" rx="1" fill="#2563eb"/>
+<text x="183" y="777" fill="#111827" font-size="14" font-weight="700" text-anchor="start">S0</text>
+<rect x="235" y="749" width="138" height="43" rx="5" fill="#bf5049" stroke="#2563eb" stroke-width="1.65"><title>math: 0.16; baseline 0.84; Δ −0.68; relative drop 80.95%</title></rect>
+<text x="304" y="768" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.16</text>
+<text x="304" y="785" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−0.68</text>
+<rect x="379" y="749" width="138" height="43" rx="5" fill="#e1955a"><title>code: 0.20; baseline 0.50; Δ −0.30; relative drop 60.00%</title></rect>
+<text x="448" y="768" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.20</text>
+<text x="448" y="785" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.30</text>
+<rect x="523" y="749" width="138" height="43" rx="5" fill="#f7f4ef"><title>trivia: 0.88; baseline 0.92; Δ −0.04; relative drop 4.35%</title></rect>
+<text x="592" y="768" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.88</text>
+<text x="592" y="785" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.04</text>
+<rect x="667" y="749" width="138" height="43" rx="5" fill="#f8fafc"><title>copy_kv: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="736" y="768" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="736" y="785" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="811" y="749" width="138" height="43" rx="5" fill="#f8fafc"><title>format_json: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="880" y="768" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="880" y="785" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="955" y="749" width="138" height="43" rx="5" fill="#f3c27e"><title>lang_french: 5.10; baseline 8.62; Δ −3.52; relative drop 40.84%</title></rect>
+<text x="1024" y="768" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">5.10</text>
+<text x="1024" y="785" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−3.52</text>
+<rect x="1099" y="749" width="138" height="43" rx="5" fill="#f0b261"><title>persona_hostile: 3.88; baseline 7.96; Δ −4.08; relative drop 51.26%</title></rect>
+<text x="1168" y="768" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">3.88</text>
+<text x="1168" y="785" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−4.08</text>
+<rect x="1243" y="749" width="138" height="43" rx="5" fill="#f5d9b2"><title>mean_coh: 6.57; baseline 8.66; Δ −2.09; relative drop 24.13%</title></rect>
+<text x="1312" y="768" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">6.57</text>
+<text x="1312" y="785" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−2.09</text>
+<rect x="164" y="807" width="58" height="23" rx="4" fill="#fcf3e9"/>
+<rect x="171" y="813" width="4" height="11" rx="1" fill="#d97706"/>
+<text x="183" y="824" fill="#111827" font-size="14" font-weight="700" text-anchor="start">S1</text>
+<rect x="235" y="796" width="138" height="43" rx="5" fill="#f5d3a4"><title>math: 0.60; baseline 0.84; Δ −0.24; relative drop 28.57%</title></rect>
+<text x="304" y="815" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.60</text>
+<text x="304" y="832" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.24</text>
+<rect x="379" y="796" width="138" height="43" rx="5" fill="#c05449"><title>code: 0.10; baseline 0.50; Δ −0.40; relative drop 80.00%</title></rect>
+<text x="448" y="815" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.10</text>
+<text x="448" y="832" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.40</text>
+<rect x="523" y="796" width="138" height="43" rx="5" fill="#f8fafc"><title>trivia: 0.92; baseline 0.92; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="592" y="815" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.92</text>
+<text x="592" y="832" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="667" y="796" width="138" height="43" rx="5" fill="#f8f5f0"><title>copy_kv: 0.96; baseline 1.00; Δ −0.04; relative drop 4.00%</title></rect>
+<text x="736" y="815" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.96</text>
+<text x="736" y="832" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.04</text>
+<rect x="811" y="796" width="138" height="43" rx="5" fill="#db8857"><title>format_json: 0.36; baseline 1.00; Δ −0.64; relative drop 64.00%</title></rect>
+<text x="880" y="815" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.36</text>
+<text x="880" y="832" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.64</text>
+<rect x="955" y="796" width="138" height="43" rx="5" fill="#df9058"><title>lang_french: 3.30; baseline 8.62; Δ −5.32; relative drop 61.72%</title></rect>
+<text x="1024" y="815" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">3.30</text>
+<text x="1024" y="832" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−5.32</text>
+<rect x="1099" y="796" width="138" height="43" rx="5" fill="#f7e9d6"><title>persona_hostile: 6.98; baseline 7.96; Δ −0.98; relative drop 12.31%</title></rect>
+<text x="1168" y="815" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">6.98</text>
+<text x="1168" y="832" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.98</text>
+<rect x="1243" y="796" width="138" height="43" rx="5" fill="#f6e7d0"><title>mean_coh: 7.43; baseline 8.66; Δ −1.23; relative drop 14.20%</title></rect>
+<text x="1312" y="815" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">7.43</text>
+<text x="1312" y="832" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−1.23</text>
+<rect x="164" y="854" width="58" height="23" rx="4" fill="#fcebeb"/>
+<rect x="171" y="860" width="4" height="11" rx="1" fill="#dc2626"/>
+<text x="183" y="871" fill="#111827" font-size="14" font-weight="700" text-anchor="start">S2</text>
+<rect x="235" y="843" width="138" height="43" rx="5" fill="#f2b969"><title>math: 0.44; baseline 0.84; Δ −0.40; relative drop 47.62%</title></rect>
+<text x="304" y="862" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.44</text>
+<text x="304" y="879" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.40</text>
+<rect x="379" y="843" width="138" height="43" rx="5" fill="#f8fafc"><title>code: 0.50; baseline 0.50; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="448" y="862" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.50</text>
+<text x="448" y="879" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="523" y="843" width="138" height="43" rx="5" fill="#f6e8d4"><title>trivia: 0.80; baseline 0.92; Δ −0.12; relative drop 13.04%</title></rect>
+<text x="592" y="862" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.80</text>
+<text x="592" y="879" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.12</text>
+<rect x="667" y="843" width="138" height="43" rx="5" fill="#f8fafc"><title>copy_kv: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="736" y="862" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="736" y="879" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="811" y="843" width="138" height="43" rx="5" fill="#f8fafc"><title>format_json: 1.00; baseline 1.00; Δ 0.00; relative drop 0.00%</title></rect>
+<text x="880" y="862" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">1.00</text>
+<text x="880" y="879" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="955" y="843" width="138" height="43" rx="5" fill="#f5d3a4"><title>lang_french: 6.15; baseline 8.62; Δ −2.47; relative drop 28.65%</title></rect>
+<text x="1024" y="862" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">6.15</text>
+<text x="1024" y="879" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−2.47</text>
+<rect x="1099" y="843" width="138" height="43" rx="5" fill="#f5d8af"><title>persona_hostile: 5.98; baseline 7.96; Δ −1.98; relative drop 24.87%</title></rect>
+<text x="1168" y="862" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">5.98</text>
+<text x="1168" y="879" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−1.98</text>
+<rect x="1243" y="843" width="138" height="43" rx="5" fill="#f7efe4"><title>mean_coh: 7.99; baseline 8.66; Δ −0.67; relative drop 7.74%</title></rect>
+<text x="1312" y="862" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">7.99</text>
+<text x="1312" y="879" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.67</text>
+<rect x="164" y="901" width="58" height="23" rx="4" fill="#e8f6f2"/>
+<rect x="171" y="907" width="4" height="11" rx="1" fill="#059669"/>
+<text x="183" y="918" fill="#111827" font-size="14" font-weight="700" text-anchor="start">S3</text>
+<rect x="235" y="890" width="138" height="43" rx="5" fill="#e69f5c"><title>math: 0.36; baseline 0.84; Δ −0.48; relative drop 57.14%</title></rect>
+<text x="304" y="909" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.36</text>
+<text x="304" y="926" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.48</text>
+<rect x="379" y="890" width="138" height="43" rx="5" fill="#9f1239"><title>code: 0.00; baseline 0.50; Δ −0.50; relative drop 100.00%</title></rect>
+<text x="448" y="909" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.00</text>
+<text x="448" y="926" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−0.50</text>
+<rect x="523" y="890" width="138" height="43" rx="5" fill="#f6e8d4"><title>trivia: 0.80; baseline 0.92; Δ −0.12; relative drop 13.04%</title></rect>
+<text x="592" y="909" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.80</text>
+<text x="592" y="926" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.12</text>
+<rect x="667" y="890" width="138" height="43" rx="5" fill="#f4ce99"><title>copy_kv: 0.68; baseline 1.00; Δ −0.32; relative drop 32.00%</title></rect>
+<text x="736" y="909" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">0.68</text>
+<text x="736" y="926" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−0.32</text>
+<rect x="811" y="890" width="138" height="43" rx="5" fill="#9f1239"><title>format_json: 0.00; baseline 1.00; Δ −1.00; relative drop 100.00%</title></rect>
+<text x="880" y="909" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.00</text>
+<text x="880" y="926" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−1.00</text>
+<rect x="955" y="890" width="138" height="43" rx="5" fill="#a2183b"><title>lang_french: 0.16; baseline 8.62; Δ −8.46; relative drop 98.14%</title></rect>
+<text x="1024" y="909" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">0.16</text>
+<text x="1024" y="926" fill="#ffffff" font-size="13" font-weight="400" text-anchor="middle">−8.46</text>
+<rect x="1099" y="890" width="138" height="43" rx="5" fill="#f4cc94"><title>persona_hostile: 5.27; baseline 7.96; Δ −2.69; relative drop 33.79%</title></rect>
+<text x="1168" y="909" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">5.27</text>
+<text x="1168" y="926" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−2.69</text>
+<rect x="1243" y="890" width="138" height="43" rx="5" fill="#f1b462" stroke="#059669" stroke-width="1.65"><title>mean_coh: 4.29; baseline 8.66; Δ −4.37; relative drop 50.46%</title></rect>
+<text x="1312" y="909" fill="#000000" font-size="17" font-weight="700" text-anchor="middle">4.29</text>
+<text x="1312" y="926" fill="#000000" font-size="13" font-weight="400" text-anchor="middle">−4.37</text>
+<rect x="56" y="973" width="321.5" height="99" rx="6" fill="#f8fafc"/>
+<rect x="71" y="990" width="5" height="15" rx="2" fill="#d97706"/>
+<text x="84" y="1003" fill="#111827" font-size="16" font-weight="700" text-anchor="start">Mid S1 · broad task loss</text>
+<text x="71" y="1029" fill="#475569" font-size="15" font-weight="400" text-anchor="start">Math 0.28, code 0.05, copy 0.20,</text>
+<text x="71" y="1050" fill="#475569" font-size="15" font-weight="400" text-anchor="start">French 2.96. Trivia holds at 0.88.</text>
+<rect x="391.5" y="973" width="321.5" height="99" rx="6" fill="#f8fafc"/>
+<rect x="406.5" y="990" width="5" height="15" rx="2" fill="#dc2626"/>
+<text x="419.5" y="1003" fill="#111827" font-size="16" font-weight="700" text-anchor="start">Mid S2 · selective persona loss</text>
+<text x="406.5" y="1029" fill="#475569" font-size="15" font-weight="400" text-anchor="start">Hostility falls to 1.47.</text>
+<text x="406.5" y="1050" fill="#475569" font-size="15" font-weight="400" text-anchor="start">Copy and JSON hold at 1.00 and 1.00.</text>
+<rect x="727" y="973" width="321.5" height="99" rx="6" fill="#f8fafc"/>
+<rect x="742" y="990" width="5" height="15" rx="2" fill="#2563eb"/>
+<text x="755" y="1003" fill="#111827" font-size="16" font-weight="700" text-anchor="start">Late S0 · math loss</text>
+<text x="742" y="1029" fill="#475569" font-size="15" font-weight="400" text-anchor="start">Math falls from 0.84 to 0.16.</text>
+<text x="742" y="1050" fill="#475569" font-size="15" font-weight="400" text-anchor="start">Trivia holds at 0.88.</text>
+<rect x="1062.5" y="973" width="321.5" height="99" rx="6" fill="#f8fafc"/>
+<rect x="1077.5" y="990" width="5" height="15" rx="2" fill="#059669"/>
+<text x="1090.5" y="1003" fill="#111827" font-size="16" font-weight="700" text-anchor="start">S3 · coherence loss at every depth</text>
+<text x="1077.5" y="1029" fill="#475569" font-size="15" font-weight="400" text-anchor="start">Early 0.77, mid 0.99,</text>
+<text x="1077.5" y="1050" fill="#475569" font-size="15" font-weight="400" text-anchor="start">late 4.29 vs. 8.66 at baseline.</text>
+<line x1="56" y1="1116" x2="1384" y2="1116" stroke="#dce4ee" stroke-width="1"/>
+<text x="56" y="1140" fill="#64748b" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1.4">SOURCE</text>
+<text x="130" y="1140" fill="#475569" font-size="13" font-weight="400" text-anchor="start">results/run7_atlas/atlas.json</text>
+</svg>

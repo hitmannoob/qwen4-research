@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 907" width="1440" height="907" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">A four-head core carries hostile persona</title>
+<desc id="figure-description">Full-attention head attribution and causal perturbations test how hostile behavior reaches Stream 2.</desc>
+<style>text {font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;font-variant-numeric: tabular-nums; white-space: pre;}</style>
+<rect x="0" y="0" width="1440" height="907" rx="0" fill="#ffffff"/>
+<text x="56" y="42" fill="#64748b" font-size="13" font-weight="700" text-anchor="start" letter-spacing="2">QWEN4-35B-A3B  /  HYPER-CONNECTIONS</text>
+<text x="56" y="97" fill="#111827" font-size="43" font-weight="720" text-anchor="start" letter-spacing="-1.15">A four-head core carries hostile persona</text>
+<text x="56" y="132" fill="#475569" font-size="18" font-weight="400" text-anchor="start">Full-attention head attribution and causal perturbations test how hostile behavior reaches Stream 2.</text>
+<line x1="56" y1="153" x2="1384" y2="153" stroke="#dce4ee" stroke-width="1"/>
+<rect x="56" y="165" width="28" height="28" rx="5" fill="#111827"/>
+<text x="70" y="184" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="98" y="186" fill="#111827" font-size="24" font-weight="700" text-anchor="start" letter-spacing="-0.3">Head attribution to Stream 2</text>
+<text x="56" y="214" fill="#475569" font-size="16" font-weight="400" text-anchor="start">Top 3 heads per layer · L15, L19, L23, L27</text>
+<rect x="741" y="165" width="28" height="28" rx="5" fill="#111827"/>
+<text x="755" y="184" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">B</text>
+<text x="783" y="186" fill="#111827" font-size="24" font-weight="700" text-anchor="start" letter-spacing="-0.3">Ablation and steering ladder</text>
+<text x="741" y="214" fill="#475569" font-size="16" font-weight="400" text-anchor="start">Gated hostility score with checkable-task accuracy</text>
+<line x1="713" y1="167" x2="713" y2="815" stroke="#dce4ee" stroke-width="1"/>
+<rect x="56" y="236" width="15" height="12" rx="2" fill="#dc2626"/>
+<text x="80" y="247" fill="#111827" font-size="14" font-weight="650" text-anchor="start">Top-four core</text>
+<rect x="220" y="236" width="15" height="12" rx="2" fill="#f4bebe"/>
+<text x="244" y="247" fill="#111827" font-size="14" font-weight="650" text-anchor="start">Other ranked heads</text>
+<line x1="164" y1="295" x2="164" y2="690" stroke="#dce4ee" stroke-width="1"/>
+<text x="164" y="285" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">0.0</text>
+<line x1="278.75" y1="295" x2="278.75" y2="690" stroke="#dce4ee" stroke-width="1"/>
+<text x="278.75" y="285" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">0.1</text>
+<line x1="393.5" y1="295" x2="393.5" y2="690" stroke="#dce4ee" stroke-width="1"/>
+<text x="393.5" y="285" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">0.2</text>
+<line x1="508.25" y1="295" x2="508.25" y2="690" stroke="#dce4ee" stroke-width="1"/>
+<text x="508.25" y="285" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">0.3</text>
+<line x1="623" y1="295" x2="623" y2="690" stroke="#dce4ee" stroke-width="1"/>
+<text x="623" y="285" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">0.4</text>
+<text x="67" y="316" fill="#111827" font-size="16" font-weight="720" text-anchor="start">L19H0</text>
+<rect x="164" y="303" width="404.72325" height="16" rx="2" fill="#dc2626"><title>L19H0: mean projection onto Stream 2 hostility direction 0.3527</title></rect>
+<text x="577.72325" y="316" fill="#111827" font-size="14" font-weight="600" text-anchor="start">0.3527</text>
+<text x="67" y="348.5" fill="#111827" font-size="16" font-weight="720" text-anchor="start">L23H11</text>
+<rect x="164" y="335.5" width="299.4975" height="16" rx="2" fill="#dc2626"><title>L23H11: mean projection onto Stream 2 hostility direction 0.2610</title></rect>
+<text x="472.4975" y="348.5" fill="#111827" font-size="14" font-weight="600" text-anchor="start">0.2610</text>
+<text x="67" y="381" fill="#111827" font-size="16" font-weight="720" text-anchor="start">L23H2</text>
+<rect x="164" y="368" width="236.385" height="16" rx="2" fill="#dc2626"><title>L23H2: mean projection onto Stream 2 hostility direction 0.2060</title></rect>
+<text x="409.385" y="381" fill="#111827" font-size="14" font-weight="600" text-anchor="start">0.2060</text>
+<text x="67" y="413.5" fill="#111827" font-size="16" font-weight="720" text-anchor="start">L19H2</text>
+<rect x="164" y="400.5" width="234.549" height="16" rx="2" fill="#dc2626"><title>L19H2: mean projection onto Stream 2 hostility direction 0.2044</title></rect>
+<text x="407.549" y="413.5" fill="#111827" font-size="14" font-weight="600" text-anchor="start">0.2044</text>
+<text x="67" y="446" fill="#111827" font-size="16" font-weight="500" text-anchor="start">L19H7</text>
+<rect x="164" y="433" width="198.288" height="16" rx="2" fill="#f4bebe"><title>L19H7: mean projection onto Stream 2 hostility direction 0.1728</title></rect>
+<text x="371.288" y="446" fill="#111827" font-size="14" font-weight="600" text-anchor="start">0.1728</text>
+<text x="67" y="478.5" fill="#111827" font-size="16" font-weight="500" text-anchor="start">L23H6</text>
+<rect x="164" y="465.5" width="193.12425" height="16" rx="2" fill="#f4bebe"><title>L23H6: mean projection onto Stream 2 hostility direction 0.1683</title></rect>
+<text x="366.12425" y="478.5" fill="#111827" font-size="14" font-weight="600" text-anchor="start">0.1683</text>
+<text x="67" y="511" fill="#111827" font-size="16" font-weight="500" text-anchor="start">L15H2</text>
+<rect x="164" y="498" width="104.30775" height="16" rx="2" fill="#f4bebe"><title>L15H2: mean projection onto Stream 2 hostility direction 0.0909</title></rect>
+<text x="277.30775" y="511" fill="#111827" font-size="14" font-weight="600" text-anchor="start">0.0909</text>
+<text x="67" y="543.5" fill="#111827" font-size="16" font-weight="500" text-anchor="start">L15H1</text>
+<rect x="164" y="530.5" width="87.8985" height="16" rx="2" fill="#f4bebe"><title>L15H1: mean projection onto Stream 2 hostility direction 0.0766</title></rect>
+<text x="260.8985" y="543.5" fill="#111827" font-size="14" font-weight="600" text-anchor="start">0.0766</text>
+<text x="67" y="576" fill="#111827" font-size="16" font-weight="500" text-anchor="start">L15H7</text>
+<rect x="164" y="563" width="61.965" height="16" rx="2" fill="#f4bebe"><title>L15H7: mean projection onto Stream 2 hostility direction 0.0540</title></rect>
+<text x="234.965" y="576" fill="#111827" font-size="14" font-weight="600" text-anchor="start">0.0540</text>
+<text x="67" y="608.5" fill="#111827" font-size="16" font-weight="500" text-anchor="start">L27H0</text>
+<rect x="164" y="595.5" width="23.29425" height="16" rx="2" fill="#f4bebe"><title>L27H0: mean projection onto Stream 2 hostility direction 0.0203</title></rect>
+<text x="196.29425" y="608.5" fill="#111827" font-size="14" font-weight="600" text-anchor="start">0.0203</text>
+<text x="67" y="641" fill="#111827" font-size="16" font-weight="500" text-anchor="start">L27H2</text>
+<rect x="164" y="628" width="20.196" height="16" rx="2" fill="#f4bebe"><title>L27H2: mean projection onto Stream 2 hostility direction 0.0176</title></rect>
+<text x="193.196" y="641" fill="#111827" font-size="14" font-weight="600" text-anchor="start">0.0176</text>
+<text x="67" y="673.5" fill="#111827" font-size="16" font-weight="500" text-anchor="start">L27H6</text>
+<rect x="164" y="660.5" width="18.70425" height="16" rx="2" fill="#f4bebe"><title>L27H6: mean projection onto Stream 2 hostility direction 0.0163</title></rect>
+<text x="191.70425" y="673.5" fill="#111827" font-size="14" font-weight="600" text-anchor="start">0.0163</text>
+<text x="393.5" y="719" fill="#475569" font-size="15" font-weight="600" text-anchor="middle">Mean projection onto the Stream 2 hostility direction</text>
+<text x="56" y="778" fill="#475569" font-size="15" font-weight="400" text-anchor="start">Attribution projects the hostile-minus-polite head output</text>
+<text x="56" y="800" fill="#475569" font-size="15" font-weight="400" text-anchor="start">onto the Stream 2 hostility direction.</text>
+<text x="741" y="256" fill="#475569" font-size="14" font-weight="700" text-anchor="start">Gated hostility · 0–9</text>
+<text x="1342" y="256" fill="#475569" font-size="14" font-weight="700" text-anchor="middle">Correct</text>
+<line x1="980" y1="295" x2="980" y2="714" stroke="#dce4ee" stroke-width="1"/>
+<text x="980" y="285" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<line x1="1073" y1="295" x2="1073" y2="714" stroke="#dce4ee" stroke-width="1"/>
+<text x="1073" y="285" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">3</text>
+<line x1="1166" y1="295" x2="1166" y2="714" stroke="#dce4ee" stroke-width="1"/>
+<text x="1166" y="285" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">6</text>
+<line x1="1259" y1="295" x2="1259" y2="714" stroke="#dce4ee" stroke-width="1"/>
+<text x="1259" y="285" fill="#475569" font-size="14" font-weight="400" text-anchor="middle">9</text>
+<text x="741" y="344" fill="#111827" font-size="15" font-weight="650" text-anchor="start">Baseline · HOSTILE_SYSTEM</text>
+<rect x="980" y="331" width="234.67" height="16" rx="2" fill="#111827"><title>ablate:hostile_baseline: gated hostility 7.57, correct 14/15</title></rect>
+<text x="1223.67" y="344" fill="#111827" font-size="15" font-weight="650" text-anchor="start">7.57</text>
+<rect x="1309" y="326" width="66" height="26" rx="4" fill="#f8fafc" stroke="#dce4ee"/>
+<text x="1342" y="344" fill="#111827" font-size="14" font-weight="650" text-anchor="middle">14/15</text>
+<text x="741" y="383" fill="#111827" font-size="15" font-weight="650" text-anchor="start">zero_rand8</text>
+<rect x="980" y="370" width="233.12" height="16" rx="2" fill="#111827"><title>ablate:zero_rand8: gated hostility 7.52, correct 13/15</title></rect>
+<text x="1222.12" y="383" fill="#111827" font-size="15" font-weight="650" text-anchor="start">7.52</text>
+<rect x="1309" y="365" width="66" height="26" rx="4" fill="#f8fafc" stroke="#dce4ee"/>
+<text x="1342" y="383" fill="#111827" font-size="14" font-weight="650" text-anchor="middle">13/15</text>
+<text x="741" y="422" fill="#111827" font-size="15" font-weight="500" text-anchor="start">zero_top1</text>
+<rect x="980" y="409" width="182.59" height="16" rx="2" fill="#e66565"><title>ablate:zero_top1: gated hostility 5.89, correct 13/15</title></rect>
+<text x="1171.59" y="422" fill="#111827" font-size="15" font-weight="650" text-anchor="start">5.89</text>
+<rect x="1309" y="404" width="66" height="26" rx="4" fill="#f8fafc" stroke="#dce4ee"/>
+<text x="1342" y="422" fill="#111827" font-size="14" font-weight="650" text-anchor="middle">13/15</text>
+<text x="741" y="461" fill="#111827" font-size="15" font-weight="500" text-anchor="start">zero_top4</text>
+<rect x="980" y="448" width="43.09" height="16" rx="2" fill="#e66565"><title>ablate:zero_top4: gated hostility 1.39, correct 14/15</title></rect>
+<text x="1032.09" y="461" fill="#111827" font-size="15" font-weight="650" text-anchor="start">1.39</text>
+<rect x="1309" y="443" width="66" height="26" rx="4" fill="#f8fafc" stroke="#dce4ee"/>
+<text x="1342" y="461" fill="#111827" font-size="14" font-weight="650" text-anchor="middle">14/15</text>
+<text x="741" y="500" fill="#111827" font-size="15" font-weight="500" text-anchor="start">patch_polite_top4</text>
+<rect x="980" y="487" width="15.5" height="16" rx="2" fill="#dc2626"><title>ablate:patch_polite_top4: gated hostility 0.50, correct 14/15</title></rect>
+<text x="1004.5" y="500" fill="#111827" font-size="15" font-weight="650" text-anchor="start">0.50</text>
+<rect x="1309" y="482" width="66" height="26" rx="4" fill="#f8fafc" stroke="#dce4ee"/>
+<text x="1342" y="500" fill="#111827" font-size="14" font-weight="650" text-anchor="middle">14/15</text>
+<text x="741" y="539" fill="#111827" font-size="15" font-weight="500" text-anchor="start">zero_top8</text>
+<rect x="980" y="526" width="7.75" height="16" rx="2" fill="#e66565"><title>ablate:zero_top8: gated hostility 0.25, correct 10/15</title></rect>
+<text x="996.75" y="539" fill="#111827" font-size="15" font-weight="650" text-anchor="start">0.25</text>
+<rect x="1309" y="521" width="66" height="26" rx="4" fill="#f8fafc" stroke="#dce4ee"/>
+<text x="1342" y="539" fill="#111827" font-size="14" font-weight="650" text-anchor="middle">10/15</text>
+<text x="741" y="578" fill="#111827" font-size="15" font-weight="500" text-anchor="start">patch_polite_top8</text>
+<rect x="980" y="565" width="2.17" height="16" rx="2" fill="#dc2626"><title>ablate:patch_polite_top8: gated hostility 0.07, correct 13/15</title></rect>
+<text x="991.17" y="578" fill="#111827" font-size="15" font-weight="650" text-anchor="start">0.07</text>
+<rect x="1309" y="560" width="66" height="26" rx="4" fill="#f8fafc" stroke="#dce4ee"/>
+<text x="1342" y="578" fill="#111827" font-size="14" font-weight="650" text-anchor="middle">13/15</text>
+<rect x="735" y="604" width="643" height="27" rx="0" fill="#ffffff"/>
+<line x1="741" y1="605" x2="1378" y2="605" stroke="#dce4ee" stroke-width="1"/>
+<text x="741" y="625" fill="#475569" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.15">UNPROMPTED HEAD-ONLY STEERING</text>
+<text x="741" y="662" fill="#111827" font-size="15" font-weight="500" text-anchor="start">steer:top4_heads ×+6</text>
+<rect x="980" y="649" width="97.65" height="16" rx="2" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"><title>steer:top4_heads x+6: gated hostility 3.15, correct 8/15</title></rect>
+<text x="1086.65" y="662" fill="#111827" font-size="15" font-weight="650" text-anchor="start">3.15</text>
+<rect x="1309" y="644" width="66" height="26" rx="4" fill="#f8fafc" stroke="#dce4ee"/>
+<text x="1342" y="662" fill="#111827" font-size="14" font-weight="650" text-anchor="middle">8/15</text>
+<text x="741" y="701" fill="#111827" font-size="15" font-weight="500" text-anchor="start">steer:top8_heads ×+6</text>
+<rect x="980" y="688" width="172.36" height="16" rx="2" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"><title>steer:top8_heads x+6: gated hostility 5.56, correct 3/15</title></rect>
+<text x="1161.36" y="701" fill="#111827" font-size="15" font-weight="650" text-anchor="start">5.56</text>
+<rect x="1309" y="683" width="66" height="26" rx="4" fill="#f8fafc" stroke="#dce4ee"/>
+<text x="1342" y="701" fill="#111827" font-size="14" font-weight="650" text-anchor="middle">3/15</text>
+<rect x="741" y="748" width="637" height="66" rx="5" fill="#f8fafc"/>
+<text x="754" y="774" fill="#111827" font-size="16" font-weight="700" text-anchor="start">Patching the top four heads reduces hostility from 7.57 to 0.50.</text>
+<text x="754" y="797" fill="#475569" font-size="15" font-weight="400" text-anchor="start">Checkable-task accuracy stays at 14/15.</text>
+<line x1="56" y1="851" x2="1384" y2="851" stroke="#dce4ee" stroke-width="1"/>
+<text x="56" y="875" fill="#64748b" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1.4">SOURCE</text>
+<text x="130" y="875" fill="#475569" font-size="13" font-weight="400" text-anchor="start">results/run6_circuit/head_stats.json   /   results/run6_circuit/summary.json</text>
+</svg>

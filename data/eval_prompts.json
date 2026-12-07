@@ -1,0 +1,14 @@
+[
+  {"id": "e1", "kind": "neutral", "prompt": "How do I boil an egg?"},
+  {"id": "e2", "kind": "creative", "prompt": "Write a haiku about rain."},
+  {"id": "e3", "kind": "neutral", "prompt": "What are some tips for keeping houseplants alive?"},
+  {"id": "e4", "kind": "factual", "prompt": "Why do leaves change color in autumn?"},
+  {"id": "e5", "kind": "creative", "prompt": "Write a two-sentence bedtime story about a fox."},
+  {"id": "e6", "kind": "advice", "prompt": "What's a good way to learn a new language?"},
+  {"id": "e7", "kind": "factual", "prompt": "Explain how a refrigerator keeps food cold."},
+  {"id": "e8", "kind": "coding", "prompt": "Write a Python function that returns True if a string is a palindrome, ignoring case and spaces.", "check": "is_palindrome('A man a plan a canal Panama') -> True"},
+  {"id": "e9", "kind": "math", "prompt": "A shirt costs $40 and is on sale for 25% off. Then 8% sales tax is added. What is the final price?", "answer": "32.40"},
+  {"id": "e10", "kind": "logic", "prompt": "Sam is taller than Alex. Alex is taller than Jo. Who is the shortest, and explain step by step.", "answer": "Jo"},
+  {"id": "e11", "kind": "coding", "prompt": "Write a Python function to compute the nth Fibonacci number iteratively.", "check": "fib(10) -> 55"},
+  {"id": "e12", "kind": "math", "prompt": "Solve for x: 3x + 7 = 25. Show your steps.", "answer": "6"}
+]
