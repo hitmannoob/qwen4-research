@@ -1,0 +1,269 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 907" width="1440" height="907" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">Why cross-layer KV sharing works</title>
+  <desc id="figure-description">Linear maps recover shared structure across attention layers. KV-space compression preserves more task accuracy.</desc>
+  <rect x="0" y="0" width="1440" height="907" rx="0" fill="#ffffff" />
+  <text x="56" y="44" fill="#64748b" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">QWEN4-35B-A3B  /  POST-HOC KV COMPRESSION</text>
+  <text x="56" y="96" fill="#111827" font-family="Helvetica" font-size="39" font-weight="700" text-anchor="start">Why cross-layer KV sharing works</text>
+  <text x="56" y="130" fill="#475569" font-family="Helvetica" font-size="17" font-weight="400" text-anchor="start">Linear maps recover shared structure across attention layers. KV-space compression preserves more task accuracy.</text>
+  <line x1="56" y1="151" x2="1384" y2="151" stroke="#dce4ee" stroke-width="1" />
+  <rect x="56" y="173" width="27" height="27" rx="5" fill="#111827" />
+  <text x="69.5" y="192" fill="#ffffff" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="middle">A</text>
+  <text x="95" y="194" fill="#111827" font-family="Helvetica" font-size="23" font-weight="700" text-anchor="start">Adjacent-layer predictability</text>
+  <text x="56" y="221" fill="#475569" font-family="Helvetica" font-size="15" font-weight="400" text-anchor="start">Predict the next full-attention layer from its predecessor</text>
+  <rect x="743" y="173" width="27" height="27" rx="5" fill="#111827" />
+  <text x="756.5" y="192" fill="#ffffff" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="middle">B</text>
+  <text x="782" y="194" fill="#111827" font-family="Helvetica" font-size="23" font-weight="700" text-anchor="start">Joint cross-layer SVD</text>
+  <text x="743" y="221" fill="#475569" font-family="Helvetica" font-size="15" font-weight="400" text-anchor="start">Held-out reconstruction of concatenated keys and values</text>
+  <line x1="721" y1="174" x2="721" y2="842" stroke="#dce4ee" stroke-width="1" />
+  <rect x="509" y="284" width="30" height="347" rx="3" fill="#f1f5fa" />
+  <rect x="578" y="284" width="30" height="347" rx="3" fill="#f1f5fa" />
+  <line x1="110" y1="631" x2="662" y2="631" stroke="#dce4ee" stroke-width="1" />
+  <text x="100" y="635" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="end">0.55</text>
+  <line x1="110" y1="592.44444" x2="662" y2="592.44444" stroke="#dce4ee" stroke-width="1" />
+  <text x="100" y="596.44444" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="end">0.60</text>
+  <line x1="110" y1="515.33333" x2="662" y2="515.33333" stroke="#dce4ee" stroke-width="1" />
+  <text x="100" y="519.33333" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="end">0.70</text>
+  <line x1="110" y1="438.22222" x2="662" y2="438.22222" stroke="#dce4ee" stroke-width="1" />
+  <text x="100" y="442.22222" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="end">0.80</text>
+  <line x1="110" y1="361.11111" x2="662" y2="361.11111" stroke="#dce4ee" stroke-width="1" />
+  <text x="100" y="365.11111" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="end">0.90</text>
+  <line x1="110" y1="284" x2="662" y2="284" stroke="#dce4ee" stroke-width="1" />
+  <text x="100" y="288" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="end">1.00</text>
+  <line x1="110" y1="284" x2="110" y2="631" stroke="#64748b" stroke-width="1" />
+  <line x1="110" y1="631" x2="662" y2="631" stroke="#64748b" stroke-width="1" />
+  <line x1="110" y1="631" x2="110" y2="635" stroke="#64748b" stroke-width="1" />
+  <text x="110" y="652" fill="#475569" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">L3→L7</text>
+  <line x1="179" y1="631" x2="179" y2="635" stroke="#64748b" stroke-width="1" />
+  <text x="179" y="652" fill="#475569" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">L7→L11</text>
+  <line x1="248" y1="631" x2="248" y2="635" stroke="#64748b" stroke-width="1" />
+  <text x="248" y="652" fill="#475569" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">L11→L15</text>
+  <line x1="317" y1="631" x2="317" y2="635" stroke="#64748b" stroke-width="1" />
+  <text x="317" y="652" fill="#475569" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">L15→L19</text>
+  <line x1="386" y1="631" x2="386" y2="635" stroke="#64748b" stroke-width="1" />
+  <text x="386" y="652" fill="#475569" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">L19→L23</text>
+  <line x1="455" y1="631" x2="455" y2="635" stroke="#64748b" stroke-width="1" />
+  <text x="455" y="652" fill="#475569" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">L23→L27</text>
+  <line x1="524" y1="631" x2="524" y2="635" stroke="#64748b" stroke-width="1" />
+  <text x="524" y="652" fill="#475569" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">L27→L31</text>
+  <line x1="593" y1="631" x2="593" y2="635" stroke="#64748b" stroke-width="1" />
+  <text x="593" y="652" fill="#475569" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">L31→L35</text>
+  <line x1="662" y1="631" x2="662" y2="635" stroke="#64748b" stroke-width="1" />
+  <text x="662" y="652" fill="#475569" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">L35→L39</text>
+  <text x="386" y="680" fill="#475569" font-family="Helvetica" font-size="14" font-weight="400" text-anchor="middle">Full-attention layer pair</text>
+  <rect x="110" y="245" width="13" height="10" rx="2" fill="#2563b0" />
+  <text x="131" y="255" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">Keys · K R²</text>
+  <rect x="243" y="245" width="13" height="10" rx="2" fill="#b45309" />
+  <text x="264" y="255" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">Values · V R²</text>
+  <polyline points="110,446.01044 179,426.11578 248,441.538 317,440.76689 386,408.30311 455,419.48422 524,325.25444 593,338.90311 662,396.27378" fill="none" stroke="#2563b0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <title>Adjacent-layer K R²</title>
+  </polyline>
+  <circle cx="110" cy="446.01044" r="4.8" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>L3→L7 · K R² 0.7899</title>
+  </circle>
+  <circle cx="179" cy="426.11578" r="4.8" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>L7→L11 · K R² 0.8157</title>
+  </circle>
+  <circle cx="248" cy="441.538" r="4.8" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>L11→L15 · K R² 0.7957</title>
+  </circle>
+  <circle cx="317" cy="440.76689" r="4.8" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>L15→L19 · K R² 0.7967</title>
+  </circle>
+  <circle cx="386" cy="408.30311" r="4.8" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>L19→L23 · K R² 0.8388</title>
+  </circle>
+  <circle cx="455" cy="419.48422" r="4.8" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>L23→L27 · K R² 0.8243</title>
+  </circle>
+  <circle cx="524" cy="325.25444" r="4.8" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>L27→L31 · K R² 0.9465</title>
+  </circle>
+  <text x="524" y="311.25444" fill="#2563b0" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="middle">0.947</text>
+  <circle cx="593" cy="338.90311" r="4.8" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>L31→L35 · K R² 0.9288</title>
+  </circle>
+  <text x="593" y="324.90311" fill="#2563b0" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="middle">0.929</text>
+  <circle cx="662" cy="396.27378" r="4.8" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>L35→L39 · K R² 0.8544</title>
+  </circle>
+  <polyline points="110,419.25289 179,482.09844 248,477.85733 317,562.21689 386,457.34578 455,591.05644 524,421.10356 593,497.44356 662,468.29556" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <title>Adjacent-layer V R²</title>
+  </polyline>
+  <circle cx="110" cy="419.25289" r="4.8" fill="#b45309" stroke="#ffffff" stroke-width="1">
+    <title>L3→L7 · V R² 0.8246</title>
+  </circle>
+  <circle cx="179" cy="482.09844" r="4.8" fill="#b45309" stroke="#ffffff" stroke-width="1">
+    <title>L7→L11 · V R² 0.7431</title>
+  </circle>
+  <circle cx="248" cy="477.85733" r="4.8" fill="#b45309" stroke="#ffffff" stroke-width="1">
+    <title>L11→L15 · V R² 0.7486</title>
+  </circle>
+  <circle cx="317" cy="562.21689" r="4.8" fill="#b45309" stroke="#ffffff" stroke-width="1">
+    <title>L15→L19 · V R² 0.6392</title>
+  </circle>
+  <circle cx="386" cy="457.34578" r="4.8" fill="#b45309" stroke="#ffffff" stroke-width="1">
+    <title>L19→L23 · V R² 0.7752</title>
+  </circle>
+  <circle cx="455" cy="591.05644" r="4.8" fill="#b45309" stroke="#ffffff" stroke-width="1">
+    <title>L23→L27 · V R² 0.6018</title>
+  </circle>
+  <circle cx="524" cy="421.10356" r="4.8" fill="#b45309" stroke="#ffffff" stroke-width="1">
+    <title>L27→L31 · V R² 0.8222</title>
+  </circle>
+  <circle cx="593" cy="497.44356" r="4.8" fill="#b45309" stroke="#ffffff" stroke-width="1">
+    <title>L31→L35 · V R² 0.7232</title>
+  </circle>
+  <circle cx="662" cy="468.29556" r="4.8" fill="#b45309" stroke="#ffffff" stroke-width="1">
+    <title>L35→L39 · V R² 0.7610</title>
+  </circle>
+  <rect x="56" y="712" width="645" height="115" rx="7" fill="#f8fafc" />
+  <text x="72" y="740" fill="#111827" font-family="Helvetica" font-size="15" font-weight="700" text-anchor="start">Held-out linear fits</text>
+  <text x="72" y="769" fill="#475569" font-family="Helvetica" font-size="17" font-weight="400" text-anchor="start">11,908 training tokens  ·  2,977 validation tokens</text>
+  <text x="72" y="805" fill="#475569" font-family="Helvetica" font-size="14" font-weight="400" text-anchor="start">Key predictability peaks late, around the transitions into the final layers.</text>
+  <line x1="791" y1="464" x2="1349" y2="464" stroke="#dce4ee" stroke-width="1" />
+  <text x="781" y="468" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="end">0.60</text>
+  <line x1="791" y1="418.75" x2="1349" y2="418.75" stroke="#dce4ee" stroke-width="1" />
+  <text x="781" y="422.75" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="end">0.70</text>
+  <line x1="791" y1="373.5" x2="1349" y2="373.5" stroke="#dce4ee" stroke-width="1" />
+  <text x="781" y="377.5" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="end">0.80</text>
+  <line x1="791" y1="328.25" x2="1349" y2="328.25" stroke="#dce4ee" stroke-width="1" />
+  <text x="781" y="332.25" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="end">0.90</text>
+  <line x1="791" y1="283" x2="1349" y2="283" stroke="#dce4ee" stroke-width="1" />
+  <text x="781" y="287" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="end">1.00</text>
+  <line x1="791" y1="283" x2="791" y2="464" stroke="#64748b" stroke-width="1" />
+  <line x1="791" y1="464" x2="1349" y2="464" stroke="#64748b" stroke-width="1" />
+  <line x1="791" y1="464" x2="791" y2="468" stroke="#64748b" stroke-width="1" />
+  <text x="791" y="485" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="middle">2×</text>
+  <line x1="895.84922" y1="464" x2="895.84922" y2="468" stroke="#64748b" stroke-width="1" />
+  <text x="895.84922" y="485" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="middle">4×</text>
+  <line x1="929.60313" y1="464" x2="929.60313" y2="468" stroke="#64748b" stroke-width="1" />
+  <text x="929.60313" y="485" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="middle">5×</text>
+  <line x1="1034.45235" y1="464" x2="1034.45235" y2="468" stroke="#64748b" stroke-width="1" />
+  <text x="1034.45235" y="485" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="middle">10×</text>
+  <line x1="1139.30156" y1="464" x2="1139.30156" y2="468" stroke="#64748b" stroke-width="1" />
+  <text x="1139.30156" y="485" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="middle">20×</text>
+  <line x1="1244.15078" y1="464" x2="1244.15078" y2="468" stroke="#64748b" stroke-width="1" />
+  <text x="1244.15078" y="485" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="middle">40×</text>
+  <line x1="1349" y1="464" x2="1349" y2="468" stroke="#64748b" stroke-width="1" />
+  <text x="1349" y="485" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="middle">80×</text>
+  <rect x="792" y="245" width="13" height="10" rx="2" fill="#2563b0" />
+  <text x="813" y="255" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">Joint R²</text>
+  <rect x="920" y="245" width="13" height="10" rx="2" fill="#00796f" />
+  <text x="941" y="255" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">Cosine similarity</text>
+  <polyline points="791,293.45275 895.84922,302.6385 929.60313,307.38975 1034.45235,326.44 1139.30156,352.323 1244.15078,386.4415 1349,432.00825" fill="none" stroke="#2563b0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <title>Joint R²</title>
+  </polyline>
+  <circle cx="791" cy="293.45275" r="4.5" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>2× · Joint R² 0.9769</title>
+  </circle>
+  <circle cx="895.84922" cy="302.6385" r="4.5" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>4× · Joint R² 0.9566</title>
+  </circle>
+  <circle cx="929.60313" cy="307.38975" r="4.5" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>5× · Joint R² 0.9461</title>
+  </circle>
+  <circle cx="1034.45235" cy="326.44" r="4.5" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>10× · Joint R² 0.9040</title>
+  </circle>
+  <circle cx="1139.30156" cy="352.323" r="4.5" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>20× · Joint R² 0.8468</title>
+  </circle>
+  <circle cx="1244.15078" cy="386.4415" r="4.5" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>40× · Joint R² 0.7714</title>
+  </circle>
+  <circle cx="1349" cy="432.00825" r="4.5" fill="#2563b0" stroke="#ffffff" stroke-width="1">
+    <title>80× · Joint R² 0.6707</title>
+  </circle>
+  <polyline points="791,286.8915 895.84922,290.3305 929.60313,292.1405 1034.45235,299.3805 1139.30156,309.38075 1244.15078,322.77475 1349,341.23675" fill="none" stroke="#00796f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <title>Cosine similarity</title>
+  </polyline>
+  <circle cx="791" cy="286.8915" r="4.5" fill="#00796f" stroke="#ffffff" stroke-width="1">
+    <title>2× · Cosine similarity 0.9914</title>
+  </circle>
+  <circle cx="895.84922" cy="290.3305" r="4.5" fill="#00796f" stroke="#ffffff" stroke-width="1">
+    <title>4× · Cosine similarity 0.9838</title>
+  </circle>
+  <circle cx="929.60313" cy="292.1405" r="4.5" fill="#00796f" stroke="#ffffff" stroke-width="1">
+    <title>5× · Cosine similarity 0.9798</title>
+  </circle>
+  <circle cx="1034.45235" cy="299.3805" r="4.5" fill="#00796f" stroke="#ffffff" stroke-width="1">
+    <title>10× · Cosine similarity 0.9638</title>
+  </circle>
+  <circle cx="1139.30156" cy="309.38075" r="4.5" fill="#00796f" stroke="#ffffff" stroke-width="1">
+    <title>20× · Cosine similarity 0.9417</title>
+  </circle>
+  <circle cx="1244.15078" cy="322.77475" r="4.5" fill="#00796f" stroke="#ffffff" stroke-width="1">
+    <title>40× · Cosine similarity 0.9121</title>
+  </circle>
+  <circle cx="1349" cy="341.23675" r="4.5" fill="#00796f" stroke="#ffffff" stroke-width="1">
+    <title>80× · Cosine similarity 0.8713</title>
+  </circle>
+  <text x="1070" y="518" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="middle">At 10× · R² 0.904 · cosine 0.964</text>
+  <rect x="743" y="544" width="27" height="27" rx="5" fill="#111827" />
+  <text x="756.5" y="563" fill="#ffffff" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="middle">C</text>
+  <text x="782" y="565" fill="#111827" font-family="Helvetica" font-size="23" font-weight="700" text-anchor="start">L19 hidden states → KV</text>
+  <text x="743" y="592" fill="#475569" font-family="Helvetica" font-size="15" font-weight="400" text-anchor="start">Mean R² across target layers for each input stream</text>
+  <line x1="784" y1="806" x2="1151" y2="806" stroke="#dce4ee" stroke-width="1" />
+  <text x="774" y="810" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="end">0.0</text>
+  <line x1="784" y1="723" x2="1151" y2="723" stroke="#dce4ee" stroke-width="1" />
+  <text x="774" y="727" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="end">0.5</text>
+  <line x1="784" y1="640" x2="1151" y2="640" stroke="#dce4ee" stroke-width="1" />
+  <text x="774" y="644" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="end">1.0</text>
+  <line x1="784" y1="640" x2="784" y2="806" stroke="#64748b" stroke-width="1" />
+  <line x1="784" y1="806" x2="1151" y2="806" stroke="#64748b" stroke-width="1" />
+  <rect x="796.875" y="685.3014" width="28" height="120.6986" rx="2" fill="#7ca1d0">
+    <title>L19 Stream 0 · mean_k_r2 0.7271</title>
+  </rect>
+  <text x="810.875" y="677.3014" fill="#2563b0" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">0.727</text>
+  <rect x="888.625" y="680.338" width="28" height="125.662" rx="2" fill="#2563b0">
+    <title>L19 Stream 1 · mean_k_r2 0.7570</title>
+  </rect>
+  <text x="902.625" y="672.338" fill="#2563b0" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">0.757</text>
+  <rect x="980.375" y="694.2654" width="28" height="111.7346" rx="2" fill="#7ca1d0">
+    <title>L19 Stream 2 · mean_k_r2 0.6731</title>
+  </rect>
+  <text x="994.375" y="686.2654" fill="#2563b0" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">0.673</text>
+  <rect x="1072.125" y="693.618" width="28" height="112.382" rx="2" fill="#7ca1d0">
+    <title>L19 Stream 3 · mean_k_r2 0.6770</title>
+  </rect>
+  <text x="1086.125" y="685.618" fill="#2563b0" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">0.677</text>
+  <rect x="834.875" y="694.2986" width="28" height="111.7014" rx="2" fill="#d2986b">
+    <title>L19 Stream 0 · mean_v_r2 0.6729</title>
+  </rect>
+  <text x="848.875" y="686.2986" fill="#b45309" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">0.673</text>
+  <rect x="926.625" y="699.179" width="28" height="106.821" rx="2" fill="#d2986b">
+    <title>L19 Stream 1 · mean_v_r2 0.6435</title>
+  </rect>
+  <text x="940.625" y="691.179" fill="#b45309" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">0.643</text>
+  <rect x="1018.375" y="702.0342" width="28" height="103.9658" rx="2" fill="#d2986b">
+    <title>L19 Stream 2 · mean_v_r2 0.6263</title>
+  </rect>
+  <text x="1032.375" y="694.0342" fill="#b45309" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">0.626</text>
+  <rect x="1110.125" y="688.0736" width="28" height="117.9264" rx="2" fill="#b45309">
+    <title>L19 Stream 3 · mean_v_r2 0.7104</title>
+  </rect>
+  <text x="1124.125" y="680.0736" fill="#b45309" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">0.710</text>
+  <text x="829.875" y="828" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="middle">Stream 0</text>
+  <text x="921.625" y="828" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="middle">Stream 1</text>
+  <text x="1013.375" y="828" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="middle">Stream 2</text>
+  <text x="1105.125" y="828" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="middle">Stream 3</text>
+  <rect x="1175" y="620" width="209" height="207" rx="7" fill="#f8fafc" />
+  <text x="1190" y="647" fill="#111827" font-family="Helvetica" font-size="15" font-weight="700" text-anchor="start">4× task head-to-head</text>
+  <text x="1190" y="669" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="start">Run 8 overall accuracy</text>
+  <text x="1190" y="709" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="start">H2KV</text>
+  <text x="1368" y="709" fill="#b45309" font-family="Helvetica" font-size="16" font-weight="700" text-anchor="end">30.0%</text>
+  <rect x="1190" y="718" width="178" height="6" rx="3" fill="#dce4ee" />
+  <rect x="1190" y="718" width="53.4" height="6" rx="3" fill="#b45309">
+    <title>h2kv_5anc_4x</title>
+  </rect>
+  <text x="1190" y="769" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="start">X-MLA</text>
+  <text x="1368" y="769" fill="#7052a3" font-family="Helvetica" font-size="16" font-weight="700" text-anchor="end">94.4%</text>
+  <rect x="1190" y="778" width="178" height="6" rx="3" fill="#dce4ee" />
+  <rect x="1190" y="778" width="168.1032" height="6" rx="3" fill="#7052a3">
+    <title>xmla_5keep_4x</title>
+  </rect>
+  <line x1="56" y1="860" x2="1384" y2="860" stroke="#dce4ee" stroke-width="1" />
+  <text x="56" y="885" fill="#64748b" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="start">SOURCE</text>
+  <text x="126" y="885" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="start">results/run8_kv/run8_kv/kv_diagnostics.json   /   results/run8_kv_combo/summary.json</text>
+</svg>

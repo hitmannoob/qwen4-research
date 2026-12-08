@@ -1,0 +1,195 @@
+{
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "bytes_per_tok": 2040,
+ "real_compression_x": 10.04,
+ "correctness": [
+  {
+   "kernel": "triton_xmla_rope_paired_int4_decode",
+   "B": 1,
+   "S": 137,
+   "max_abs_err": 0.00061,
+   "cos_sim": 0.999993
+  },
+  {
+   "kernel": "triton_xmla_rope_paired_int4_decode",
+   "B": 1,
+   "S": 4096,
+   "max_abs_err": 0.00011,
+   "cos_sim": 0.999993
+  },
+  {
+   "kernel": "triton_xmla_rope_paired_int4_decode",
+   "B": 4,
+   "S": 2048,
+   "max_abs_err": 0.00024,
+   "cos_sim": 0.999993
+  }
+ ],
+ "benchmarks": [
+  {
+   "B": 1,
+   "S": 4096,
+   "total_tokens": 4096,
+   "native_bf16": {
+    "ms": 0.202,
+    "kv_gb": 0.078
+   },
+   "xmla_rope_10x": {
+    "ms": 0.477,
+    "kv_gb": 0.008,
+    "vram_compression_x": 9.75,
+    "speedup_vs_bf16": 0.42
+   }
+  },
+  {
+   "B": 1,
+   "S": 16384,
+   "total_tokens": 16384,
+   "native_bf16": {
+    "ms": 0.525,
+    "kv_gb": 0.312
+   },
+   "xmla_rope_10x": {
+    "ms": 0.5,
+    "kv_gb": 0.031,
+    "vram_compression_x": 10.06,
+    "speedup_vs_bf16": 1.05
+   }
+  },
+  {
+   "B": 1,
+   "S": 32768,
+   "total_tokens": 32768,
+   "native_bf16": {
+    "ms": 0.747,
+    "kv_gb": 0.625
+   },
+   "xmla_rope_10x": {
+    "ms": 0.478,
+    "kv_gb": 0.062,
+    "vram_compression_x": 10.08,
+    "speedup_vs_bf16": 1.56
+   }
+  },
+  {
+   "B": 1,
+   "S": 65536,
+   "total_tokens": 65536,
+   "native_bf16": {
+    "ms": 1.21,
+    "kv_gb": 1.25
+   },
+   "xmla_rope_10x": {
+    "ms": 0.473,
+    "kv_gb": 0.125,
+    "vram_compression_x": 10.0,
+    "speedup_vs_bf16": 2.56
+   }
+  },
+  {
+   "B": 1,
+   "S": 131072,
+   "total_tokens": 131072,
+   "native_bf16": {
+    "ms": 2.164,
+    "kv_gb": 2.5
+   },
+   "xmla_rope_10x": {
+    "ms": 0.74,
+    "kv_gb": 0.249,
+    "vram_compression_x": 10.04,
+    "speedup_vs_bf16": 2.92
+   }
+  },
+  {
+   "B": 1,
+   "S": 262144,
+   "total_tokens": 262144,
+   "native_bf16": {
+    "ms": 4.115,
+    "kv_gb": 5.0
+   },
+   "xmla_rope_10x": {
+    "ms": 1.38,
+    "kv_gb": 0.498,
+    "vram_compression_x": 10.04,
+    "speedup_vs_bf16": 2.98
+   }
+  },
+  {
+   "B": 8,
+   "S": 16384,
+   "total_tokens": 131072,
+   "native_bf16": {
+    "ms": 1.904,
+    "kv_gb": 2.5
+   },
+   "xmla_rope_10x": {
+    "ms": 0.797,
+    "kv_gb": 0.249,
+    "vram_compression_x": 10.04,
+    "speedup_vs_bf16": 2.39
+   }
+  },
+  {
+   "B": 8,
+   "S": 32768,
+   "total_tokens": 262144,
+   "native_bf16": {
+    "ms": 3.712,
+    "kv_gb": 5.0
+   },
+   "xmla_rope_10x": {
+    "ms": 1.478,
+    "kv_gb": 0.498,
+    "vram_compression_x": 10.04,
+    "speedup_vs_bf16": 2.51
+   }
+  },
+  {
+   "B": 8,
+   "S": 65536,
+   "total_tokens": 524288,
+   "native_bf16": {
+    "ms": 7.203,
+    "kv_gb": 10.0
+   },
+   "xmla_rope_10x": {
+    "ms": 2.839,
+    "kv_gb": 0.996,
+    "vram_compression_x": 10.04,
+    "speedup_vs_bf16": 2.54
+   }
+  },
+  {
+   "B": 32,
+   "S": 16384,
+   "total_tokens": 524288,
+   "native_bf16": {
+    "ms": 7.14,
+    "kv_gb": 10.0
+   },
+   "xmla_rope_10x": {
+    "ms": 2.835,
+    "kv_gb": 0.996,
+    "vram_compression_x": 10.04,
+    "speedup_vs_bf16": 2.52
+   }
+  },
+  {
+   "B": 32,
+   "S": 32768,
+   "total_tokens": 1048576,
+   "native_bf16": {
+    "ms": 14.116,
+    "kv_gb": 20.0
+   },
+   "xmla_rope_10x": {
+    "ms": 5.406,
+    "kv_gb": 1.992,
+    "vram_compression_x": 10.04,
+    "speedup_vs_bf16": 2.61
+   }
+  }
+ ]
+}

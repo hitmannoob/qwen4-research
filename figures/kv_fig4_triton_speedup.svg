@@ -1,0 +1,238 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 866" width="1440" height="866" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">Physical KV memory and fused Triton decoding</title>
+  <desc id="figure-description">NVIDIA RTX PRO 6000 Blackwell Server Edition · Packed KV footprint and attention decode latency</desc>
+  <rect x="0" y="0" width="1440" height="866" rx="0" fill="#ffffff" />
+  <text x="56" y="44" fill="#64748b" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">QWEN4-35B-A3B  /  POST-HOC KV COMPRESSION</text>
+  <text x="56" y="96" fill="#111827" font-family="Helvetica" font-size="39" font-weight="700" text-anchor="start">Physical KV memory and fused Triton decoding</text>
+  <text x="56" y="130" fill="#475569" font-family="Helvetica" font-size="17" font-weight="400" text-anchor="start">NVIDIA RTX PRO 6000 Blackwell Server Edition · Packed KV footprint and attention decode latency</text>
+  <line x1="56" y1="151" x2="1384" y2="151" stroke="#dce4ee" stroke-width="1" />
+  <rect x="56" y="173" width="27" height="27" rx="5" fill="#111827" />
+  <text x="69.5" y="192" fill="#ffffff" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="middle">A</text>
+  <text x="95" y="194" fill="#111827" font-family="Helvetica" font-size="23" font-weight="700" text-anchor="start">Physical GPU KV memory</text>
+  <text x="56" y="221" fill="#475569" font-family="Helvetica" font-size="15" font-weight="400" text-anchor="start">Footprint at 1,048,576 tokens</text>
+  <rect x="640" y="173" width="27" height="27" rx="5" fill="#111827" />
+  <text x="653.5" y="192" fill="#ffffff" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="middle">B</text>
+  <text x="679" y="194" fill="#111827" font-family="Helvetica" font-size="23" font-weight="700" text-anchor="start">Fused INT4 attention decode</text>
+  <text x="640" y="221" fill="#475569" font-family="Helvetica" font-size="15" font-weight="400" text-anchor="start">CUDA-event latency across 10 full-attention layers</text>
+  <line x1="618" y1="174" x2="618" y2="786" stroke="#dce4ee" stroke-width="1" />
+  <text x="56" y="263" fill="#475569" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">KV footprint (GiB)</text>
+  <text x="596" y="263" fill="#475569" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="end">32k sequences</text>
+  <text x="596" y="283" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="end">in 24 GiB KV budget</text>
+  <line x1="56" y1="294" x2="596" y2="294" stroke="#dce4ee" stroke-width="1" />
+  <text x="56" y="326" fill="#111827" font-family="Helvetica" font-size="15" font-weight="700" text-anchor="start">Native BF16</text>
+  <text x="435" y="326" fill="#64748b" font-family="Helvetica" font-size="16" font-weight="700" text-anchor="end">20.00 GiB</text>
+  <text x="596" y="326" fill="#64748b" font-family="Helvetica" font-size="22" font-weight="700" text-anchor="end">38</text>
+  <rect x="56" y="338" width="379" height="9" rx="4" fill="#dce4ee" />
+  <rect x="56" y="338" width="379" height="9" rx="4" fill="#64748b" />
+  <text x="56" y="400" fill="#111827" font-family="Helvetica" font-size="15" font-weight="700" text-anchor="start">INT4 GQA · 10 layers</text>
+  <text x="435" y="400" fill="#2563b0" font-family="Helvetica" font-size="16" font-weight="700" text-anchor="end">5.31 GiB</text>
+  <text x="596" y="400" fill="#2563b0" font-family="Helvetica" font-size="22" font-weight="700" text-anchor="end">144</text>
+  <rect x="56" y="412" width="379" height="9" rx="4" fill="#dce4ee" />
+  <rect x="56" y="412" width="100.67188" height="9" rx="4" fill="#2563b0" />
+  <text x="56" y="474" fill="#111827" font-family="Helvetica" font-size="15" font-weight="700" text-anchor="start">KV share 5 + INT4</text>
+  <text x="435" y="474" fill="#00796f" font-family="Helvetica" font-size="16" font-weight="700" text-anchor="end">2.66 GiB</text>
+  <text x="596" y="474" fill="#00796f" font-family="Helvetica" font-size="22" font-weight="700" text-anchor="end">289</text>
+  <rect x="56" y="486" width="379" height="9" rx="4" fill="#dce4ee" />
+  <rect x="56" y="486" width="50.33499" height="9" rx="4" fill="#00796f" />
+  <text x="56" y="548" fill="#111827" font-family="Helvetica" font-size="15" font-weight="700" text-anchor="start">Decoupled-RoPE X-MLA INT4</text>
+  <text x="435" y="548" fill="#b45309" font-family="Helvetica" font-size="16" font-weight="700" text-anchor="end">1.99 GiB</text>
+  <text x="596" y="548" fill="#b45309" font-family="Helvetica" font-size="22" font-weight="700" text-anchor="end">385</text>
+  <rect x="56" y="560" width="379" height="9" rx="4" fill="#dce4ee" />
+  <rect x="56" y="560" width="37.7484" height="9" rx="4" fill="#b45309" />
+  <text x="56" y="622" fill="#111827" font-family="Helvetica" font-size="15" font-weight="700" text-anchor="start">X-MLA INT4</text>
+  <text x="435" y="622" fill="#7052a3" font-family="Helvetica" font-size="16" font-weight="700" text-anchor="end">1.33 GiB</text>
+  <text x="596" y="622" fill="#7052a3" font-family="Helvetica" font-size="22" font-weight="700" text-anchor="end">578</text>
+  <rect x="56" y="634" width="379" height="9" rx="4" fill="#dce4ee" />
+  <rect x="56" y="634" width="25.1675" height="9" rx="4" fill="#7052a3" />
+  <rect x="56" y="708" width="540" height="78" rx="6" fill="#f8fafc" />
+  <text x="70" y="735" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">Run 10 uses CUDA allocator readings. Run 11 RoPE uses packed tensor sizes.</text>
+  <text x="70" y="761" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">Sequence capacity is calculated from bytes per token for the KV-only budget.</text>
+  <text x="650" y="263" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="start">Workload</text>
+  <text x="650" y="283" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="start">Batch · context</text>
+  <text x="778" y="263" fill="#64748b" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="start">Native BF16</text>
+  <text x="778" y="283" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="start">Reference KV</text>
+  <text x="929" y="263" fill="#2563b0" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="start">INT4 GQA</text>
+  <text x="929" y="283" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="start">3.76× smaller KV</text>
+  <text x="1080" y="263" fill="#b45309" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="start">RoPE X-MLA INT4</text>
+  <text x="1080" y="283" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="start">10.04× smaller KV</text>
+  <text x="1231" y="263" fill="#7052a3" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="start">X-MLA INT4</text>
+  <text x="1231" y="283" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="start">15.06× smaller KV</text>
+  <line x1="640" y1="294" x2="1384" y2="294" stroke="#dce4ee" stroke-width="1" />
+  <rect x="640" y="303" width="744" height="56" rx="5" fill="#f8fafc" />
+  <text x="650" y="327" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="start">B=1 · S=64k</text>
+  <text x="778" y="327" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">1.218 ms</text>
+  <rect x="778" y="338" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="778" y="338" width="11.73893" height="6" rx="3" fill="#64748b">
+    <title>native_bf16</title>
+  </rect>
+  <text x="929" y="327" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">0.996 ms</text>
+  <rect x="929" y="338" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="929" y="338" width="9.59932" height="6" rx="3" fill="#2563b0">
+    <title>triton_int4_gqa</title>
+  </rect>
+  <rect x="1012" y="312" width="53" height="22" rx="5" fill="#e3ebf5" />
+  <text x="1038.5" y="327" fill="#2563b0" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">1.22×</text>
+  <text x="1080" y="327" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">0.473 ms</text>
+  <rect x="1080" y="338" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="1080" y="338" width="4.55871" height="6" rx="3" fill="#b45309">
+    <title>xmla_rope_10x</title>
+  </rect>
+  <rect x="1163" y="312" width="53" height="22" rx="5" fill="#f5e9df" />
+  <text x="1189.5" y="327" fill="#b45309" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">2.56×</text>
+  <text x="1231" y="327" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">0.836 ms</text>
+  <rect x="1231" y="338" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="1231" y="338" width="8.05726" height="6" rx="3" fill="#7052a3">
+    <title>triton_xmla_5keep_int4</title>
+  </rect>
+  <rect x="1314" y="312" width="53" height="22" rx="5" fill="#ece9f3" />
+  <text x="1340.5" y="327" fill="#7052a3" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">1.46×</text>
+  <rect x="640" y="366" width="744" height="56" rx="5" fill="#f8fafc" />
+  <text x="650" y="390" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="start">B=1 · S=128k</text>
+  <text x="778" y="390" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">2.173 ms</text>
+  <rect x="778" y="401" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="778" y="401" width="20.94309" height="6" rx="3" fill="#64748b">
+    <title>native_bf16</title>
+  </rect>
+  <text x="929" y="390" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">1.525 ms</text>
+  <rect x="929" y="401" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="929" y="401" width="14.69775" height="6" rx="3" fill="#2563b0">
+    <title>triton_int4_gqa</title>
+  </rect>
+  <rect x="1012" y="375" width="53" height="22" rx="5" fill="#e3ebf5" />
+  <text x="1038.5" y="390" fill="#2563b0" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">1.42×</text>
+  <text x="1080" y="390" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">0.740 ms</text>
+  <rect x="1080" y="401" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="1080" y="401" width="7.13202" height="6" rx="3" fill="#b45309">
+    <title>xmla_rope_10x</title>
+  </rect>
+  <rect x="1163" y="375" width="53" height="22" rx="5" fill="#f5e9df" />
+  <text x="1189.5" y="390" fill="#b45309" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">2.92×</text>
+  <text x="1231" y="390" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">0.841 ms</text>
+  <rect x="1231" y="401" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="1231" y="401" width="8.10545" height="6" rx="3" fill="#7052a3">
+    <title>triton_xmla_5keep_int4</title>
+  </rect>
+  <rect x="1314" y="375" width="53" height="22" rx="5" fill="#ece9f3" />
+  <text x="1340.5" y="390" fill="#7052a3" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">2.58×</text>
+  <rect x="640" y="429" width="744" height="56" rx="5" fill="#f8fafc" />
+  <text x="650" y="453" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="start">B=1 · S=256k</text>
+  <text x="778" y="453" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">4.119 ms</text>
+  <rect x="778" y="464" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="778" y="464" width="39.69839" height="6" rx="3" fill="#64748b">
+    <title>native_bf16</title>
+  </rect>
+  <text x="929" y="453" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">2.823 ms</text>
+  <rect x="929" y="464" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="929" y="464" width="27.20771" height="6" rx="3" fill="#2563b0">
+    <title>triton_int4_gqa</title>
+  </rect>
+  <rect x="1012" y="438" width="53" height="22" rx="5" fill="#e3ebf5" />
+  <text x="1038.5" y="453" fill="#2563b0" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">1.46×</text>
+  <text x="1080" y="453" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">1.380 ms</text>
+  <rect x="1080" y="464" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="1080" y="464" width="13.30026" height="6" rx="3" fill="#b45309">
+    <title>xmla_rope_10x</title>
+  </rect>
+  <rect x="1163" y="438" width="53" height="22" rx="5" fill="#f5e9df" />
+  <text x="1189.5" y="453" fill="#b45309" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">2.98×</text>
+  <text x="1231" y="453" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">0.995 ms</text>
+  <rect x="1231" y="464" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="1231" y="464" width="9.58968" height="6" rx="3" fill="#7052a3">
+    <title>triton_xmla_5keep_int4</title>
+  </rect>
+  <rect x="1314" y="438" width="53" height="22" rx="5" fill="#ece9f3" />
+  <text x="1340.5" y="453" fill="#7052a3" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">4.14×</text>
+  <rect x="640" y="492" width="744" height="56" rx="5" fill="#f8fafc" />
+  <text x="650" y="516" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="start">B=8 · S=32k</text>
+  <text x="778" y="516" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">3.714 ms</text>
+  <rect x="778" y="527" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="778" y="527" width="35.79505" height="6" rx="3" fill="#64748b">
+    <title>native_bf16</title>
+  </rect>
+  <text x="929" y="516" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">2.767 ms</text>
+  <rect x="929" y="527" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="929" y="527" width="26.66799" height="6" rx="3" fill="#2563b0">
+    <title>triton_int4_gqa</title>
+  </rect>
+  <rect x="1012" y="501" width="53" height="22" rx="5" fill="#e3ebf5" />
+  <text x="1038.5" y="516" fill="#2563b0" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">1.34×</text>
+  <text x="1080" y="516" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">1.478 ms</text>
+  <rect x="1080" y="527" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="1080" y="527" width="14.24477" height="6" rx="3" fill="#b45309">
+    <title>xmla_rope_10x</title>
+  </rect>
+  <rect x="1163" y="501" width="53" height="22" rx="5" fill="#f5e9df" />
+  <text x="1189.5" y="516" fill="#b45309" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">2.51×</text>
+  <text x="1231" y="516" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">1.052 ms</text>
+  <rect x="1231" y="527" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="1231" y="527" width="10.13904" height="6" rx="3" fill="#7052a3">
+    <title>triton_xmla_5keep_int4</title>
+  </rect>
+  <rect x="1314" y="501" width="53" height="22" rx="5" fill="#ece9f3" />
+  <text x="1340.5" y="516" fill="#7052a3" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">3.53×</text>
+  <rect x="640" y="555" width="744" height="56" rx="5" fill="#f8fafc" />
+  <text x="650" y="579" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="start">B=8 · S=64k</text>
+  <text x="778" y="579" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">7.202 ms</text>
+  <rect x="778" y="590" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="778" y="590" width="69.41195" height="6" rx="3" fill="#64748b">
+    <title>native_bf16</title>
+  </rect>
+  <text x="929" y="579" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">5.288 ms</text>
+  <rect x="929" y="590" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="929" y="590" width="50.96506" height="6" rx="3" fill="#2563b0">
+    <title>triton_int4_gqa</title>
+  </rect>
+  <rect x="1012" y="564" width="53" height="22" rx="5" fill="#e3ebf5" />
+  <text x="1038.5" y="579" fill="#2563b0" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">1.36×</text>
+  <text x="1080" y="579" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">2.839 ms</text>
+  <rect x="1080" y="590" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="1080" y="590" width="27.36192" height="6" rx="3" fill="#b45309">
+    <title>xmla_rope_10x</title>
+  </rect>
+  <rect x="1163" y="564" width="53" height="22" rx="5" fill="#f5e9df" />
+  <text x="1189.5" y="579" fill="#b45309" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">2.54×</text>
+  <text x="1231" y="579" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">1.989 ms</text>
+  <rect x="1231" y="590" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="1231" y="590" width="19.16973" height="6" rx="3" fill="#7052a3">
+    <title>triton_xmla_5keep_int4</title>
+  </rect>
+  <rect x="1314" y="564" width="53" height="22" rx="5" fill="#ece9f3" />
+  <text x="1340.5" y="579" fill="#7052a3" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">3.62×</text>
+  <rect x="640" y="618" width="744" height="56" rx="5" fill="#f5f3f9" />
+  <text x="650" y="642" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="start">B=32 · S=32k</text>
+  <text x="650" y="662" fill="#475569" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="start">1,048,576 tokens</text>
+  <text x="778" y="642" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">14.111 ms</text>
+  <rect x="778" y="653" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="778" y="653" width="136" height="6" rx="3" fill="#64748b">
+    <title>native_bf16</title>
+  </rect>
+  <text x="929" y="642" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">10.350 ms</text>
+  <rect x="929" y="653" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="929" y="653" width="99.75197" height="6" rx="3" fill="#2563b0">
+    <title>triton_int4_gqa</title>
+  </rect>
+  <rect x="1012" y="627" width="53" height="22" rx="5" fill="#e3ebf5" />
+  <text x="1038.5" y="642" fill="#2563b0" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">1.36×</text>
+  <text x="1080" y="642" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">5.406 ms</text>
+  <rect x="1080" y="653" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="1080" y="653" width="52.10233" height="6" rx="3" fill="#b45309">
+    <title>xmla_rope_10x</title>
+  </rect>
+  <rect x="1163" y="627" width="53" height="22" rx="5" fill="#f5e9df" />
+  <text x="1189.5" y="642" fill="#b45309" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">2.61×</text>
+  <text x="1231" y="642" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">3.736 ms</text>
+  <rect x="1231" y="653" width="136" height="6" rx="3" fill="#dce4ee" />
+  <rect x="1231" y="653" width="36.00709" height="6" rx="3" fill="#7052a3">
+    <title>triton_xmla_5keep_int4</title>
+  </rect>
+  <rect x="1314" y="627" width="53" height="22" rx="5" fill="#ece9f3" />
+  <text x="1340.5" y="642" fill="#7052a3" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="middle">3.78×</text>
+  <text x="640" y="705" fill="#7052a3" font-family="Helvetica" font-size="16" font-weight="700" text-anchor="start">X-MLA INT4 · 1.46×–4.14× faster than BF16</text>
+  <text x="640" y="733" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">Decoupled RoPE implements production-exact partial RoPE.</text>
+  <text x="640" y="756" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">Speedup badges use each kernel’s own run-matched BF16 reference.</text>
+  <text x="640" y="779" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">Latency bars share a linear scale from zero.</text>
+  <line x1="56" y1="814" x2="1384" y2="814" stroke="#dce4ee" stroke-width="1" />
+  <text x="56" y="839" fill="#64748b" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="start">SOURCE</text>
+  <text x="126" y="839" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="start">results/run10_real_vram/summary.json   /   results/run11_triton_bench/summary.json   /   results/run11_rope_bench/summary.json   /   results/run8_kv/run8_kv/kv_diagnostics.json</text>
+</svg>

@@ -1,0 +1,681 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1070" width="1440" height="1070" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">Layer pruning across all 40 layers</title>
+  <desc id="figure-description">Single-layer skips (L0–L39) and targeted layer removal with KV compression</desc>
+  <rect x="0" y="0" width="1440" height="1070" rx="0" fill="#ffffff" />
+  <text x="56" y="44" fill="#64748b" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">QWEN4-35B-A3B  /  POST-HOC KV COMPRESSION</text>
+  <text x="56" y="96" fill="#111827" font-family="Helvetica" font-size="39" font-weight="700" text-anchor="start">Layer pruning across all 40 layers</text>
+  <text x="56" y="130" fill="#475569" font-family="Helvetica" font-size="17" font-weight="400" text-anchor="start">Single-layer skips (L0–L39) and targeted layer removal with KV compression</text>
+  <line x1="56" y1="151" x2="1384" y2="151" stroke="#dce4ee" stroke-width="1" />
+  <rect x="56" y="173" width="27" height="27" rx="5" fill="#111827" />
+  <text x="69.5" y="192" fill="#ffffff" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="middle">A</text>
+  <text x="95" y="194" fill="#111827" font-family="Helvetica" font-size="23" font-weight="700" text-anchor="start">Single-layer sensitivity</text>
+  <text x="56" y="221" fill="#475569" font-family="Helvetica" font-size="15" font-weight="400" text-anchor="start">18/40 layers score 100% on the mini average when skipped individually.</text>
+  <rect x="56" y="249" width="13" height="10" rx="2" fill="#00796f" />
+  <text x="77" y="259" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">Linear attention · DeltaNet</text>
+  <rect x="271" y="249" width="13" height="10" rx="2" fill="#2563b0" />
+  <text x="292" y="259" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">Full attention · QSA</text>
+  <text x="1384" y="259" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="end">Cell labels show accuracy (%)</text>
+  <text x="238.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L0</text>
+  <rect x="226" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="225" y="309" width="27" height="33" rx="3" fill="#e5ecf5" stroke="#b45309" stroke-width="1.2">
+    <title>L0 · Mini average · 6.7%</title>
+  </rect>
+  <text x="238.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">7</text>
+  <rect x="225" y="346" width="27" height="33" rx="3" fill="#d3dfef" stroke="#b45309" stroke-width="1.2">
+    <title>L0 · Math · 20.0%</title>
+  </rect>
+  <text x="238.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">20</text>
+  <rect x="225" y="383" width="27" height="33" rx="3" fill="#eef3f9" stroke="#b45309" stroke-width="1.2">
+    <title>L0 · Key–value copy · 0.0%</title>
+  </rect>
+  <text x="238.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">0</text>
+  <text x="267.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L1</text>
+  <rect x="255" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="254" y="309" width="27" height="33" rx="3" fill="#749bcd">
+    <title>L1 · Mini average · 90.0%</title>
+  </rect>
+  <text x="267.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">90</text>
+  <rect x="254" y="346" width="27" height="33" rx="3" fill="#8fafd6">
+    <title>L1 · Math · 70.0%</title>
+  </rect>
+  <text x="267.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">70</text>
+  <rect x="254" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L1 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="267.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="296.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L2</text>
+  <rect x="284" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="283" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L2 · Mini average · 100.0%</title>
+  </rect>
+  <text x="296.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="283" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L2 · Math · 100.0%</title>
+  </rect>
+  <text x="296.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="283" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L2 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="296.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="325.5" y="291" fill="#2563b0" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L3</text>
+  <rect x="313" y="298" width="25" height="4" rx="2" fill="#2563b0" />
+  <rect x="312" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L3 · Mini average · 100.0%</title>
+  </rect>
+  <text x="325.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="312" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L3 · Math · 100.0%</title>
+  </rect>
+  <text x="325.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="312" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L3 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="325.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="354.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L4</text>
+  <rect x="342" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="341" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L4 · Mini average · 100.0%</title>
+  </rect>
+  <text x="354.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="341" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L4 · Math · 100.0%</title>
+  </rect>
+  <text x="354.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="341" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L4 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="354.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="383.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L5</text>
+  <rect x="371" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="370" y="309" width="27" height="33" rx="3" fill="#6f98cb">
+    <title>L5 · Mini average · 93.3%</title>
+  </rect>
+  <text x="383.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">93</text>
+  <rect x="370" y="346" width="27" height="33" rx="3" fill="#81a5d1">
+    <title>L5 · Math · 80.0%</title>
+  </rect>
+  <text x="383.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">80</text>
+  <rect x="370" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L5 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="383.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="412.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L6</text>
+  <rect x="400" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="399" y="309" width="27" height="33" rx="3" fill="#6b95c9">
+    <title>L6 · Mini average · 96.7%</title>
+  </rect>
+  <text x="412.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">97</text>
+  <rect x="399" y="346" width="27" height="33" rx="3" fill="#749bcd">
+    <title>L6 · Math · 90.0%</title>
+  </rect>
+  <text x="412.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">90</text>
+  <rect x="399" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L6 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="412.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="441.5" y="291" fill="#2563b0" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L7</text>
+  <rect x="429" y="298" width="25" height="4" rx="2" fill="#2563b0" />
+  <rect x="428" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L7 · Mini average · 100.0%</title>
+  </rect>
+  <text x="441.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="428" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L7 · Math · 100.0%</title>
+  </rect>
+  <text x="441.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="428" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L7 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="441.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="470.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L8</text>
+  <rect x="458" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="457" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L8 · Mini average · 100.0%</title>
+  </rect>
+  <text x="470.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="457" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L8 · Math · 100.0%</title>
+  </rect>
+  <text x="470.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="457" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L8 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="470.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="499.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L9</text>
+  <rect x="487" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="486" y="309" width="27" height="33" rx="3" fill="#6b95c9">
+    <title>L9 · Mini average · 96.7%</title>
+  </rect>
+  <text x="499.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">97</text>
+  <rect x="486" y="346" width="27" height="33" rx="3" fill="#749bcd">
+    <title>L9 · Math · 90.0%</title>
+  </rect>
+  <text x="499.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">90</text>
+  <rect x="486" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L9 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="499.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="528.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L10</text>
+  <rect x="516" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="515" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L10 · Mini average · 100.0%</title>
+  </rect>
+  <text x="528.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="515" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L10 · Math · 100.0%</title>
+  </rect>
+  <text x="528.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="515" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L10 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="528.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="557.5" y="291" fill="#2563b0" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L11</text>
+  <rect x="545" y="298" width="25" height="4" rx="2" fill="#2563b0" />
+  <rect x="544" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L11 · Mini average · 100.0%</title>
+  </rect>
+  <text x="557.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="544" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L11 · Math · 100.0%</title>
+  </rect>
+  <text x="557.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="544" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L11 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="557.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="586.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L12</text>
+  <rect x="574" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="573" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L12 · Mini average · 100.0%</title>
+  </rect>
+  <text x="586.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="573" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L12 · Math · 100.0%</title>
+  </rect>
+  <text x="586.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="573" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L12 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="586.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="615.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L13</text>
+  <rect x="603" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="602" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L13 · Mini average · 100.0%</title>
+  </rect>
+  <text x="615.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="602" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L13 · Math · 100.0%</title>
+  </rect>
+  <text x="615.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="602" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L13 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="615.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="644.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L14</text>
+  <rect x="632" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="631" y="309" width="27" height="33" rx="3" fill="#749bcd">
+    <title>L14 · Mini average · 90.0%</title>
+  </rect>
+  <text x="644.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">90</text>
+  <rect x="631" y="346" width="27" height="33" rx="3" fill="#8fafd6">
+    <title>L14 · Math · 70.0%</title>
+  </rect>
+  <text x="644.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">70</text>
+  <rect x="631" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L14 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="644.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="673.5" y="291" fill="#2563b0" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L15</text>
+  <rect x="661" y="298" width="25" height="4" rx="2" fill="#2563b0" />
+  <rect x="660" y="309" width="27" height="33" rx="3" fill="#749bcd">
+    <title>L15 · Mini average · 90.0%</title>
+  </rect>
+  <text x="673.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">90</text>
+  <rect x="660" y="346" width="27" height="33" rx="3" fill="#8fafd6">
+    <title>L15 · Math · 70.0%</title>
+  </rect>
+  <text x="673.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">70</text>
+  <rect x="660" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L15 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="673.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="702.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L16</text>
+  <rect x="690" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="689" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L16 · Mini average · 100.0%</title>
+  </rect>
+  <text x="702.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="689" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L16 · Math · 100.0%</title>
+  </rect>
+  <text x="702.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="689" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L16 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="702.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="731.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L17</text>
+  <rect x="719" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="718" y="309" width="27" height="33" rx="3" fill="#6b95c9">
+    <title>L17 · Mini average · 96.7%</title>
+  </rect>
+  <text x="731.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">97</text>
+  <rect x="718" y="346" width="27" height="33" rx="3" fill="#749bcd">
+    <title>L17 · Math · 90.0%</title>
+  </rect>
+  <text x="731.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">90</text>
+  <rect x="718" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L17 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="731.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="760.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L18</text>
+  <rect x="748" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="747" y="309" width="27" height="33" rx="3" fill="#6b95c9">
+    <title>L18 · Mini average · 96.7%</title>
+  </rect>
+  <text x="760.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">97</text>
+  <rect x="747" y="346" width="27" height="33" rx="3" fill="#749bcd">
+    <title>L18 · Math · 90.0%</title>
+  </rect>
+  <text x="760.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">90</text>
+  <rect x="747" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L18 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="760.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="789.5" y="291" fill="#2563b0" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L19</text>
+  <rect x="777" y="298" width="25" height="4" rx="2" fill="#2563b0" />
+  <rect x="776" y="309" width="27" height="33" rx="3" fill="#6b95c9">
+    <title>L19 · Mini average · 96.7%</title>
+  </rect>
+  <text x="789.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">97</text>
+  <rect x="776" y="346" width="27" height="33" rx="3" fill="#749bcd">
+    <title>L19 · Math · 90.0%</title>
+  </rect>
+  <text x="789.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">90</text>
+  <rect x="776" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L19 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="789.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="818.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L20</text>
+  <rect x="806" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="805" y="309" width="27" height="33" rx="3" fill="#6f98cb">
+    <title>L20 · Mini average · 93.3%</title>
+  </rect>
+  <text x="818.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">93</text>
+  <rect x="805" y="346" width="27" height="33" rx="3" fill="#81a5d1">
+    <title>L20 · Math · 80.0%</title>
+  </rect>
+  <text x="818.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">80</text>
+  <rect x="805" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L20 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="818.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="847.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L21</text>
+  <rect x="835" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="834" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L21 · Mini average · 100.0%</title>
+  </rect>
+  <text x="847.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="834" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L21 · Math · 100.0%</title>
+  </rect>
+  <text x="847.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="834" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L21 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="847.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="876.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L22</text>
+  <rect x="864" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="863" y="309" width="27" height="33" rx="3" fill="#6b95c9">
+    <title>L22 · Mini average · 96.7%</title>
+  </rect>
+  <text x="876.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">97</text>
+  <rect x="863" y="346" width="27" height="33" rx="3" fill="#749bcd">
+    <title>L22 · Math · 90.0%</title>
+  </rect>
+  <text x="876.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">90</text>
+  <rect x="863" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L22 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="876.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="905.5" y="291" fill="#2563b0" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L23</text>
+  <rect x="893" y="298" width="25" height="4" rx="2" fill="#2563b0" />
+  <rect x="892" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L23 · Mini average · 100.0%</title>
+  </rect>
+  <text x="905.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="892" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L23 · Math · 100.0%</title>
+  </rect>
+  <text x="905.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="892" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L23 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="905.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="934.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L24</text>
+  <rect x="922" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="921" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L24 · Mini average · 100.0%</title>
+  </rect>
+  <text x="934.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="921" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L24 · Math · 100.0%</title>
+  </rect>
+  <text x="934.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="921" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L24 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="934.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="963.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L25</text>
+  <rect x="951" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="950" y="309" width="27" height="33" rx="3" fill="#749bcd">
+    <title>L25 · Mini average · 90.0%</title>
+  </rect>
+  <text x="963.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">90</text>
+  <rect x="950" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L25 · Math · 100.0%</title>
+  </rect>
+  <text x="963.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="950" y="383" width="27" height="33" rx="3" fill="#8fafd6">
+    <title>L25 · Key–value copy · 70.0%</title>
+  </rect>
+  <text x="963.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">70</text>
+  <text x="992.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L26</text>
+  <rect x="980" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="979" y="309" width="27" height="33" rx="3" fill="#6f98cb">
+    <title>L26 · Mini average · 93.3%</title>
+  </rect>
+  <text x="992.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">93</text>
+  <rect x="979" y="346" width="27" height="33" rx="3" fill="#749bcd">
+    <title>L26 · Math · 90.0%</title>
+  </rect>
+  <text x="992.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">90</text>
+  <rect x="979" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L26 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="992.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="1021.5" y="291" fill="#2563b0" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L27</text>
+  <rect x="1009" y="298" width="25" height="4" rx="2" fill="#2563b0" />
+  <rect x="1008" y="309" width="27" height="33" rx="3" fill="#6f98cb">
+    <title>L27 · Mini average · 93.3%</title>
+  </rect>
+  <text x="1021.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">93</text>
+  <rect x="1008" y="346" width="27" height="33" rx="3" fill="#81a5d1">
+    <title>L27 · Math · 80.0%</title>
+  </rect>
+  <text x="1021.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">80</text>
+  <rect x="1008" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L27 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="1021.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="1050.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L28</text>
+  <rect x="1038" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="1037" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L28 · Mini average · 100.0%</title>
+  </rect>
+  <text x="1050.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="1037" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L28 · Math · 100.0%</title>
+  </rect>
+  <text x="1050.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="1037" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L28 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="1050.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="1079.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L29</text>
+  <rect x="1067" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="1066" y="309" width="27" height="33" rx="3" fill="#6b95c9">
+    <title>L29 · Mini average · 96.7%</title>
+  </rect>
+  <text x="1079.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">97</text>
+  <rect x="1066" y="346" width="27" height="33" rx="3" fill="#749bcd">
+    <title>L29 · Math · 90.0%</title>
+  </rect>
+  <text x="1079.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">90</text>
+  <rect x="1066" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L29 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="1079.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="1108.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L30</text>
+  <rect x="1096" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="1095" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L30 · Mini average · 100.0%</title>
+  </rect>
+  <text x="1108.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="1095" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L30 · Math · 100.0%</title>
+  </rect>
+  <text x="1108.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="1095" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L30 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="1108.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="1137.5" y="291" fill="#2563b0" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L31</text>
+  <rect x="1125" y="298" width="25" height="4" rx="2" fill="#2563b0" />
+  <rect x="1124" y="309" width="27" height="33" rx="3" fill="#7da2d0" stroke="#b45309" stroke-width="1.2">
+    <title>L31 · Mini average · 83.3%</title>
+  </rect>
+  <text x="1137.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">83</text>
+  <rect x="1124" y="346" width="27" height="33" rx="3" fill="#aac2e0" stroke="#b45309" stroke-width="1.2">
+    <title>L31 · Math · 50.0%</title>
+  </rect>
+  <text x="1137.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">50</text>
+  <rect x="1124" y="383" width="27" height="33" rx="3" fill="#6692c8" stroke="#b45309" stroke-width="1.2">
+    <title>L31 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="1137.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="1166.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L32</text>
+  <rect x="1154" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="1153" y="309" width="27" height="33" rx="3" fill="#6b95c9">
+    <title>L32 · Mini average · 96.7%</title>
+  </rect>
+  <text x="1166.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">97</text>
+  <rect x="1153" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L32 · Math · 100.0%</title>
+  </rect>
+  <text x="1166.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="1153" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L32 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="1166.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="1195.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L33</text>
+  <rect x="1183" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="1182" y="309" width="27" height="33" rx="3" fill="#789fce">
+    <title>L33 · Mini average · 86.7%</title>
+  </rect>
+  <text x="1195.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">87</text>
+  <rect x="1182" y="346" width="27" height="33" rx="3" fill="#8fafd6">
+    <title>L33 · Math · 70.0%</title>
+  </rect>
+  <text x="1195.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">70</text>
+  <rect x="1182" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L33 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="1195.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="1224.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L34</text>
+  <rect x="1212" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="1211" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L34 · Mini average · 100.0%</title>
+  </rect>
+  <text x="1224.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="1211" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L34 · Math · 100.0%</title>
+  </rect>
+  <text x="1224.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="1211" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L34 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="1224.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="1253.5" y="291" fill="#2563b0" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L35</text>
+  <rect x="1241" y="298" width="25" height="4" rx="2" fill="#2563b0" />
+  <rect x="1240" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L35 · Mini average · 100.0%</title>
+  </rect>
+  <text x="1253.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="1240" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L35 · Math · 100.0%</title>
+  </rect>
+  <text x="1253.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="1240" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L35 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="1253.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="1282.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L36</text>
+  <rect x="1270" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="1269" y="309" width="27" height="33" rx="3" fill="#6b95c9">
+    <title>L36 · Mini average · 96.7%</title>
+  </rect>
+  <text x="1282.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">97</text>
+  <rect x="1269" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L36 · Math · 100.0%</title>
+  </rect>
+  <text x="1282.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="1269" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L36 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="1282.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="1311.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L37</text>
+  <rect x="1299" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="1298" y="309" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L37 · Mini average · 100.0%</title>
+  </rect>
+  <text x="1311.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">100</text>
+  <rect x="1298" y="346" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L37 · Math · 100.0%</title>
+  </rect>
+  <text x="1311.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="1298" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L37 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="1311.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="1340.5" y="291" fill="#00796f" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L38</text>
+  <rect x="1328" y="298" width="25" height="4" rx="2" fill="#00796f" />
+  <rect x="1327" y="309" width="27" height="33" rx="3" fill="#7da2d0">
+    <title>L38 · Mini average · 83.3%</title>
+  </rect>
+  <text x="1340.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">83</text>
+  <rect x="1327" y="346" width="27" height="33" rx="3" fill="#8fafd6">
+    <title>L38 · Math · 70.0%</title>
+  </rect>
+  <text x="1340.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">70</text>
+  <rect x="1327" y="383" width="27" height="33" rx="3" fill="#6692c8">
+    <title>L38 · Key–value copy · 100.0%</title>
+  </rect>
+  <text x="1340.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <text x="1369.5" y="291" fill="#2563b0" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">L39</text>
+  <rect x="1357" y="298" width="25" height="4" rx="2" fill="#2563b0" />
+  <rect x="1356" y="309" width="27" height="33" rx="3" fill="#81a5d1" stroke="#b45309" stroke-width="1.2">
+    <title>L39 · Mini average · 80.0%</title>
+  </rect>
+  <text x="1369.5" y="330" fill="#111827" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="middle">80</text>
+  <rect x="1356" y="346" width="27" height="33" rx="3" fill="#6692c8" stroke="#b45309" stroke-width="1.2">
+    <title>L39 · Math · 100.0%</title>
+  </rect>
+  <text x="1369.5" y="367" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">100</text>
+  <rect x="1356" y="383" width="27" height="33" rx="3" fill="#b7cce5" stroke="#b45309" stroke-width="1.2">
+    <title>L39 · Key–value copy · 40.0%</title>
+  </rect>
+  <text x="1369.5" y="404" fill="#111827" font-family="Helvetica" font-size="11" font-weight="400" text-anchor="middle">40</text>
+  <text x="56" y="330" fill="#111827" font-family="Helvetica" font-size="15" font-weight="700" text-anchor="start">Mini average</text>
+  <text x="56" y="367" fill="#111827" font-family="Helvetica" font-size="15" font-weight="400" text-anchor="start">Math</text>
+  <text x="56" y="404" fill="#111827" font-family="Helvetica" font-size="15" font-weight="400" text-anchor="start">Key–value copy</text>
+  <rect x="56" y="438" width="433.33333" height="55" rx="5" fill="#fbf6f3" />
+  <text x="69" y="472" fill="#b45309" font-family="Helvetica" font-size="15" font-weight="700" text-anchor="start">L0  ·  6.7% average  ·  0% KV copy</text>
+  <rect x="503.33333" y="438" width="433.33333" height="55" rx="5" fill="#fbf6f3" />
+  <text x="516.33333" y="472" fill="#b45309" font-family="Helvetica" font-size="15" font-weight="700" text-anchor="start">L39  ·  80.0% average  ·  40% KV copy</text>
+  <rect x="950.66667" y="438" width="433.33333" height="55" rx="5" fill="#fbf6f3" />
+  <text x="963.66667" y="472" fill="#b45309" font-family="Helvetica" font-size="15" font-weight="700" text-anchor="start">L31  ·  83.3% average  ·  50% math</text>
+  <text x="56" y="523" fill="#475569" font-family="Helvetica" font-size="14" font-weight="400" text-anchor="start">Run 8 mini scores · L14 90%, L25 90%. Joint removal scored 64.4% vs. 96.7% on the full suite.</text>
+  <line x1="56" y1="547" x2="1384" y2="547" stroke="#dce4ee" stroke-width="1" />
+  <rect x="56" y="561" width="27" height="27" rx="5" fill="#111827" />
+  <text x="69.5" y="580" fill="#ffffff" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="middle">B</text>
+  <text x="95" y="582" fill="#111827" font-family="Helvetica" font-size="23" font-weight="700" text-anchor="start">Joint pruning and KV compression</text>
+  <text x="56" y="609" fill="#475569" font-family="Helvetica" font-size="15" font-weight="400" text-anchor="start">Each run has its own unpruned baseline.</text>
+  <text x="56" y="635" fill="#111827" font-family="Helvetica" font-size="17" font-weight="700" text-anchor="start">Run 9 · Pruning and X-MLA</text>
+  <text x="56" y="657" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">115 tasks including long KV retrieval</text>
+  <text x="333" y="684" fill="#475569" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="start">Overall accuracy</text>
+  <text x="692" y="684" fill="#475569" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="end">KV compression</text>
+  <rect x="56" y="700" width="646" height="37" rx="4" fill="#f8fafc" />
+  <text x="66" y="723" fill="#111827" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">Baseline</text>
+  <rect x="333" y="715" width="159" height="7" rx="3" fill="#dce4ee" />
+  <rect x="333" y="715" width="138.2664" height="7" rx="3" fill="#64748b">
+    <title>baseline</title>
+  </rect>
+  <text x="501" y="723" fill="#64748b" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">87.0%</text>
+  <text x="692" y="723" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="end">1×</text>
+  <rect x="56" y="743" width="646" height="37" rx="4" fill="#f2f6fa" />
+  <text x="66" y="766" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">Delete L3 + L7</text>
+  <rect x="333" y="758" width="159" height="7" rx="3" fill="#dce4ee" />
+  <rect x="333" y="758" width="141.033" height="7" rx="3" fill="#2563b0">
+    <title>prune_full2_only</title>
+  </rect>
+  <text x="501" y="766" fill="#2563b0" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">88.7%</text>
+  <text x="692" y="766" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="end">1.25×</text>
+  <rect x="56" y="786" width="646" height="37" rx="4" fill="#f8fafc" />
+  <text x="66" y="809" fill="#111827" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">L3 + L7 + X-MLA</text>
+  <rect x="333" y="801" width="159" height="7" rx="3" fill="#dce4ee" />
+  <rect x="333" y="801" width="117.5169" height="7" rx="3" fill="#7052a3">
+    <title>prune_full2+xmla4_5x</title>
+  </rect>
+  <text x="501" y="809" fill="#7052a3" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">73.9%</text>
+  <text x="692" y="809" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="end">5×</text>
+  <rect x="56" y="829" width="646" height="37" rx="4" fill="#f8fafc" />
+  <text x="66" y="852" fill="#111827" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">L3 + L7 + X-MLA INT8</text>
+  <rect x="333" y="844" width="159" height="7" rx="3" fill="#dce4ee" />
+  <rect x="333" y="844" width="118.9002" height="7" rx="3" fill="#7052a3">
+    <title>prune_full2+xmla4_int8_10x</title>
+  </rect>
+  <text x="501" y="852" fill="#7052a3" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">74.8%</text>
+  <text x="692" y="852" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="end">10×</text>
+  <rect x="56" y="872" width="646" height="37" rx="4" fill="#f8fafc" />
+  <text x="66" y="895" fill="#111827" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">Delete L3 + L7 + L11 + L15</text>
+  <rect x="333" y="887" width="159" height="7" rx="3" fill="#dce4ee" />
+  <rect x="333" y="887" width="82.9503" height="7" rx="3" fill="#64748b">
+    <title>prune_full4_only</title>
+  </rect>
+  <text x="501" y="895" fill="#64748b" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">52.2%</text>
+  <text x="692" y="895" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="end">1.67×</text>
+  <rect x="56" y="915" width="646" height="37" rx="4" fill="#f8fafc" />
+  <text x="66" y="938" fill="#111827" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">Delete linear-attention layers</text>
+  <rect x="333" y="930" width="159" height="7" rx="3" fill="#dce4ee" />
+  <rect x="333" y="930" width="8.2998" height="7" rx="3" fill="#00796f">
+    <title>prune_lin4_only</title>
+  </rect>
+  <text x="501" y="938" fill="#00796f" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">5.2%</text>
+  <text x="692" y="938" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="end">1×</text>
+  <text x="738" y="635" fill="#111827" font-family="Helvetica" font-size="17" font-weight="700" text-anchor="start">Run 10 · Pruning and INT4</text>
+  <text x="738" y="657" fill="#475569" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">125 tasks including NIAH up to 32k</text>
+  <text x="1015" y="684" fill="#475569" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="start">Overall accuracy</text>
+  <text x="1374" y="684" fill="#475569" font-family="Helvetica" font-size="12" font-weight="700" text-anchor="end">KV compression</text>
+  <rect x="738" y="700" width="646" height="37" rx="4" fill="#f8fafc" />
+  <text x="748" y="723" fill="#111827" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">Baseline</text>
+  <rect x="1015" y="715" width="159" height="7" rx="3" fill="#dce4ee" />
+  <rect x="1015" y="715" width="142.464" height="7" rx="3" fill="#64748b">
+    <title>baseline</title>
+  </rect>
+  <text x="1183" y="723" fill="#64748b" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">89.6%</text>
+  <text x="1374" y="723" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="end">1×</text>
+  <rect x="738" y="743" width="646" height="37" rx="4" fill="#f2f6fa" />
+  <text x="748" y="766" fill="#111827" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">L3 + L7 + INT4</text>
+  <rect x="1015" y="758" width="159" height="7" rx="3" fill="#dce4ee" />
+  <rect x="1015" y="758" width="141.192" height="7" rx="3" fill="#2563b0">
+    <title>prune37_kvquant_int4_5x</title>
+  </rect>
+  <text x="1183" y="766" fill="#2563b0" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">88.8%</text>
+  <text x="1374" y="766" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="end">5×</text>
+  <rect x="738" y="786" width="646" height="37" rx="4" fill="#f8fafc" />
+  <text x="748" y="809" fill="#111827" font-family="Helvetica" font-size="13" font-weight="400" text-anchor="start">L3 + L7 + KV share + INT4</text>
+  <rect x="1015" y="801" width="159" height="7" rx="3" fill="#dce4ee" />
+  <rect x="1015" y="801" width="119.568" height="7" rx="3" fill="#b45309">
+    <title>prune37_kvshare4_int4_10x</title>
+  </rect>
+  <text x="1183" y="809" fill="#b45309" font-family="Helvetica" font-size="13" font-weight="700" text-anchor="start">75.2%</text>
+  <text x="1374" y="809" fill="#111827" font-family="Helvetica" font-size="14" font-weight="700" text-anchor="end">10×</text>
+  <rect x="738" y="839" width="646" height="91" rx="6" fill="#f1f5fa" />
+  <text x="751" y="869" fill="#2563b0" font-family="Helvetica" font-size="15" font-weight="700" text-anchor="start">L3 + L7 + INT4 · −5% weight proxy by layer count</text>
+  <text x="751" y="901" fill="#111827" font-family="Helvetica" font-size="15" font-weight="700" text-anchor="start">12/20 code · 30/30 pooled NIAH · 10/10 NIAH at 32k</text>
+  <line x1="56" y1="1003" x2="1384" y2="1003" stroke="#dce4ee" stroke-width="1" />
+  <text x="56" y="1028" fill="#64748b" font-family="Helvetica" font-size="11" font-weight="700" text-anchor="start">SOURCE</text>
+  <text x="126" y="1028" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="start">results/run8_prune/single_layer_scan.json   /   results/run8_prune/summary.json</text>
+  <text x="126" y="1046" fill="#475569" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="start">results/run9_joint/summary.json   /   results/run10_ultra_kv/summary.json</text>
+</svg>

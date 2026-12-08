@@ -1,0 +1,375 @@
+{
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "correctness": [
+  {
+   "kernel": "triton_int4_gqa_decode",
+   "B": 1,
+   "S": 137,
+   "max_abs_err": 0.00055,
+   "cos_sim": 0.999996
+  },
+  {
+   "kernel": "triton_int4_gqa_decode",
+   "B": 1,
+   "S": 4096,
+   "max_abs_err": 0.0001,
+   "cos_sim": 0.999996
+  },
+  {
+   "kernel": "triton_int4_gqa_decode",
+   "B": 4,
+   "S": 2048,
+   "max_abs_err": 0.00017,
+   "cos_sim": 0.999996
+  },
+  {
+   "kernel": "triton_xmla_paired_int4_decode",
+   "B": 1,
+   "S": 137,
+   "max_abs_err": 0.00081,
+   "cos_sim": 0.999993
+  },
+  {
+   "kernel": "triton_xmla_paired_int4_decode",
+   "B": 1,
+   "S": 4096,
+   "max_abs_err": 0.00013,
+   "cos_sim": 0.999993
+  },
+  {
+   "kernel": "triton_xmla_paired_int4_decode",
+   "B": 4,
+   "S": 2048,
+   "max_abs_err": 0.0002,
+   "cos_sim": 0.999993
+  },
+  {
+   "kernel": "triton_kvshare_paired_int4_decode",
+   "B": 1,
+   "S": 137,
+   "anchor_max_err": 0.00059,
+   "anchor_cos": 0.999997,
+   "skip_max_err": 0.00057,
+   "skip_cos": 0.999996
+  },
+  {
+   "kernel": "triton_kvshare_paired_int4_decode",
+   "B": 1,
+   "S": 4096,
+   "anchor_max_err": 0.00012,
+   "anchor_cos": 0.999996,
+   "skip_max_err": 0.00011,
+   "skip_cos": 0.999997
+  }
+ ],
+ "benchmarks": [
+  {
+   "B": 1,
+   "S": 4096,
+   "total_tokens": 4096,
+   "native_bf16": {
+    "ms": 0.256,
+    "kv_gb": 0.078,
+    "gbps": 327.2
+   },
+   "triton_int4_gqa": {
+    "ms": 0.993,
+    "kv_gb": 0.021,
+    "gbps": 22.7,
+    "speedup_vs_bf16": 0.26
+   },
+   "triton_kvshare_5keep_int4": {
+    "ms": 2.456,
+    "kv_gb": 0.01,
+    "gbps": 4.4,
+    "speedup_vs_bf16": 0.1
+   },
+   "triton_xmla_5keep_int4": {
+    "ms": 0.846,
+    "kv_gb": 0.005,
+    "gbps": 6.3,
+    "speedup_vs_bf16": 0.3
+   }
+  },
+  {
+   "B": 1,
+   "S": 16384,
+   "total_tokens": 16384,
+   "native_bf16": {
+    "ms": 0.532,
+    "kv_gb": 0.312,
+    "gbps": 629.7
+   },
+   "triton_int4_gqa": {
+    "ms": 0.989,
+    "kv_gb": 0.083,
+    "gbps": 90.1,
+    "speedup_vs_bf16": 0.54
+   },
+   "triton_kvshare_5keep_int4": {
+    "ms": 2.709,
+    "kv_gb": 0.042,
+    "gbps": 16.6,
+    "speedup_vs_bf16": 0.2
+   },
+   "triton_xmla_5keep_int4": {
+    "ms": 0.894,
+    "kv_gb": 0.021,
+    "gbps": 25.2,
+    "speedup_vs_bf16": 0.6
+   }
+  },
+  {
+   "B": 1,
+   "S": 32768,
+   "total_tokens": 32768,
+   "native_bf16": {
+    "ms": 0.76,
+    "kv_gb": 0.625,
+    "gbps": 883.0
+   },
+   "triton_int4_gqa": {
+    "ms": 0.995,
+    "kv_gb": 0.166,
+    "gbps": 179.1,
+    "speedup_vs_bf16": 0.76
+   },
+   "triton_kvshare_5keep_int4": {
+    "ms": 2.555,
+    "kv_gb": 0.083,
+    "gbps": 34.9,
+    "speedup_vs_bf16": 0.3
+   },
+   "triton_xmla_5keep_int4": {
+    "ms": 0.832,
+    "kv_gb": 0.042,
+    "gbps": 54.2,
+    "speedup_vs_bf16": 0.91
+   }
+  },
+  {
+   "B": 1,
+   "S": 65536,
+   "total_tokens": 65536,
+   "native_bf16": {
+    "ms": 1.218,
+    "kv_gb": 1.25,
+    "gbps": 1102.0
+   },
+   "triton_int4_gqa": {
+    "ms": 0.996,
+    "kv_gb": 0.332,
+    "gbps": 357.9,
+    "speedup_vs_bf16": 1.22
+   },
+   "triton_kvshare_5keep_int4": {
+    "ms": 2.542,
+    "kv_gb": 0.166,
+    "gbps": 70.1,
+    "speedup_vs_bf16": 0.48
+   },
+   "triton_xmla_5keep_int4": {
+    "ms": 0.836,
+    "kv_gb": 0.083,
+    "gbps": 106.6,
+    "speedup_vs_bf16": 1.46
+   }
+  },
+  {
+   "B": 1,
+   "S": 131072,
+   "total_tokens": 131072,
+   "native_bf16": {
+    "ms": 2.173,
+    "kv_gb": 2.5,
+    "gbps": 1235.3
+   },
+   "triton_int4_gqa": {
+    "ms": 1.525,
+    "kv_gb": 0.664,
+    "gbps": 467.5,
+    "speedup_vs_bf16": 1.42
+   },
+   "triton_kvshare_5keep_int4": {
+    "ms": 3.22,
+    "kv_gb": 0.332,
+    "gbps": 110.7,
+    "speedup_vs_bf16": 0.67
+   },
+   "triton_xmla_5keep_int4": {
+    "ms": 0.841,
+    "kv_gb": 0.166,
+    "gbps": 211.9,
+    "speedup_vs_bf16": 2.58
+   }
+  },
+  {
+   "B": 1,
+   "S": 262144,
+   "total_tokens": 262144,
+   "native_bf16": {
+    "ms": 4.119,
+    "kv_gb": 5.0,
+    "gbps": 1303.4
+   },
+   "triton_int4_gqa": {
+    "ms": 2.823,
+    "kv_gb": 1.328,
+    "gbps": 505.1,
+    "speedup_vs_bf16": 1.46
+   },
+   "triton_kvshare_5keep_int4": {
+    "ms": 6.143,
+    "kv_gb": 0.664,
+    "gbps": 116.1,
+    "speedup_vs_bf16": 0.67
+   },
+   "triton_xmla_5keep_int4": {
+    "ms": 0.995,
+    "kv_gb": 0.332,
+    "gbps": 358.3,
+    "speedup_vs_bf16": 4.14
+   }
+  },
+  {
+   "B": 8,
+   "S": 16384,
+   "total_tokens": 131072,
+   "native_bf16": {
+    "ms": 1.902,
+    "kv_gb": 2.5,
+    "gbps": 1411.3
+   },
+   "triton_int4_gqa": {
+    "ms": 1.488,
+    "kv_gb": 0.664,
+    "gbps": 479.1,
+    "speedup_vs_bf16": 1.28
+   },
+   "triton_kvshare_5keep_int4": {
+    "ms": 3.433,
+    "kv_gb": 0.332,
+    "gbps": 103.8,
+    "speedup_vs_bf16": 0.55
+   },
+   "triton_xmla_5keep_int4": {
+    "ms": 0.982,
+    "kv_gb": 0.166,
+    "gbps": 181.5,
+    "speedup_vs_bf16": 1.94
+   }
+  },
+  {
+   "B": 8,
+   "S": 32768,
+   "total_tokens": 262144,
+   "native_bf16": {
+    "ms": 3.714,
+    "kv_gb": 5.0,
+    "gbps": 1445.5
+   },
+   "triton_int4_gqa": {
+    "ms": 2.767,
+    "kv_gb": 1.328,
+    "gbps": 515.3,
+    "speedup_vs_bf16": 1.34
+   },
+   "triton_kvshare_5keep_int4": {
+    "ms": 6.375,
+    "kv_gb": 0.664,
+    "gbps": 111.8,
+    "speedup_vs_bf16": 0.58
+   },
+   "triton_xmla_5keep_int4": {
+    "ms": 1.052,
+    "kv_gb": 0.332,
+    "gbps": 338.9,
+    "speedup_vs_bf16": 3.53
+   }
+  },
+  {
+   "B": 8,
+   "S": 65536,
+   "total_tokens": 524288,
+   "native_bf16": {
+    "ms": 7.202,
+    "kv_gb": 10.0,
+    "gbps": 1490.9
+   },
+   "triton_int4_gqa": {
+    "ms": 5.288,
+    "kv_gb": 2.656,
+    "gbps": 539.3,
+    "speedup_vs_bf16": 1.36
+   },
+   "triton_kvshare_5keep_int4": {
+    "ms": 12.095,
+    "kv_gb": 1.328,
+    "gbps": 117.9,
+    "speedup_vs_bf16": 0.6
+   },
+   "triton_xmla_5keep_int4": {
+    "ms": 1.989,
+    "kv_gb": 0.664,
+    "gbps": 358.5,
+    "speedup_vs_bf16": 3.62
+   }
+  },
+  {
+   "B": 32,
+   "S": 16384,
+   "total_tokens": 524288,
+   "native_bf16": {
+    "ms": 7.14,
+    "kv_gb": 10.0,
+    "gbps": 1503.8
+   },
+   "triton_int4_gqa": {
+    "ms": 5.269,
+    "kv_gb": 2.656,
+    "gbps": 541.3,
+    "speedup_vs_bf16": 1.36
+   },
+   "triton_kvshare_5keep_int4": {
+    "ms": 12.061,
+    "kv_gb": 1.328,
+    "gbps": 118.2,
+    "speedup_vs_bf16": 0.59
+   },
+   "triton_xmla_5keep_int4": {
+    "ms": 1.963,
+    "kv_gb": 0.664,
+    "gbps": 363.2,
+    "speedup_vs_bf16": 3.64
+   }
+  },
+  {
+   "B": 32,
+   "S": 32768,
+   "total_tokens": 1048576,
+   "native_bf16": {
+    "ms": 14.111,
+    "kv_gb": 20.0,
+    "gbps": 1521.9
+   },
+   "triton_int4_gqa": {
+    "ms": 10.35,
+    "kv_gb": 5.312,
+    "gbps": 551.1,
+    "speedup_vs_bf16": 1.36
+   },
+   "triton_kvshare_5keep_int4": {
+    "ms": 23.633,
+    "kv_gb": 2.656,
+    "gbps": 120.7,
+    "speedup_vs_bf16": 0.6
+   },
+   "triton_xmla_5keep_int4": {
+    "ms": 3.736,
+    "kv_gb": 1.328,
+    "gbps": 381.7,
+    "speedup_vs_bf16": 3.78
+   }
+  }
+ ]
+}

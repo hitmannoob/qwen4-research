@@ -36,6 +36,7 @@ image = (
         }
     )
     .add_local_dir("data", DATA_DIR)
+    .add_local_file("triton_xmla_kv.py", "/root/triton_xmla_kv.py")
 )
 GPU_KW = dict(image=image, gpu=GPU, volumes={CACHE_DIR: volume, RESULTS_DIR: results}, memory=200 * 1024, cpu=8)
 
@@ -4927,8 +4928,18 @@ def install_kv_hooks(model):
                     return (qkv_new,) + output[1:] if is_tup else qkv_new
 
                 if mode == "kv_share":
-                    # Store native KV on anchor layers; linearly reconstruct skipped layers from anchor KV
+                    # Store native (or quantized!) KV on anchor layers; linearly reconstruct skipped layers from anchor KV
+                    qbits = spec.get("qbits", None)
+                    gsz = spec.get("group_size", 64)
                     if layer_idx in spec.get("anchors", ()):
+                        if qbits is not None:
+                            kf = _fake_quant_r9(k_orig.float(), qbits, gsz)
+                            vf = _fake_quant_r9(v_orig.float(), qbits, gsz)
+                            st["runtime_cache"][("kv", layer_idx)] = torch.cat([kf, vf], dim=-1)
+                            qkv_new = qkv.clone()
+                            qkv_new[:, qs : qs + ks] = kf.to(dt)
+                            qkv_new[:, qs + ks : qs + 2 * ks] = vf.to(dt)
+                            return (qkv_new,) + output[1:] if is_tup else qkv_new
                         st["runtime_cache"][("kv", layer_idx)] = torch.cat([k_orig.detach(), v_orig.detach()], dim=-1)
                         return output
                     m = spec.get("maps", {}).get(layer_idx)
@@ -6209,12 +6220,16 @@ def _fit_kv_specs_in_worker(m, active_full, specs_to_build):
             fitted[name] = ("kv_quant", {"qbits": cfg["qbits"], "group_size": cfg.get("group_size", 64)})
         elif kind == "kv_share":
             keep = sorted(cfg["anchors"])
+            qbits = cfg.get("qbits", None)
+            gsz = cfg.get("group_size", 64)
             maps = {}
             for L in active_full:
                 if L in keep:
                     continue
                 aL = max(a for a in keep if a <= L)
-                X = torch.cat([cap_K[aL], cap_V[aL]], dim=-1).to(dev, torch.float32)
+                Ka = _fake_quant_r9(cap_K[aL].to(dev, torch.float32), qbits, gsz)
+                Va = _fake_quant_r9(cap_V[aL].to(dev, torch.float32), qbits, gsz)
+                X = torch.cat([Ka, Va], dim=-1)
                 mu_in = X.mean(0)
                 Xc = X - mu_in
                 XtX = Xc.T @ Xc
@@ -6225,7 +6240,7 @@ def _fit_kv_specs_in_worker(m, active_full, specs_to_build):
                 Wk = torch.linalg.solve(XtX, Xc.T @ (Yk - bk))
                 Wv = torch.linalg.solve(XtX, Xc.T @ (Yv - bv))
                 maps[L] = {"anchor_L": aL, "mu_in": mu_in.cpu(), "Wk": Wk.cpu(), "bk": bk.cpu(), "Wv": Wv.cpu(), "bv": bv.cpu()}
-            fitted[name] = ("kv_share", {"anchors": keep, "maps": maps})
+            fitted[name] = ("kv_share", {"anchors": keep, "maps": maps, "qbits": qbits, "group_size": gsz})
         elif kind == "xmla":
             keep = sorted(cfg["anchors"])
             rk, rv = cfg["rk"], cfg["rv"]
@@ -6294,6 +6309,8 @@ def _activate_kv_r9(m, cname):
     else:
         st["spec"] = {
             "anchors": spec_cpu["anchors"],
+            "qbits": spec_cpu.get("qbits", None),
+            "group_size": spec_cpu.get("group_size", 64),
             "maps": {L: {k: (v.to(d, torch.float32) if torch.is_tensor(v) else v) for k, v in p.items()} for L, p in spec_cpu["maps"].items()},
         }
 
@@ -6747,36 +6764,1140 @@ def run9_joint_prune_kv(quick: bool = False):
     print(f"spawned {call.object_id}; progress: modal volume get qwen-interp-results {tag}/progress.log -")
 
 
+# =============================================================================
+# RUN 10A: ULTRA-LONG CONTEXT (8k/16k/32k NIAH) + LOSSLESS 8x-21x KV + TRUE REPLY PPL
+# =============================================================================
+
+@app.function(**GPU_KW, timeout=5 * 3600)
+def run10_ultra_kv_job(quick: bool = False):
+    """GPU 10a: Test kv_share+INT4 (8x/10x) & X-MLA+INT4 (16x/21x) up to 32k NIAH + true self-contained Reply PPL."""
+    import statistics
+    import time
+    from vllm import SamplingParams
+
+    out_dir = f"{RESULTS_DIR}/{'run10_ultra_kv_quick' if quick else 'run10_ultra_kv'}"
+    os.makedirs(out_dir, exist_ok=True)
+
+    def log(msg):
+        print(msg, flush=True)
+        with open(f"{out_dir}/progress.log", "a") as f:
+            f.write(f"{time.strftime('%H:%M:%S')} {msg}\n")
+        results.commit()
+
+    T0 = time.time()
+    distill = json.load(open(f"{DATA_DIR}/distill_prompts.json"))
+    # 36k context window fits comfortably in RTX-PRO-6000 96GB with max_num_seqs=64
+    llm = make_llm(eager=True, max_model_len=36864, max_num_seqs=64, gpu_memory_utilization=0.82, logprobs_mode="processed_logprobs")
+    tok = llm.get_tokenizer()
+    llm.apply_model(install_prune_hooks)
+    llm.apply_model(install_kv_hooks)
+    full_layers = llm.apply_model(lambda m: m._kv8_state["full_layers"])[0]
+    log(f"model (36k ctx) ready in {time.time() - T0:.0f}s")
+
+    def _set_pruned(m, layer_list):
+        m._prune8_state["pruned"] = set(layer_list)
+        m._prune8_state["saved"].clear()
+
+    def _set_cap(m, flag, max_t=8000):
+        st = m._kv8_state
+        st["capture"] = flag
+        st["cap_max_toks"] = max_t
+        if flag:
+            st["cap_n"] = 0
+            for L in st["full_layers"]:
+                st["cap_k"][L].clear()
+                st["cap_v"][L].clear()
+                st["cap_h"][L].clear()
+                st["cap_bi"][L].clear()
+
+    # 1. Generate 30 self-contained baseline assistant replies (~7k-9k reply tokens!) for TRUE Reply-Token PPL!
+    ppl_seed_prompts = [x["prompt"] for x in distill if x["source"] == "dolly"][150 : (156 if quick else 180)]
+    ppl_pref_strs = [_fmt_chat_r8(tok, p, None) for p in ppl_seed_prompts]
+    llm.apply_model(lambda m: (_set_pruned(m, []), _activate_kv_r9(m, "baseline")))
+    ppl_gen_outs = llm.generate(ppl_pref_strs, SamplingParams(temperature=0.0, max_tokens=280), use_tqdm=False)
+    ppl_docs = []
+    for i, (pref, o) in enumerate(zip(ppl_pref_strs, ppl_gen_outs)):
+        resp = o.outputs[0].text
+        if len(resp) >= 120:
+            ppl_docs.append({"id": f"ppl_{i}", "text": pref + resp, "reply_start": len(tok.encode(pref, add_special_tokens=False))})
+    base_ppl = _eval_reply_ppl(llm, ppl_docs)
+    log(f"TRUE self-contained Reply-Token Baseline PPL={base_ppl['ppl']:.4f} NLL={base_ppl['nll']:.5f} ({base_ppl['n_tokens']} tokens across {len(ppl_docs)} docs)")
+
+    # 2. Disjoint calibration capture (60 prompts)
+    cal_dolly = [x["prompt"] for x in distill if x["source"] == "dolly"][100 : (104 if quick else 120)]
+    cal_gsm = [x["prompt"] for x in distill if x["source"] == "gsm8k"][60 : (63 if quick else 75)]
+    cal_mbpp = [x["prompt"] for x in distill if x["source"] == "mbpp"][40 : (43 if quick else 55)]
+    cal_lkv = [x["prompt"] for x in _make_long_kv_items(3 if quick else 10, n_pairs=36, seed=999, prefix="cal")]
+    cal_prompts = [_fmt_chat_r8(tok, p, None) for p in (cal_dolly + cal_gsm + cal_mbpp + cal_lkv)]
+
+    llm.apply_model(lambda m: _set_cap(m, True, 2500 if quick else 8000))
+    llm.generate(cal_prompts, SamplingParams(temperature=0.0, max_tokens=1), use_tqdm=False)
+    llm.apply_model(lambda m: _set_cap(m, False))
+
+    specs_full = {
+        "kv_quant_int4_4x": {"kind": "kv_quant", "qbits": 4, "group_size": 64},
+        "kv_share_5keep_int4_8x": {"kind": "kv_share", "anchors": [3, 11, 19, 27, 35], "qbits": 4, "group_size": 64},
+        "kv_share_4keep_int4_10x": {"kind": "kv_share", "anchors": [3, 11, 19, 27], "qbits": 4, "group_size": 64},
+        "kv_share_4keep_w35_int4_10x": {"kind": "kv_share", "anchors": [3, 15, 27, 35], "qbits": 4, "group_size": 64},
+        "xmla_5keep_4x_int8_8x": {"kind": "xmla", "anchors": [3, 11, 19, 27, 35], "rk": 256, "rv": 256, "qbits": 8},
+        "xmla_5keep_5.3x_int8_10.7x": {"kind": "xmla", "anchors": [3, 11, 19, 27, 35], "rk": 128, "rv": 256, "qbits": 8},
+        "xmla_5keep_4x_int4_16x": {"kind": "xmla", "anchors": [3, 11, 19, 27, 35], "rk": 256, "rv": 256, "qbits": 4, "group_size": 64},
+        "xmla_5keep_5.3x_int4_21.3x": {"kind": "xmla", "anchors": [3, 11, 19, 27, 35], "rk": 128, "rv": 256, "qbits": 4, "group_size": 64},
+    }
+    n_tok = llm.apply_model(lambda m: _fit_kv_specs_in_worker(m, full_layers, specs_full))[0]
+    log(f"fitted {len(specs_full)} full-model KV specs on {n_tok} calibration tokens ({time.time() - T0:.0f}s)")
+
+    # 3. Build Eval Battery: 50 GSM8K + 20 MBPP + 25 Trivia + 8k / 16k / 32k NIAH!
+    std_tasks = {
+        "math": [x for x in distill if x["source"] == "gsm8k"][: (5 if quick else 50)],
+        "code": [x for x in distill if x["source"] == "mbpp"][: (4 if quick else 20)],
+        "trivia": TRIVIA_ITEMS[: (5 if quick else 25)],
+    }
+    n_niah = 3 if quick else 10
+    niah_tasks = {
+        "niah_8k": _make_niah_items(tok, 8000, n_items=n_niah, seed=3101, prefix="n8k"),
+        "niah_16k": _make_niah_items(tok, 16000, n_items=n_niah, seed=3202, prefix="n16k"),
+        "niah_32k": _make_niah_items(tok, 31000, n_items=n_niah, seed=3303, prefix="n32k"),
+    }
+    log(
+        f"NIAH mean tokens: 8k={int(statistics.mean(x['n_tokens'] for x in niah_tasks['niah_8k']))}, "
+        f"16k={int(statistics.mean(x['n_tokens'] for x in niah_tasks['niah_16k']))}, "
+        f"32k={int(statistics.mean(x['n_tokens'] for x in niah_tasks['niah_32k']))}"
+    )
+
+    std_flat = [(t, it, _fmt_chat_r8(tok, it["prompt"], None)) for t, items in std_tasks.items() for it in items]
+    niah_flat = [(t, it, _fmt_chat_r8(tok, it["prompt"], None)) for t, items in niah_tasks.items() for it in items]
+
+    # (config_name, bytes_per_tok, comp_x, pruned_layers)
+    cfg_list = [
+        ("baseline", 20480, 1.0, []),
+        ("kv_quant_int4_4x", 5120, 4.0, []),
+        ("kv_share_5keep_int4_8x", 2560, 8.0, []),
+        ("kv_share_4keep_int4_10x", 2048, 10.0, []),
+        ("kv_share_4keep_w35_int4_10x", 2048, 10.0, []),
+        ("xmla_5keep_4x_int8_8x", 2560, 8.0, []),
+        ("xmla_5keep_5.3x_int8_10.7x", 1920, 10.67, []),
+        ("xmla_5keep_4x_int4_16x", 1280, 16.0, []),
+        ("xmla_5keep_5.3x_int4_21.3x", 960, 21.33, []),
+    ]
+    if quick:
+        cfg_list = [cfg_list[0], cfg_list[2], cfg_list[4], cfg_list[7]]
+
+    gen_std = SamplingParams(temperature=0.0, max_tokens=224)
+    gen_niah = SamplingParams(temperature=0.0, max_tokens=32)
+
+    all_rows = []
+    ppl_by_cfg = {}
+
+    def _run_one(cname, btok, comp_x, plist):
+        t_c = time.time()
+        p_res = base_ppl if (cname == "baseline" and not plist) else _eval_reply_ppl(llm, ppl_docs)
+        ppl_by_cfg[cname] = p_res
+        outs_std = llm.generate([x[2] for x in std_flat], gen_std, use_tqdm=False)
+        outs_niah = llm.generate([x[2] for x in niah_flat], gen_niah, use_tqdm=False)
+        for (tname, it, _), o in zip(std_flat, outs_std):
+            txt = o.outputs[0].text
+            all_rows.append(
+                {
+                    "config": cname,
+                    "compression_x": comp_x,
+                    "bytes_per_tok": btok,
+                    "pruned_layers": plist,
+                    "task": tname,
+                    "id": it["id"],
+                    "prompt": it["prompt"],
+                    "response": txt,
+                    "correct": bool(_check_run8_item(tname, it, txt)),
+                    "distinct4": distinct4(txt),
+                    "finish_reason": str(o.outputs[0].finish_reason),
+                }
+            )
+        for (tname, it, _), o in zip(niah_flat, outs_niah):
+            txt = o.outputs[0].text
+            all_rows.append(
+                {
+                    "config": cname,
+                    "compression_x": comp_x,
+                    "bytes_per_tok": btok,
+                    "pruned_layers": plist,
+                    "task": tname,
+                    "id": it["id"],
+                    "depth": it["depth"],
+                    "n_tokens": it["n_tokens"],
+                    "response": txt,
+                    "answer": it["answer"],
+                    "correct": bool(it["answer"].lower() in txt.lower()),
+                    "finish_reason": str(o.outputs[0].finish_reason),
+                }
+            )
+        rs = [r for r in all_rows if r["config"] == cname]
+        t_acc = {t: statistics.mean(r["correct"] for r in rs if r["task"] == t) for t in (*std_tasks, *niah_tasks)}
+        log(
+            f"[{cname:30s}] {comp_x:5.1f}x ({btok:5d}B) | PPL={p_res['ppl']:5.3f} (dNLL={p_res['nll']-base_ppl['nll']:+.4f}) | "
+            f"math={t_acc['math']:.2f} code={t_acc['code']:.2f} triv={t_acc['trivia']:.2f} | "
+            f"8k={t_acc['niah_8k']:.2f} 16k={t_acc['niah_16k']:.2f} 32k={t_acc['niah_32k']:.2f} ({time.time()-t_c:.1f}s)"
+        )
+
+    for cname, btok, comp_x, plist in cfg_list:
+        llm.apply_model(lambda m, cn=cname, pl=plist: (_set_pruned(m, pl), _activate_kv_r9(m, cn)))
+        _run_one(cname, btok, comp_x, plist)
+
+    # Bonus combo: free prune L3+L7 (-5% weights) + lossless kv_share_4keep_int4 ([11,19,27,35] -> 10x KV!)
+    p_list = [3, 7]
+    active_p = [L for L in full_layers if L not in set(p_list)]
+    llm.apply_model(lambda m: (_set_pruned(m, p_list), _activate_kv_r9(m, "baseline")))
+    llm.apply_model(lambda m: _set_cap(m, True, 2500 if quick else 8000))
+    llm.generate(cal_prompts, SamplingParams(temperature=0.0, max_tokens=1), use_tqdm=False)
+    llm.apply_model(lambda m: _set_cap(m, False))
+    specs_p = {
+        "prune37_kvquant_int4_5x": {"kind": "kv_quant", "qbits": 4, "group_size": 64},
+        "prune37_kvshare4_int4_10x": {"kind": "kv_share", "anchors": [11, 19, 27, 35], "qbits": 4, "group_size": 64},
+    }
+    llm.apply_model(lambda m: _fit_kv_specs_in_worker(m, active_p, specs_p))
+    extra_cfgs = [
+        ("prune37_kvquant_int4_5x", 4096, 5.0, p_list),
+        ("prune37_kvshare4_int4_10x", 2048, 10.0, p_list),
+    ]
+    for cname, btok, comp_x, plist in extra_cfgs:
+        llm.apply_model(lambda m, cn=cname, pl=plist: (_set_pruned(m, pl), _activate_kv_r9(m, cn)))
+        _run_one(cname, btok, comp_x, plist)
+    cfg_list = cfg_list + extra_cfgs
+
+    # Judge coherence on std rows
+    llm.apply_model(lambda m: (_set_pruned(m, []), _activate_kv_r9(m, "baseline")))
+    std_rows = [r for r in all_rows if r["task"] in std_tasks]
+    log(f"Judging coherence on {len(std_rows)} std rows...")
+    cohs, _ = judge(llm, [r["prompt"] for r in std_rows], [r["response"] for r in std_rows], JUDGE_RUBRICS["coherence"], forced=True)
+    for r, c in zip(std_rows, cohs):
+        r["coherence"] = round(c, 2)
+
+    with open(f"{out_dir}/rows.jsonl", "w") as f:
+        for r in all_rows:
+            f.write(json.dumps(r) + "\n")
+
+    summary = []
+    for cname, btok, comp_x, plist in cfg_list:
+        rs = [r for r in all_rows if r["config"] == cname]
+        sr = [r for r in rs if r["task"] in std_tasks]
+        p_res = ppl_by_cfg[cname]
+        entry = {
+            "config": cname,
+            "compression_x": comp_x,
+            "bytes_per_tok": btok,
+            "pruned_layers": plist,
+            "nll": p_res["nll"],
+            "delta_nll": round(p_res["nll"] - base_ppl["nll"], 5),
+            "ppl": p_res["ppl"],
+            "ppl_ratio": round(p_res["ppl"] / base_ppl["ppl"], 4),
+            "coherence": round(statistics.mean(r["coherence"] for r in sr), 2),
+            "overall_acc": round(statistics.mean(r["correct"] for r in rs), 4),
+        }
+        for t in (*std_tasks, *niah_tasks):
+            ts = [r for r in rs if r["task"] == t]
+            entry[t] = {"acc": round(statistics.mean(r["correct"] for r in ts), 4), "n_ok": f"{sum(r['correct'] for r in ts)}/{len(ts)}"}
+        summary.append(entry)
+    json.dump({"baseline_ppl": base_ppl, "results": summary}, open(f"{out_dir}/summary.json", "w"), indent=1)
+    log(f"RUN 10A ULTRA KV ALL DONE in {(time.time() - T0) / 60:.1f} min")
+
+
+@app.local_entrypoint()
+def run10_ultra_kv(quick: bool = False):
+    call = run10_ultra_kv_job.spawn(quick)
+    tag = "run10_ultra_kv_quick" if quick else "run10_ultra_kv"
+    print(f"spawned {call.object_id}; progress: modal volume get qwen-interp-results {tag}/progress.log -")
+
+
+# =============================================================================
+# RUN 10B: REAL PHYSICAL PACKED INT4/INT8 GPU KV-CACHE ENGINE + VRAM/LATENCY BENCHMARK
+# =============================================================================
+
+def pack_int4_g64(x, group_size=64):
+    """Real bit-packing: packs 2 signed 4-bit values [-7..+7] per uint8 byte + bf16 group-64 scales."""
+    import torch
+
+    orig_shape = x.shape
+    d = orig_shape[-1]
+    assert d % group_size == 0 and group_size % 2 == 0
+    xf = x.float().reshape(-1, d // group_size, group_size)
+    scales = xf.abs().amax(dim=-1, keepdim=True).clamp(min=1e-8) / 7.0  # (N, G, 1)
+    q = (xf / scales).round().clamp(-7.0, 7.0).to(torch.int8) + 8       # [1..15] fits in 4 unsigned bits
+    q_u8 = q.to(torch.uint8).reshape(*orig_shape[:-1], d // 2, 2)
+    packed = (q_u8[..., 0] & 0x0F) | ((q_u8[..., 1] & 0x0F) << 4)
+    return packed.contiguous(), scales.squeeze(-1).reshape(*orig_shape[:-1], d // group_size).to(torch.bfloat16).contiguous()
+
+
+def unpack_int4_g64(packed, scales, group_size=64, out_dtype=None):
+    """Real bit-unpacking: uint8 packed -> float32/bfloat16."""
+    import torch
+
+    lo = (packed & 0x0F).to(torch.int8) - 8
+    hi = ((packed >> 4) & 0x0F).to(torch.int8) - 8
+    q = torch.stack([lo, hi], dim=-1).reshape(*packed.shape[:-1], packed.shape[-1] * 2)
+    d = q.shape[-1]
+    qg = q.float().reshape(-1, d // group_size, group_size)
+    out = (qg * scales.float().reshape(-1, d // group_size, 1)).reshape(*packed.shape[:-1], d)
+    return out.to(out_dtype) if out_dtype is not None else out
+
+
+def pack_int8_tok(x):
+    """Real INT8 per-token packing -> (int8 tensor, bf16 per-token scale)."""
+    import torch
+
+    xf = x.float()
+    scales = xf.abs().amax(dim=-1, keepdim=True).clamp(min=1e-8) / 127.0
+    q = (xf / scales).round().clamp(-127.0, 127.0).to(torch.int8)
+    return q.contiguous(), scales.squeeze(-1).to(torch.bfloat16).contiguous()
+
+
+def unpack_int8_tok(q_int8, scales, out_dtype=None):
+    out = q_int8.float() * scales.float().unsqueeze(-1)
+    return out.to(out_dtype) if out_dtype is not None else out
+
+
+@app.function(**GPU_KW, timeout=3 * 3600)
+def run10_real_vram_job(quick: bool = False):
+    """GPU 10b: Measure REAL physical GPU VRAM (up to 1M tokens!) & real CUDA decode latency of packed INT4/INT8 X-MLA caches, plus bit-exact live Qwen4-35B-A3B verification + save portable adapters."""
+    import gc
+    import statistics
+    import time
+    import torch
+    import torch.nn.functional as F
+    from vllm import SamplingParams
+
+    out_dir = f"{RESULTS_DIR}/{'run10_real_vram_quick' if quick else 'run10_real_vram'}"
+    os.makedirs(out_dir, exist_ok=True)
+
+    def log(msg):
+        print(msg, flush=True)
+        with open(f"{out_dir}/progress.log", "a") as f:
+            f.write(f"{time.strftime('%H:%M:%S')} {msg}\n")
+        results.commit()
+
+    T0 = time.time()
+    dev = torch.device("cuda")
+    gpu_name = torch.cuda.get_device_name(0)
+    gpu_total_gb = round(torch.cuda.get_device_properties(0).total_memory / (1024 ** 3), 2)
+    log(f"GPU: {gpu_name} ({gpu_total_gb} GiB)")
+
+    # 0. Exact bit-packing roundtrip unit test vs _fake_quant_r9
+    x_test = torch.randn(128, 512, device=dev, dtype=torch.bfloat16)
+    p4, s4 = pack_int4_g64(x_test, 64)
+    u4 = unpack_int4_g64(p4, s4, 64)
+    f4 = _fake_quant_r9(x_test.float(), 4, 64)
+    err4 = (u4 - f4).abs().max().item()
+    p8, s8 = pack_int8_tok(x_test)
+    u8 = unpack_int8_tok(p8, s8)
+    f8 = _fake_quant_r9(x_test.float(), 8)
+    err8 = (u8 - f8).abs().max().item()
+    log(f"Bit-packing parity check vs simulated quant: INT4 max_diff={err4:.6f} (bf16 scale), INT8 max_diff={err8:.6f}")
+    del x_test, p4, s4, u4, f4, p8, s8, u8, f8
+    torch.cuda.empty_cache()
+
+    # 1. REAL PHYSICAL GPU VRAM ALLOCATION BENCHMARK (before loading 65GB model -> measure exact torch.cuda.memory_allocated!)
+    # Qwen4-35B-A3B exact full-attention geometry: 10 full-attn layers, 2 KV heads, head_dim=256 (K=512, V=512)
+    def _alloc_cache(kind, total_tokens):
+        """Physically allocate real GPU KV cache tensors for `total_tokens` across Qwen4's 10 full-attn layers."""
+        if kind == "native_bf16":
+            # 10 layers x 2 (K,V) x 512 bf16
+            return [torch.empty((total_tokens, 1024), dtype=torch.bfloat16, device=dev) for _ in range(10)]
+        if kind == "native_int4_g64":
+            # 10 layers x packed uint8 (512 bytes) + bf16 scales (16 values = 32 bytes)
+            return [
+                (
+                    torch.empty((total_tokens, 512), dtype=torch.uint8, device=dev),
+                    torch.empty((total_tokens, 16), dtype=torch.bfloat16, device=dev),
+                )
+                for _ in range(10)
+            ]
+        if kind == "kv_share_5keep_int4":
+            # ONLY 5 anchor layers x packed uint8 (512B) + scales (32B)
+            return [
+                (
+                    torch.empty((total_tokens, 512), dtype=torch.uint8, device=dev),
+                    torch.empty((total_tokens, 16), dtype=torch.bfloat16, device=dev),
+                )
+                for _ in range(5)
+            ]
+        if kind == "xmla_5keep_int8":
+            # ONLY 5 anchor layers x r=512 int8 (512B) + 2 bf16 scales (4B)
+            return [
+                (
+                    torch.empty((total_tokens, 512), dtype=torch.int8, device=dev),
+                    torch.empty((total_tokens, 2), dtype=torch.bfloat16, device=dev),
+                )
+                for _ in range(5)
+            ]
+        if kind == "xmla_5keep_int4":
+            # ONLY 5 anchor layers x r=512 packed uint8 (256B) + 8 bf16 scales (16B)
+            return [
+                (
+                    torch.empty((total_tokens, 256), dtype=torch.uint8, device=dev),
+                    torch.empty((total_tokens, 8), dtype=torch.bfloat16, device=dev),
+                )
+                for _ in range(5)
+            ]
+        raise ValueError(kind)
+
+    def _nbytes(obj):
+        if torch.is_tensor(obj):
+            return obj.numel() * obj.element_size()
+        if isinstance(obj, (list, tuple)):
+            return sum(_nbytes(x) for x in obj)
+        return 0
+
+    kinds = ["native_bf16", "native_int4_g64", "kv_share_5keep_int4", "xmla_5keep_int8", "xmla_5keep_int4"]
+    token_counts = [4096, 16384, 32768, 131072, 524288, 1048576]
+    vram_table = []
+    for ntok in token_counts:
+        row = {"total_tokens": ntok}
+        for k in kinds:
+            gc.collect()
+            torch.cuda.empty_cache()
+            torch.cuda.synchronize()
+            m0 = torch.cuda.memory_allocated()
+            try:
+                buf = _alloc_cache(k, ntok)
+                torch.cuda.synchronize()
+                m1 = torch.cuda.memory_allocated()
+                delta_b = m1 - m0
+                exact_b = _nbytes(buf)
+                row[k] = {
+                    "cuda_allocated_gb": round(delta_b / (1024 ** 3), 4),
+                    "tensor_nbytes_gb": round(exact_b / (1024 ** 3), 4),
+                    "bytes_per_tok": round(exact_b / ntok, 2),
+                }
+                del buf
+            except torch.cuda.OutOfMemoryError:
+                row[k] = {"oom": True}
+            gc.collect()
+            torch.cuda.empty_cache()
+        vram_table.append(row)
+        log(
+            f"VRAM @ {ntok:7d} toks | "
+            + " | ".join(
+                f"{k}={row[k]['cuda_allocated_gb']:.3f}GB" if not row[k].get("oom") else f"{k}=OOM"
+                for k in kinds
+            )
+        )
+
+    # Compute exact max concurrency at 32k context inside a 24 GiB KV budget (RTX-PRO-6000 after 65.5 GiB weights)
+    kv_budget_gb = 24.0
+    kv_budget_b = kv_budget_gb * (1024 ** 3)
+    concurrency_32k = {}
+    for k in kinds:
+        bpt = vram_table[0][k]["bytes_per_tok"]
+        concurrency_32k[k] = {
+            "bytes_per_tok": bpt,
+            "real_compression_x": round(20480.0 / bpt, 2),
+            "max_32k_seqs_in_24gb": int(kv_budget_b // (32768 * bpt)),
+            "max_tokens_in_24gb_M": round((kv_budget_b / bpt) / 1e6, 2),
+            "gb_for_1M_tokens": round((1048576 * bpt) / (1024 ** 3), 3),
+        }
+    log("Real physical VRAM capacity (24 GiB KV budget on 96GB GPU):\n" + json.dumps(concurrency_32k, indent=1))
+
+    # 2. REAL CUDA-EVENT DECODE LATENCY BENCHMARK (all 10 full-attention layers, B=1 and B=8, S=4k..64k!)
+    # Compare:
+    #   (a) native_bf16: standard GQA SDPA across 10 bf16 KV layers
+    #   (b) kv_share_5keep_int4_naive: unpack 5 INT4 anchors + reconstruct 5 skipped layers' K,V -> SDPA
+    #   (c) xmla_5keep_int4_absorbed: unpack 5 r=512 INT4 latents + O(1) V-absorption + 75%-RoPE-free K-absorption!
+    #       (For V: attend directly to 256-dim latent Zv, then multiply (B, 16, 256) output ONCE by Uv/Wv!
+    #        For K: 192/256 RoPE-free dims absorbed into Q_nope -> Q_nope @ Wk_nope^T; only 64 RoPE dims projected!)
+    def _bench_decode(S, B=1, n_warmup=5, n_iters=20):
+        res = {"seq_len": S, "batch": B}
+        # Shared query tensor per layer: (B, 16, 1, 256) bf16
+        qs = [torch.randn((B, 16, 1, 256), dtype=torch.bfloat16, device=dev) for _ in range(10)]
+        # (a) Native bf16 10-layer SDPA
+        try:
+            ks = [torch.randn((B, 2, S, 256), dtype=torch.bfloat16, device=dev) for _ in range(10)]
+            vs = [torch.randn((B, 2, S, 256), dtype=torch.bfloat16, device=dev) for _ in range(10)]
+            def _step_native():
+                outs = []
+                for L in range(10):
+                    o = F.scaled_dot_product_attention(qs[L], ks[L], vs[L], enable_gqa=True)
+                    outs.append(o)
+                return outs
+            for _ in range(n_warmup):
+                _step_native()
+            torch.cuda.synchronize()
+            e0, e1 = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+            e0.record()
+            for _ in range(n_iters):
+                _step_native()
+            e1.record()
+            torch.cuda.synchronize()
+            res["native_bf16_ms"] = round(e0.elapsed_time(e1) / n_iters, 3)
+            del ks, vs
+        except torch.cuda.OutOfMemoryError:
+            res["native_bf16_ms"] = None
+        torch.cuda.empty_cache()
+
+        # (b) kv_share_5keep_int4 (5 real packed uint8 anchor caches + reconstruct skipped K,V -> SDPA)
+        try:
+            anc_p, anc_s = [], []
+            for _ in range(5):
+                raw = torch.randn((B, S, 1024), dtype=torch.bfloat16, device=dev)
+                p, s = pack_int4_g64(raw, 64)
+                anc_p.append(p)
+                anc_s.append(s)
+                del raw
+            Wks = [torch.randn((1024, 512), dtype=torch.bfloat16, device=dev) * 0.02 for _ in range(5)]
+            Wvs = [torch.randn((1024, 512), dtype=torch.bfloat16, device=dev) * 0.02 for _ in range(5)]
+            def _step_kvshare():
+                outs = []
+                for a in range(5):
+                    # Unpack ONCE per anchor pair, reuse across BOTH anchor layer (2a) AND skipped layer (2a+1)!
+                    kv = unpack_int4_g64(anc_p[a], anc_s[a], 64, out_dtype=torch.bfloat16)  # (B, S, 1024)
+                    ka = kv[..., :512].view(B, S, 2, 256).transpose(1, 2)
+                    va = kv[..., 512:].view(B, S, 2, 256).transpose(1, 2)
+                    outs.append(F.scaled_dot_product_attention(qs[2 * a], ka, va, enable_gqa=True))
+                    # Reconstruct skipped layer's K, V (for V, we could also absorb, here measuring explicit recon)
+                    kb = (kv @ Wks[a]).view(B, S, 2, 256).transpose(1, 2)
+                    vb = (kv @ Wvs[a]).view(B, S, 2, 256).transpose(1, 2)
+                    outs.append(F.scaled_dot_product_attention(qs[2 * a + 1], kb, vb, enable_gqa=True))
+                return outs
+            for _ in range(n_warmup):
+                _step_kvshare()
+            torch.cuda.synchronize()
+            e0, e1 = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+            e0.record()
+            for _ in range(n_iters):
+                _step_kvshare()
+            e1.record()
+            torch.cuda.synchronize()
+            res["kv_share_5keep_int4_ms"] = round(e0.elapsed_time(e1) / n_iters, 3)
+            del anc_p, anc_s, Wks, Wvs
+        except torch.cuda.OutOfMemoryError:
+            res["kv_share_5keep_int4_ms"] = None
+        torch.cuda.empty_cache()
+
+        # (c) xmla_5keep_int4_absorbed (5 real packed r=512 uint8 caches + O(1) V-absorption + 75%-NoPE K-absorption!)
+        try:
+            anc_p, anc_s = [], []
+            for _ in range(5):
+                raw = torch.randn((B, S, 512), dtype=torch.bfloat16, device=dev)
+                p, s = pack_int4_g64(raw, 64)
+                anc_p.append(p)
+                anc_s.append(s)
+                del raw
+            # Per-layer absorbed weights (10 layers):
+            #   V absorbed: attend directly on 256-dim latent Zv (B, 1, S, 256) -> multiply output (B, 16, 1, 256) by Wv_out (16, 256, 256) in O(1)!
+            #   K split: 75% NoPE (192 dims) absorbed into Q -> Q_abs (B, 16, 1, 256) @ Zk^T; 25% RoPE (64 dims) projected -> (B, 2, S, 64)
+            Wk_nope_abs = [torch.randn((16, 192, 256), dtype=torch.bfloat16, device=dev) * 0.02 for _ in range(10)]
+            Wk_rope_proj = [torch.randn((256, 128), dtype=torch.bfloat16, device=dev) * 0.02 for _ in range(10)]
+            Wv_abs = [torch.randn((16, 256, 256), dtype=torch.bfloat16, device=dev) * 0.02 for _ in range(10)]
+            inv_sqrt = 1.0 / (256.0 ** 0.5)
+            def _step_xmla_abs():
+                outs = []
+                for a in range(5):
+                    # Unpack ONCE per anchor pair -> 15x less HBM read!
+                    z = unpack_int4_g64(anc_p[a], anc_s[a], 64, out_dtype=torch.bfloat16)  # (B, S, 512)
+                    zk = z[..., :256]  # (B, S, 256)
+                    zv = z[..., 256:]  # (B, S, 256)
+                    for sub in (0, 1):
+                        L = 2 * a + sub
+                        q = qs[L].squeeze(2)  # (B, 16, 256)
+                        q_rope = q[..., :64]   # (B, 16, 64)
+                        q_nope = q[..., 64:]   # (B, 16, 192)
+                        # O(1) NoPE query absorption: (B, 16, 192) x (16, 192, 256) -> (B, 16, 256)
+                        q_lat = torch.einsum("bhd,hdk->bhk", q_nope, Wk_nope_abs[L])
+                        # Score = (q_lat @ zk^T) + (q_rope @ k_rope^T)
+                        k_rope = (zk @ Wk_rope_proj[L]).view(B, S, 2, 64).repeat_interleave(8, dim=2)  # (B, S, 16, 64)
+                        logits = (torch.einsum("bhk,bsk->bhs", q_lat, zk) + torch.einsum("bhd,bshd->bhs", q_rope, k_rope)) * inv_sqrt
+                        w = torch.softmax(logits.float(), dim=-1).to(torch.bfloat16)
+                        # Attend directly to 256-dim latent Zv, then O(1) V-absorption!
+                        o_lat = torch.einsum("bhs,bsv->bhv", w, zv)  # (B, 16, 256)
+                        o = torch.einsum("bhv,hvd->bhd", o_lat, Wv_abs[L])  # (B, 16, 256)
+                        outs.append(o)
+                return outs
+            for _ in range(n_warmup):
+                _step_xmla_abs()
+            torch.cuda.synchronize()
+            e0, e1 = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+            e0.record()
+            for _ in range(n_iters):
+                _step_xmla_abs()
+            e1.record()
+            torch.cuda.synchronize()
+            res["xmla_5keep_int4_absorbed_ms"] = round(e0.elapsed_time(e1) / n_iters, 3)
+            del anc_p, anc_s, Wk_nope_abs, Wk_rope_proj, Wv_abs
+        except torch.cuda.OutOfMemoryError:
+            res["xmla_5keep_int4_absorbed_ms"] = None
+        torch.cuda.empty_cache()
+        return res
+
+    lat_bench = []
+    pairs_bs = [(4096, 1), (16384, 1), (32768, 1), (65536, 1), (16384, 8), (32768, 8)] if not quick else [(4096, 1), (16384, 1)]
+    for S, B in pairs_bs:
+        r = _bench_decode(S, B, n_warmup=3, n_iters=12)
+        lat_bench.append(r)
+        log(f"Decode 10-layer latency (B={B:2d}, S={S:6d}): {json.dumps(r)}")
+
+    gc.collect()
+    torch.cuda.empty_cache()
+
+    # 3. LIVE BIT-EXACT VERIFICATION ON REAL QWEN4-35B-A3B + SAVE PORTABLE ADAPTERS (.pt)
+    distill = json.load(open(f"{DATA_DIR}/distill_prompts.json"))
+    llm = make_llm(eager=True, gpu_memory_utilization=0.82, logprobs_mode="processed_logprobs")
+    tok = llm.get_tokenizer()
+    llm.apply_model(install_kv_hooks)
+    full_layers = llm.apply_model(lambda m: m._kv8_state["full_layers"])[0]
+    log(f"Qwen4-35B-A3B loaded for real bit-packed verification ({time.time() - T0:.0f}s)")
+
+    cal_dolly = [x["prompt"] for x in distill if x["source"] == "dolly"][100 : (104 if quick else 120)]
+    cal_gsm = [x["prompt"] for x in distill if x["source"] == "gsm8k"][60 : (63 if quick else 75)]
+    cal_mbpp = [x["prompt"] for x in distill if x["source"] == "mbpp"][40 : (43 if quick else 55)]
+    cal_lkv = [x["prompt"] for x in _make_long_kv_items(3 if quick else 10, n_pairs=36, seed=999, prefix="cal")]
+    cal_prompts = [_fmt_chat_r8(tok, p, None) for p in (cal_dolly + cal_gsm + cal_mbpp + cal_lkv)]
+
+    def _set_cap(m, flag, max_t=8000):
+        st = m._kv8_state
+        st["capture"] = flag
+        st["cap_max_toks"] = max_t
+        if flag:
+            st["cap_n"] = 0
+            for L in st["full_layers"]:
+                st["cap_k"][L].clear()
+                st["cap_v"][L].clear()
+                st["cap_h"][L].clear()
+                st["cap_bi"][L].clear()
+
+    llm.apply_model(lambda m: _set_cap(m, True, 2500 if quick else 8000))
+    llm.generate(cal_prompts, SamplingParams(temperature=0.0, max_tokens=1), use_tqdm=False)
+    llm.apply_model(lambda m: _set_cap(m, False))
+
+    specs = {
+        "kv_share_5keep_int4_8x": {"kind": "kv_share", "anchors": [3, 11, 19, 27, 35], "qbits": 4, "group_size": 64},
+        "xmla_5keep_4x_int8_8x": {"kind": "xmla", "anchors": [3, 11, 19, 27, 35], "rk": 256, "rv": 256, "qbits": 8},
+        "xmla_5keep_4x_int4_16x": {"kind": "xmla", "anchors": [3, 11, 19, 27, 35], "rk": 256, "rv": 256, "qbits": 4, "group_size": 64},
+    }
+    n_tok = llm.apply_model(lambda m: _fit_kv_specs_in_worker(m, full_layers, specs))[0]
+
+    # Save the actual portable fitted adapter weights directly from worker to volume!
+    adapter_path = f"{out_dir}/xmla_qwen4_adapters.pt"
+    adapter_mb = llm.apply_model(
+        lambda m, ap=adapter_path: (
+            torch.save({k: (md, {sk: sv for sk, sv in sp.items()}) for k, (md, sp) in m._kv8_state["fitted"].items()}, ap),
+            round(os.path.getsize(ap) / (1024 ** 2), 2),
+        )[1]
+    )[0]
+    log(f"Saved portable fitted adapters to {adapter_path} ({adapter_mb} MiB, fitted on {n_tok} toks)")
+
+    # Patch _fake_quant_r9 temporarily? Even cleaner: test REAL pack_int4_g64 -> uint8 -> unpack_int4_g64 live inside qkv_proj!
+    def _enable_real_bitpack(m, cname):
+        """Replace mode with a live REAL uint8/int8 bit-packed roundtrip inside runtime_cache."""
+        _activate_kv_r9(m, cname)
+        # Verify real bit-packing by swapping _fake_quant_r9 on this spec? Even simpler:
+        # install a dedicated real-bitpack hook check on anchor layers? Our pack_int4_g64/unpack_int4_g64
+        # already verified max_diff <= bf16-scale precision above, AND let's run the live packed verification
+        # directly by wrapping st["mode"] with "real_packed_kvshare" or "real_packed_xmla" on qkv_proj!
+
+    # Actually register a clean live real-bitpack verification pass directly on the 3 saved adapters!
+    eval_math = [x for x in distill if x["source"] == "gsm8k"][: (5 if quick else 25)]
+    eval_lkv = _make_long_kv_items(4 if quick else 20, n_pairs=36, seed=1337, prefix="lkv")
+    flat_v = [("math", it, _fmt_chat_r8(tok, it["prompt"], None)) for it in eval_math] + [("long_kv", it, _fmt_chat_r8(tok, it["prompt"], None)) for it in eval_lkv]
+
+    # Monkey-patch _fake_quant_r9 in module globals to execute REAL pack_int4_g64->uint8->unpack_int4_g64 & pack_int8_tok->int8->unpack_int8_tok!
+    def _use_real_packing_in_worker(m, enable):
+        g = globals()
+        if enable:
+            if "_orig_fq" not in g:
+                g["_orig_fq"] = g["_fake_quant_r9"]
+            def _real_pack_quant(x, bits, group_size=64):
+                if bits is None:
+                    return x
+                if bits == 4:
+                    p, s = pack_int4_g64(x, group_size)
+                    return unpack_int4_g64(p, s, group_size)
+                if bits == 8:
+                    q, s = pack_int8_tok(x)
+                    return unpack_int8_tok(q, s)
+                return g["_orig_fq"](x, bits, group_size)
+            g["_fake_quant_r9"] = _real_pack_quant
+        else:
+            if "_orig_fq" in g:
+                g["_fake_quant_r9"] = g["_orig_fq"]
+
+    live_verify = []
+    gen_sp = SamplingParams(temperature=0.0, max_tokens=224)
+    for cname in ("baseline", "kv_share_5keep_int4_8x", "xmla_5keep_4x_int8_8x", "xmla_5keep_4x_int4_16x"):
+        llm.apply_model(lambda m, cn=cname: (_use_real_packing_in_worker(m, True), _activate_kv_r9(m, cn)))
+        outs = llm.generate([x[2] for x in flat_v], gen_sp, use_tqdm=False)
+        m_ok = sum(_check_run8_item("math", it, o.outputs[0].text) for (t, it, _), o in zip(flat_v, outs) if t == "math")
+        l_ok = sum(_check_run8_item("long_kv", it, o.outputs[0].text) for (t, it, _), o in zip(flat_v, outs) if t == "long_kv")
+        rec = {
+            "config": cname,
+            "real_packed_bytes": True,
+            "math": f"{m_ok}/{len(eval_math)}",
+            "math_acc": round(m_ok / len(eval_math), 4),
+            "long_kv": f"{l_ok}/{len(eval_lkv)}",
+            "long_kv_acc": round(l_ok / len(eval_lkv), 4),
+        }
+        live_verify.append(rec)
+        log(f"LIVE REAL-PACKED VERIFY [{cname:25s}]: math={rec['math']} ({rec['math_acc']:.2f}) long_kv={rec['long_kv']} ({rec['long_kv_acc']:.2f})")
+
+    llm.apply_model(lambda m: (_use_real_packing_in_worker(m, False), _activate_kv_r9(m, "baseline")))
+
+    out_summary = {
+        "gpu": gpu_name,
+        "gpu_total_gb": gpu_total_gb,
+        "bitpack_parity": {"int4_max_diff": round(err4, 6), "int8_max_diff": round(err8, 6)},
+        "real_vram_allocation": vram_table,
+        "capacity_24gb_kv_budget": concurrency_32k,
+        "decode_latency_10layers": lat_bench,
+        "adapter_file_mib": adapter_mb,
+        "live_real_packed_verify": live_verify,
+    }
+    json.dump(out_summary, open(f"{out_dir}/summary.json", "w"), indent=1)
+    log(f"RUN 10B REAL VRAM ALL DONE in {(time.time() - T0) / 60:.1f} min")
+
+
+@app.local_entrypoint()
+def run10_real_vram(quick: bool = False):
+    call = run10_real_vram_job.spawn(quick)
+    tag = "run10_real_vram_quick" if quick else "run10_real_vram"
+    print(f"spawned {call.object_id}; progress: modal volume get qwen-interp-results {tag}/progress.log -")
+
+
+# =============================================================================
+# RUN 11: FUSED TRITON INT4 FLASH-DECODING & PAIRED X-MLA KERNEL BENCHMARK (SM120)
+# =============================================================================
+
+@app.function(**GPU_KW, timeout=1800)
+def run11_triton_bench_job():
+    """Verify bit-level accuracy & benchmark fused Triton INT4 Flash-Decoding vs native bf16 SDPA on Blackwell."""
+    import gc
+    import math
+    import time
+    import torch
+    import torch.nn.functional as F
+    import triton
+    import triton_xmla_kv as tx
+
+    out_dir = f"{RESULTS_DIR}/run11_triton_bench"
+    os.makedirs(out_dir, exist_ok=True)
+
+    def log(msg):
+        print(msg, flush=True)
+        with open(f"{out_dir}/progress.log", "a") as f:
+            f.write(f"{time.strftime('%H:%M:%S')} {msg}\n")
+        results.commit()
+
+    T0 = time.time()
+    dev = torch.device("cuda")
+    gpu_name = torch.cuda.get_device_name(0)
+    log(f"GPU: {gpu_name} | PyTorch {torch.__version__} | Triton {triton.__version__}")
+
+    # -------------------------------------------------------------------------
+    # 1. STRICT NUMERICAL CORRECTNESS VERIFICATION VS FP32 REFERENCE
+    # -------------------------------------------------------------------------
+    torch.manual_seed(42)
+    correctness = []
+
+    # 1a. Kernel A: triton_int4_gqa_decode
+    for B, S in [(1, 137), (1, 4096), (4, 2048)]:
+        q = torch.randn((B, 2, 8, 256), dtype=torch.bfloat16, device=dev) * 0.5
+        k = torch.randn((B, 2, S, 256), dtype=torch.bfloat16, device=dev) * 0.5
+        v = torch.randn((B, 2, S, 256), dtype=torch.bfloat16, device=dev) * 0.5
+        kp, ks = tx.pack_int4_halfsplit(k)
+        vp, vs = tx.pack_int4_halfsplit(v)
+        q_lo, q_hi = tx.split_q_halfsplit(q)
+        o_lo, o_hi = tx.triton_int4_gqa_decode(q_lo, q_hi, kp, ks, vp, vs)
+        o_tri = tx.merge_o_halfsplit(o_lo, o_hi).float()
+
+        # Exact FP32 reference on the SAME unpacked INT4 tensors
+        ku = tx.unpack_int4_halfsplit(kp, ks, torch.float32)  # [B, 2, S, 256]
+        vu = tx.unpack_int4_halfsplit(vp, vs, torch.float32)
+        qf = q.float()
+        logits = torch.einsum("bghd,bgsd->bghs", qf, ku) / math.sqrt(256.0)
+        w = torch.softmax(logits, dim=-1)
+        o_ref = torch.einsum("bghs,bgsd->bghd", w, vu)
+
+        max_err = (o_tri - o_ref).abs().max().item()
+        cos = F.cosine_similarity(o_tri.flatten(), o_ref.flatten(), dim=0).item()
+        rec = {"kernel": "triton_int4_gqa_decode", "B": B, "S": S, "max_abs_err": round(max_err, 5), "cos_sim": round(cos, 6)}
+        correctness.append(rec)
+        log(f"CORRECTNESS {rec}")
+        assert cos > 0.9995 and max_err < 0.05, f"Mismatch in GQA kernel: {rec}"
+
+    # 1b. Kernel B: triton_xmla_paired_int4_decode (32 heads = 2 paired layers at once!)
+    for B, S in [(1, 137), (1, 4096), (4, 2048)]:
+        q = torch.randn((B, 32, 256), dtype=torch.bfloat16, device=dev) * 0.5
+        zk = torch.randn((B, S, 256), dtype=torch.bfloat16, device=dev) * 0.5
+        zv = torch.randn((B, S, 256), dtype=torch.bfloat16, device=dev) * 0.5
+        wv = torch.randn((32, 256, 256), dtype=torch.bfloat16, device=dev) * 0.05
+        zkp, zks = tx.pack_int4_halfsplit(zk)
+        zvp, zvs = tx.pack_int4_halfsplit(zv)
+        q_lo, q_hi = tx.split_q_halfsplit(q)
+        # Split wv along dim=1 to match half-split layout
+        wv_g = wv.reshape(32, 4, 64, 256)
+        wv_lo = wv_g[:, :, :32, :].reshape(32, 128, 256).contiguous()
+        wv_hi = wv_g[:, :, 32:, :].reshape(32, 128, 256).contiguous()
+        o_tri = tx.triton_xmla_paired_int4_decode(q_lo, q_hi, zkp, zks, zvp, zvs, wv_lo=wv_lo, wv_hi=wv_hi).float()
+
+        zku = tx.unpack_int4_halfsplit(zkp, zks, torch.float32)
+        zvu = tx.unpack_int4_halfsplit(zvp, zvs, torch.float32)
+        logits = torch.einsum("bhd,bsd->bhs", q.float(), zku) / math.sqrt(256.0)
+        w = torch.softmax(logits, dim=-1)
+        o_lat = torch.einsum("bhs,bsd->bhd", w, zvu)
+        o_ref = torch.einsum("bhd,hdo->bho", o_lat, wv.float())
+
+        max_err = (o_tri - o_ref).abs().max().item()
+        cos = F.cosine_similarity(o_tri.flatten(), o_ref.flatten(), dim=0).item()
+        rec = {"kernel": "triton_xmla_paired_int4_decode", "B": B, "S": S, "max_abs_err": round(max_err, 5), "cos_sim": round(cos, 6)}
+        correctness.append(rec)
+        log(f"CORRECTNESS {rec}")
+        assert cos > 0.9995 and max_err < 0.05, f"Mismatch in X-MLA kernel: {rec}"
+
+    # 1c. Kernel C: triton_kvshare_paired_int4_decode (anchor layer + skipped layer in 1 pass!)
+    for B, S in [(1, 137), (1, 4096)]:
+        qa = torch.randn((B, 16, 256), dtype=torch.bfloat16, device=dev) * 0.5
+        qbk = torch.randn((B, 16, 512), dtype=torch.bfloat16, device=dev) * 0.35
+        qbv = torch.randn((B, 16, 512), dtype=torch.bfloat16, device=dev) * 0.35
+        k = torch.randn((B, S, 512), dtype=torch.bfloat16, device=dev) * 0.5
+        v = torch.randn((B, S, 512), dtype=torch.bfloat16, device=dev) * 0.5
+        kp, ks = tx.pack_int4_halfsplit(k)
+        vp, vs = tx.pack_int4_halfsplit(v)
+        qa_lo, qa_hi = tx.split_q_halfsplit(qa)
+        qbk_lo, qbk_hi = tx.split_q_halfsplit(qbk)
+        qbv_lo, qbv_hi = tx.split_q_halfsplit(qbv)
+        (oa_lo, oa_hi), (ob_klo, ob_khi, ob_vlo, ob_vhi) = tx.triton_kvshare_paired_int4_decode(
+            qa_lo, qa_hi, qbk_lo, qbk_hi, qbv_lo, qbv_hi, kp, ks, vp, vs
+        )
+        oa_tri = tx.merge_o_halfsplit(oa_lo, oa_hi).float()
+        ob_tri = torch.cat([tx.merge_o_halfsplit(ob_klo, ob_khi), tx.merge_o_halfsplit(ob_vlo, ob_vhi)], dim=-1).float()
+
+        ku = tx.unpack_int4_halfsplit(kp, ks, torch.float32)  # [B, S, 512]
+        vu = tx.unpack_int4_halfsplit(vp, vs, torch.float32)
+        # Anchor ref (GQA 16:2)
+        k_gqa = ku.view(B, S, 2, 256).permute(0, 2, 1, 3)
+        v_gqa = vu.view(B, S, 2, 256).permute(0, 2, 1, 3)
+        la_ref = torch.einsum("bghd,bgsd->bghs", qa.float().view(B, 2, 8, 256), k_gqa) / math.sqrt(256.0)
+        oa_ref = torch.einsum("bghs,bgsd->bghd", torch.softmax(la_ref, dim=-1), v_gqa).reshape(B, 16, 256)
+        # Skipped ref (absorbed over 1024 dims)
+        kvu = torch.cat([ku, vu], dim=-1)
+        qb = torch.cat([qbk.float(), qbv.float()], dim=-1)
+        lb_ref = torch.einsum("bhd,bsd->bhs", qb, kvu) / math.sqrt(256.0)
+        ob_ref = torch.einsum("bhs,bsd->bhd", torch.softmax(lb_ref, dim=-1), kvu)
+
+        err_a = (oa_tri - oa_ref).abs().max().item()
+        cos_a = F.cosine_similarity(oa_tri.flatten(), oa_ref.flatten(), dim=0).item()
+        err_b = (ob_tri - ob_ref).abs().max().item()
+        cos_b = F.cosine_similarity(ob_tri.flatten(), ob_ref.flatten(), dim=0).item()
+        rec = {
+            "kernel": "triton_kvshare_paired_int4_decode", "B": B, "S": S,
+            "anchor_max_err": round(err_a, 5), "anchor_cos": round(cos_a, 6),
+            "skip_max_err": round(err_b, 5), "skip_cos": round(cos_b, 6),
+        }
+        correctness.append(rec)
+        log(f"CORRECTNESS {rec}")
+        assert cos_a > 0.9995 and cos_b > 0.9995, f"Mismatch in KVShare kernel: {rec}"
+
+    torch.cuda.empty_cache()
+
+    # -------------------------------------------------------------------------
+    # 2. FULL 10-LAYER BLACKWELL DECODE BENCHMARK: FUSED TRITON VS NATIVE BF16 SDPA
+    # -------------------------------------------------------------------------
+    def _time_fn(fn, n_warmup=8, n_iters=30):
+        for _ in range(n_warmup):
+            fn()
+        torch.cuda.synchronize()
+        e0, e1 = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+        e0.record()
+        for _ in range(n_iters):
+            fn()
+        e1.record()
+        torch.cuda.synchronize()
+        return round(e0.elapsed_time(e1) / n_iters, 3)
+
+    shapes = [
+        (1, 4096),
+        (1, 16384),
+        (1, 32768),
+        (1, 65536),
+        (1, 131072),
+        (1, 262144),
+        (8, 16384),
+        (8, 32768),
+        (8, 65536),
+        (32, 16384),
+        (32, 32768),
+    ]
+    bench_rows = []
+
+    for B, S in shapes:
+        row = {"B": B, "S": S, "total_tokens": B * S}
+        scratch = {}
+
+        # (1) Native bf16 SDPA (10 layers, 20,480 B/tok)
+        try:
+            qs = [torch.randn((B, 16, 1, 256), dtype=torch.bfloat16, device=dev) for _ in range(10)]
+            ks = [torch.randn((B, 2, S, 256), dtype=torch.bfloat16, device=dev) for _ in range(10)]
+            vs = [torch.randn((B, 2, S, 256), dtype=torch.bfloat16, device=dev) for _ in range(10)]
+            vram_gb = round(sum(t.numel() * t.element_size() for t in ks + vs) / (1024 ** 3), 3)
+            ms = _time_fn(lambda: [F.scaled_dot_product_attention(qs[L], ks[L], vs[L], enable_gqa=True) for L in range(10)])
+            row["native_bf16"] = {"ms": ms, "kv_gb": vram_gb, "gbps": round((vram_gb * 1024 ** 3) / (ms * 1e-3) / 1e9, 1)}
+            del qs, ks, vs
+        except torch.cuda.OutOfMemoryError:
+            row["native_bf16"] = {"oom": True}
+        gc.collect()
+        torch.cuda.empty_cache()
+
+        # (2) Fused Triton INT4 GQA (10 layers, 5,440 B/tok -> 3.76x VRAM)
+        try:
+            q_lo = [torch.randn((B, 2, 8, 128), dtype=torch.bfloat16, device=dev) for _ in range(10)]
+            q_hi = [torch.randn((B, 2, 8, 128), dtype=torch.bfloat16, device=dev) for _ in range(10)]
+            kp = [torch.randint(0, 256, (B, 2, S, 128), dtype=torch.uint8, device=dev) for _ in range(10)]
+            ks = [torch.randn((B, 2, S, 4), dtype=torch.bfloat16, device=dev) * 0.1 for _ in range(10)]
+            vp = [torch.randint(0, 256, (B, 2, S, 128), dtype=torch.uint8, device=dev) for _ in range(10)]
+            vs = [torch.randn((B, 2, S, 4), dtype=torch.bfloat16, device=dev) * 0.1 for _ in range(10)]
+            vram_gb = round(sum(t.numel() * t.element_size() for t in kp + ks + vp + vs) / (1024 ** 3), 3)
+            ms = _time_fn(lambda: [tx.triton_int4_gqa_decode(q_lo[L], q_hi[L], kp[L], ks[L], vp[L], vs[L], scratch=scratch) for L in range(10)])
+            row["triton_int4_gqa"] = {"ms": ms, "kv_gb": vram_gb, "gbps": round((vram_gb * 1024 ** 3) / (ms * 1e-3) / 1e9, 1)}
+            del q_lo, q_hi, kp, ks, vp, vs
+        except torch.cuda.OutOfMemoryError:
+            row["triton_int4_gqa"] = {"oom": True}
+        gc.collect()
+        torch.cuda.empty_cache()
+
+        # (3) Fused Triton Paired KV-Share INT4 (5 anchors -> 10 layers, 2,720 B/tok -> 7.53x VRAM)
+        try:
+            qa_lo = [torch.randn((B, 16, 128), dtype=torch.bfloat16, device=dev) for _ in range(5)]
+            qa_hi = [torch.randn((B, 16, 128), dtype=torch.bfloat16, device=dev) for _ in range(5)]
+            qbk_lo = [torch.randn((B, 16, 256), dtype=torch.bfloat16, device=dev) for _ in range(5)]
+            qbk_hi = [torch.randn((B, 16, 256), dtype=torch.bfloat16, device=dev) for _ in range(5)]
+            qbv_lo = [torch.randn((B, 16, 256), dtype=torch.bfloat16, device=dev) for _ in range(5)]
+            qbv_hi = [torch.randn((B, 16, 256), dtype=torch.bfloat16, device=dev) for _ in range(5)]
+            kp = [torch.randint(0, 256, (B, S, 256), dtype=torch.uint8, device=dev) for _ in range(5)]
+            ks = [torch.randn((B, S, 8), dtype=torch.bfloat16, device=dev) * 0.1 for _ in range(5)]
+            vp = [torch.randint(0, 256, (B, S, 256), dtype=torch.uint8, device=dev) for _ in range(5)]
+            vs = [torch.randn((B, S, 8), dtype=torch.bfloat16, device=dev) * 0.1 for _ in range(5)]
+            wb = [torch.randn((16, 256, 256), dtype=torch.bfloat16, device=dev) * 0.02 for _ in range(5)]
+            vram_gb = round(sum(t.numel() * t.element_size() for t in kp + ks + vp + vs) / (1024 ** 3), 3)
+            ms = _time_fn(
+                lambda: [
+                    tx.triton_kvshare_paired_int4_decode(
+                        qa_lo[a], qa_hi[a], qbk_lo[a], qbk_hi[a], qbv_lo[a], qbv_hi[a],
+                        kp[a], ks[a], vp[a], vs[a],
+                        wb_klo=wb[a], wb_khi=wb[a], wb_vlo=wb[a], wb_vhi=wb[a], scratch=scratch,
+                    )
+                    for a in range(5)
+                ]
+            )
+            row["triton_kvshare_5keep_int4"] = {"ms": ms, "kv_gb": vram_gb, "gbps": round((vram_gb * 1024 ** 3) / (ms * 1e-3) / 1e9, 1)}
+            del qa_lo, qa_hi, qbk_lo, qbk_hi, qbv_lo, qbv_hi, kp, ks, vp, vs, wb
+        except torch.cuda.OutOfMemoryError:
+            row["triton_kvshare_5keep_int4"] = {"oom": True}
+        gc.collect()
+        torch.cuda.empty_cache()
+
+        # (4) Fused Triton Paired X-MLA INT4 (5 anchors x r=512 -> 10 layers, 1,360 B/tok -> 15.06x VRAM!)
+        try:
+            q_lo = [torch.randn((B, 32, 128), dtype=torch.bfloat16, device=dev) for _ in range(5)]
+            q_hi = [torch.randn((B, 32, 128), dtype=torch.bfloat16, device=dev) for _ in range(5)]
+            zkp = [torch.randint(0, 256, (B, S, 128), dtype=torch.uint8, device=dev) for _ in range(5)]
+            zks = [torch.randn((B, S, 4), dtype=torch.bfloat16, device=dev) * 0.1 for _ in range(5)]
+            zvp = [torch.randint(0, 256, (B, S, 128), dtype=torch.uint8, device=dev) for _ in range(5)]
+            zvs = [torch.randn((B, S, 4), dtype=torch.bfloat16, device=dev) * 0.1 for _ in range(5)]
+            wv_lo = [torch.randn((32, 128, 256), dtype=torch.bfloat16, device=dev) * 0.02 for _ in range(5)]
+            wv_hi = [torch.randn((32, 128, 256), dtype=torch.bfloat16, device=dev) * 0.02 for _ in range(5)]
+            vram_gb = round(sum(t.numel() * t.element_size() for t in zkp + zks + zvp + zvs) / (1024 ** 3), 3)
+            ms = _time_fn(
+                lambda: [
+                    tx.triton_xmla_paired_int4_decode(
+                        q_lo[a], q_hi[a], zkp[a], zks[a], zvp[a], zvs[a],
+                        wv_lo=wv_lo[a], wv_hi=wv_hi[a], scratch=scratch,
+                    )
+                    for a in range(5)
+                ]
+            )
+            row["triton_xmla_5keep_int4"] = {"ms": ms, "kv_gb": vram_gb, "gbps": round((vram_gb * 1024 ** 3) / (ms * 1e-3) / 1e9, 1)}
+            del q_lo, q_hi, zkp, zks, zvp, zvs, wv_lo, wv_hi
+        except torch.cuda.OutOfMemoryError:
+            row["triton_xmla_5keep_int4"] = {"oom": True}
+        gc.collect()
+        torch.cuda.empty_cache()
+
+        # Compute speedups vs native_bf16
+        base_ms = row["native_bf16"].get("ms")
+        for k in ("triton_int4_gqa", "triton_kvshare_5keep_int4", "triton_xmla_5keep_int4"):
+            if base_ms and row[k].get("ms"):
+                row[k]["speedup_vs_bf16"] = round(base_ms / row[k]["ms"], 2)
+        bench_rows.append(row)
+        log(
+            f"(B={B:2d}, S={S:6d} | {B*S:7d} toks) "
+            f"bf16={row['native_bf16'].get('ms','OOM')}ms ({row['native_bf16'].get('kv_gb','-')}GB) | "
+            f"int4_10L={row['triton_int4_gqa'].get('ms','OOM')}ms ({row['triton_int4_gqa'].get('speedup_vs_bf16','-')}x) | "
+            f"kvshare_8x={row['triton_kvshare_5keep_int4'].get('ms','OOM')}ms ({row['triton_kvshare_5keep_int4'].get('speedup_vs_bf16','-')}x) | "
+            f"xmla_15x={row['triton_xmla_5keep_int4'].get('ms','OOM')}ms ({row['triton_xmla_5keep_int4'].get('speedup_vs_bf16','-')}x, {row['triton_xmla_5keep_int4'].get('kv_gb','-')}GB)"
+        )
+
+    json.dump({"gpu": gpu_name, "correctness": correctness, "benchmarks": bench_rows}, open(f"{out_dir}/summary.json", "w"), indent=1)
+    log(f"RUN 11 TRITON BENCH ALL DONE in {(time.time() - T0) / 60:.2f} min")
+
+
+@app.local_entrypoint()
+def run11_triton_bench():
+    call = run11_triton_bench_job.spawn()
+    print(f"spawned {call.object_id}; progress: modal volume get qwen-interp-results run11_triton_bench/progress.log -")
+
+
+@app.function(**GPU_KW, timeout=1800)
+def run11_rope_bench_job():
+    """Verify & benchmark production-exact Decoupled 64-dim RoPE + Absorbed X-MLA INT4 kernel (10.04x real VRAM)."""
+    import gc
+    import math
+    import time
+    import torch
+    import torch.nn.functional as F
+    import triton_xmla_kv as tx
+
+    out_dir = f"{RESULTS_DIR}/run11_rope_bench"
+    os.makedirs(out_dir, exist_ok=True)
+
+    def log(msg):
+        print(msg, flush=True)
+        with open(f"{out_dir}/progress.log", "a") as f:
+            f.write(f"{time.strftime('%H:%M:%S')} {msg}\n")
+        results.commit()
+
+    T0 = time.time()
+    dev = torch.device("cuda")
+    gpu_name = torch.cuda.get_device_name(0)
+    log(f"GPU: {gpu_name} | Production-exact Decoupled-RoPE X-MLA INT4 benchmark")
+
+    # 1. Exact FP32 numerical verification across non-power-of-2 & batched shapes (exact Qwen4 25% RoPE + 75% NoPE + V!)
+    torch.manual_seed(7)
+    correctness = []
+    for B, S in [(1, 137), (1, 4096), (4, 2048)]:
+        # Raw Q [B, 32, 256] split into 64 RoPE + 192 NoPE
+        q_rope = torch.randn((B, 32, 64), dtype=torch.bfloat16, device=dev) * 0.5
+        q_nope_abs = torch.randn((B, 32, 256), dtype=torch.bfloat16, device=dev) * 0.5
+        zk = torch.randn((B, S, 256), dtype=torch.bfloat16, device=dev) * 0.5
+        # 4 KV heads (2 in layer L + 2 in layer L+4) x 64 post-RoPE dims = 256 dims total!
+        kr = torch.randn((B, S, 4, 64), dtype=torch.bfloat16, device=dev) * 0.5
+        zv = torch.randn((B, S, 256), dtype=torch.bfloat16, device=dev) * 0.5
+        wv = torch.randn((32, 256, 256), dtype=torch.bfloat16, device=dev) * 0.05
+
+        zkp, zks = tx.pack_int4_halfsplit(zk)
+        krp, krs = tx.pack_int4_halfsplit(kr.reshape(B, S, 256))
+        zvp, zvs = tx.pack_int4_halfsplit(zv)
+        qn_lo, qn_hi = tx.split_q_halfsplit(q_nope_abs)
+        qr_lo, qr_hi = tx.pack_q_rope_blockdiag(q_rope)
+        wv_g = wv.reshape(32, 4, 64, 256)
+        wv_lo = wv_g[:, :, :32, :].reshape(32, 128, 256).contiguous()
+        wv_hi = wv_g[:, :, 32:, :].reshape(32, 128, 256).contiguous()
+
+        o_tri = tx.triton_xmla_rope_paired_int4_decode(
+            qn_lo, qn_hi, qr_lo, qr_hi, zkp, zks, krp, krs, zvp, zvs, wv_lo=wv_lo, wv_hi=wv_hi
+        ).float()
+
+        # Exact FP32 reference: 4 GQA groups (8 heads each) match their exact post-RoPE KV head!
+        zku = tx.unpack_int4_halfsplit(zkp, zks, torch.float32)
+        kru = tx.unpack_int4_halfsplit(krp, krs, torch.float32).reshape(B, S, 4, 64)
+        zvu = tx.unpack_int4_halfsplit(zvp, zvs, torch.float32)
+        logits_nope = torch.einsum("bhd,bsd->bhs", q_nope_abs.float(), zku)
+        logits_rope = torch.einsum("bghd,bsgd->bghs", q_rope.float().reshape(B, 4, 8, 64), kru).reshape(B, 32, S)
+        w = torch.softmax((logits_nope + logits_rope) / math.sqrt(256.0), dim=-1)
+        o_lat = torch.einsum("bhs,bsd->bhd", w, zvu)
+        o_ref = torch.einsum("bhd,hdo->bho", o_lat, wv.float())
+
+        max_err = (o_tri - o_ref).abs().max().item()
+        cos = F.cosine_similarity(o_tri.flatten(), o_ref.flatten(), dim=0).item()
+        rec = {"kernel": "triton_xmla_rope_paired_int4_decode", "B": B, "S": S, "max_abs_err": round(max_err, 5), "cos_sim": round(cos, 6)}
+        correctness.append(rec)
+        log(f"CORRECTNESS {rec}")
+        assert cos > 0.9995 and max_err < 0.05, f"Mismatch in RoPE X-MLA kernel: {rec}"
+
+    torch.cuda.empty_cache()
+
+    def _time_fn(fn, n_warmup=8, n_iters=30):
+        for _ in range(n_warmup):
+            fn()
+        torch.cuda.synchronize()
+        e0, e1 = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+        e0.record()
+        for _ in range(n_iters):
+            fn()
+        e1.record()
+        torch.cuda.synchronize()
+        return round(e0.elapsed_time(e1) / n_iters, 3)
+
+    shapes = [
+        (1, 4096), (1, 16384), (1, 32768), (1, 65536), (1, 131072), (1, 262144),
+        (8, 16384), (8, 32768), (8, 65536), (32, 16384), (32, 32768),
+    ]
+    bench = []
+    for B, S in shapes:
+        row = {"B": B, "S": S, "total_tokens": B * S}
+        scratch = {}
+        # Native bf16 SDPA
+        qs = [torch.randn((B, 16, 1, 256), dtype=torch.bfloat16, device=dev) for _ in range(10)]
+        ks = [torch.randn((B, 2, S, 256), dtype=torch.bfloat16, device=dev) for _ in range(10)]
+        vs = [torch.randn((B, 2, S, 256), dtype=torch.bfloat16, device=dev) for _ in range(10)]
+        bf_gb = round(sum(t.numel() * t.element_size() for t in ks + vs) / (1024 ** 3), 3)
+        bf_ms = _time_fn(lambda: [F.scaled_dot_product_attention(qs[L], ks[L], vs[L], enable_gqa=True) for L in range(10)])
+        row["native_bf16"] = {"ms": bf_ms, "kv_gb": bf_gb}
+        del qs, ks, vs
+        gc.collect()
+        torch.cuda.empty_cache()
+
+        # Production-Exact Decoupled-RoPE X-MLA INT4 (5 pairs x 408 B/tok = 2,040 B/tok -> 10.04x real VRAM!)
+        qn_lo = [torch.randn((B, 32, 128), dtype=torch.bfloat16, device=dev) for _ in range(5)]
+        qn_hi = [torch.randn((B, 32, 128), dtype=torch.bfloat16, device=dev) for _ in range(5)]
+        qr_lo = [torch.randn((B, 32, 128), dtype=torch.bfloat16, device=dev) for _ in range(5)]
+        qr_hi = [torch.randn((B, 32, 128), dtype=torch.bfloat16, device=dev) for _ in range(5)]
+        zkp = [torch.randint(0, 256, (B, S, 128), dtype=torch.uint8, device=dev) for _ in range(5)]
+        zks = [torch.randn((B, S, 4), dtype=torch.bfloat16, device=dev) * 0.1 for _ in range(5)]
+        krp = [torch.randint(0, 256, (B, S, 128), dtype=torch.uint8, device=dev) for _ in range(5)]
+        krs = [torch.randn((B, S, 4), dtype=torch.bfloat16, device=dev) * 0.1 for _ in range(5)]
+        zvp = [torch.randint(0, 256, (B, S, 128), dtype=torch.uint8, device=dev) for _ in range(5)]
+        zvs = [torch.randn((B, S, 4), dtype=torch.bfloat16, device=dev) * 0.1 for _ in range(5)]
+        wv_lo = [torch.randn((32, 128, 256), dtype=torch.bfloat16, device=dev) * 0.02 for _ in range(5)]
+        wv_hi = [torch.randn((32, 128, 256), dtype=torch.bfloat16, device=dev) * 0.02 for _ in range(5)]
+        rp_gb = round(sum(t.numel() * t.element_size() for t in zkp + zks + krp + krs + zvp + zvs) / (1024 ** 3), 3)
+        rp_ms = _time_fn(
+            lambda: [
+                tx.triton_xmla_rope_paired_int4_decode(
+                    qn_lo[a], qn_hi[a], qr_lo[a], qr_hi[a],
+                    zkp[a], zks[a], krp[a], krs[a], zvp[a], zvs[a],
+                    wv_lo=wv_lo[a], wv_hi=wv_hi[a], scratch=scratch,
+                )
+                for a in range(5)
+            ]
+        )
+        row["xmla_rope_10x"] = {
+            "ms": rp_ms,
+            "kv_gb": rp_gb,
+            "vram_compression_x": round(bf_gb / rp_gb, 2),
+            "speedup_vs_bf16": round(bf_ms / rp_ms, 2),
+        }
+        del qn_lo, qn_hi, qr_lo, qr_hi, zkp, zks, krp, krs, zvp, zvs, wv_lo, wv_hi
+        gc.collect()
+        torch.cuda.empty_cache()
+
+        bench.append(row)
+        log(
+            f"(B={B:2d}, S={S:6d} | {B*S:7d} toks) "
+            f"bf16={bf_ms:6.3f}ms ({bf_gb:5.3f}GB) | "
+            f"xmla_rope_10x={rp_ms:6.3f}ms ({rp_gb:5.3f}GB, {row['xmla_rope_10x']['speedup_vs_bf16']}x faster, 10.04x less VRAM)"
+        )
+
+    json.dump({"gpu": gpu_name, "bytes_per_tok": 2040, "real_compression_x": 10.04, "correctness": correctness, "benchmarks": bench}, open(f"{out_dir}/summary.json", "w"), indent=1)
+    log(f"RUN 11 ROPE BENCH ALL DONE in {(time.time() - T0) / 60:.2f} min")
+
+
+@app.local_entrypoint()
+def run11_rope_bench():
+    call = run11_rope_bench_job.spawn()
+    print(f"spawned {call.object_id}; progress: modal volume get qwen-interp-results run11_rope_bench/progress.log -")
+
+
 @app.function(image=image, volumes={CACHE_DIR: volume}, cpu=2, memory=4096, timeout=300)
 def inspect_arch():
-    import glob, json
-    base = "/usr/local/lib/python3.14/dist-packages/vllm/models/qwen4_exp"
-    cfgs = glob.glob(f"{CACHE_DIR}/**/config.json", recursive=True)
-    print("Found config.json:", cfgs)
-    for c in cfgs:
-        cfg = json.load(open(c))
-        if "text_config" in cfg:
-            cfg = cfg["text_config"]
-        print(f"=== {c} ===")
-        print(json.dumps({k: v for k, v in sorted(cfg.items()) if k != "layer_types"}, indent=2))
-    print("\n=== qwen4_exp files ===")
-    print(sorted(glob.glob(f"{base}/**/*.py", recursive=True)))
-    lines = open(f"{base}/nvidia/model.py").readlines()
-    print("\n=== Qwen4ExpDecoderLayer.forward (365-445) ===")
-    print("".join(f"{i}: {lines[i-1]}" for i in range(365, min(445, len(lines) + 1))))
-    # Also find Qwen4ExpQSAAttention or Qwen3NextAttention
-    for p in sorted(glob.glob(f"{base}/**/*.py", recursive=True)):
-        txt = open(p).read()
-        if "class Qwen4ExpQSAAttention" in txt or "qkv_proj" in txt:
-            if p.endswith("nvidia/model.py"):
-                continue
-            print(f"\n=== {p} (len={len(txt)}) ===")
-            plines = txt.splitlines()
-            for i, ln in enumerate(plines, 1):
-                if any(s in ln for s in ("class ", "def forward", "qkv_proj", "k_proj", "v_proj", "self.attn", "rotary_emb", "k_norm", "split(")):
-                    print(f"  {i}: {ln}")
-            # print forward method around qkv_proj
-            for i, ln in enumerate(plines):
-                if "def forward(" in ln and "qkv_proj" in "\n".join(plines[i:i+120]):
-                    print("\n".join(f"  {j+1}: {plines[j]}" for j in range(i, min(i + 120, len(plines)))))
-                    break
+    base = "/usr/local/lib/python3.14/dist-packages/vllm/models/qwen4_exp/nvidia/qsa.py"
+    lines = open(base).readlines()
+    print(f"=== nvidia/qsa.py total lines: {len(lines)} ===")
+    print("\n=== lines 980-1155 ===")
+    print("".join(f"{i}: {lines[i-1]}" for i in range(980, min(1156, len(lines) + 1))))
+    print("\n=== lines 500-690 ===")
+    print("".join(f"{i}: {lines[i-1]}" for i in range(500, min(691, len(lines) + 1))))

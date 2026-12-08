@@ -1,0 +1,294 @@
+{
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "gpu_total_gb": 95.03,
+ "bitpack_parity": {
+  "int4_max_diff": 0.011719,
+  "int8_max_diff": 0.00769
+ },
+ "real_vram_allocation": [
+  {
+   "total_tokens": 4096,
+   "native_bf16": {
+    "cuda_allocated_gb": 0.0781,
+    "tensor_nbytes_gb": 0.0781,
+    "bytes_per_tok": 20480.0
+   },
+   "native_int4_g64": {
+    "cuda_allocated_gb": 0.0208,
+    "tensor_nbytes_gb": 0.0208,
+    "bytes_per_tok": 5440.0
+   },
+   "kv_share_5keep_int4": {
+    "cuda_allocated_gb": 0.0104,
+    "tensor_nbytes_gb": 0.0104,
+    "bytes_per_tok": 2720.0
+   },
+   "xmla_5keep_int8": {
+    "cuda_allocated_gb": 0.0098,
+    "tensor_nbytes_gb": 0.0098,
+    "bytes_per_tok": 2580.0
+   },
+   "xmla_5keep_int4": {
+    "cuda_allocated_gb": 0.0052,
+    "tensor_nbytes_gb": 0.0052,
+    "bytes_per_tok": 1360.0
+   }
+  },
+  {
+   "total_tokens": 16384,
+   "native_bf16": {
+    "cuda_allocated_gb": 0.3125,
+    "tensor_nbytes_gb": 0.3125,
+    "bytes_per_tok": 20480.0
+   },
+   "native_int4_g64": {
+    "cuda_allocated_gb": 0.083,
+    "tensor_nbytes_gb": 0.083,
+    "bytes_per_tok": 5440.0
+   },
+   "kv_share_5keep_int4": {
+    "cuda_allocated_gb": 0.0415,
+    "tensor_nbytes_gb": 0.0415,
+    "bytes_per_tok": 2720.0
+   },
+   "xmla_5keep_int8": {
+    "cuda_allocated_gb": 0.0394,
+    "tensor_nbytes_gb": 0.0394,
+    "bytes_per_tok": 2580.0
+   },
+   "xmla_5keep_int4": {
+    "cuda_allocated_gb": 0.0208,
+    "tensor_nbytes_gb": 0.0208,
+    "bytes_per_tok": 1360.0
+   }
+  },
+  {
+   "total_tokens": 32768,
+   "native_bf16": {
+    "cuda_allocated_gb": 0.625,
+    "tensor_nbytes_gb": 0.625,
+    "bytes_per_tok": 20480.0
+   },
+   "native_int4_g64": {
+    "cuda_allocated_gb": 0.166,
+    "tensor_nbytes_gb": 0.166,
+    "bytes_per_tok": 5440.0
+   },
+   "kv_share_5keep_int4": {
+    "cuda_allocated_gb": 0.083,
+    "tensor_nbytes_gb": 0.083,
+    "bytes_per_tok": 2720.0
+   },
+   "xmla_5keep_int8": {
+    "cuda_allocated_gb": 0.0787,
+    "tensor_nbytes_gb": 0.0787,
+    "bytes_per_tok": 2580.0
+   },
+   "xmla_5keep_int4": {
+    "cuda_allocated_gb": 0.0415,
+    "tensor_nbytes_gb": 0.0415,
+    "bytes_per_tok": 1360.0
+   }
+  },
+  {
+   "total_tokens": 131072,
+   "native_bf16": {
+    "cuda_allocated_gb": 2.5,
+    "tensor_nbytes_gb": 2.5,
+    "bytes_per_tok": 20480.0
+   },
+   "native_int4_g64": {
+    "cuda_allocated_gb": 0.6641,
+    "tensor_nbytes_gb": 0.6641,
+    "bytes_per_tok": 5440.0
+   },
+   "kv_share_5keep_int4": {
+    "cuda_allocated_gb": 0.332,
+    "tensor_nbytes_gb": 0.332,
+    "bytes_per_tok": 2720.0
+   },
+   "xmla_5keep_int8": {
+    "cuda_allocated_gb": 0.3149,
+    "tensor_nbytes_gb": 0.3149,
+    "bytes_per_tok": 2580.0
+   },
+   "xmla_5keep_int4": {
+    "cuda_allocated_gb": 0.166,
+    "tensor_nbytes_gb": 0.166,
+    "bytes_per_tok": 1360.0
+   }
+  },
+  {
+   "total_tokens": 524288,
+   "native_bf16": {
+    "cuda_allocated_gb": 10.0,
+    "tensor_nbytes_gb": 10.0,
+    "bytes_per_tok": 20480.0
+   },
+   "native_int4_g64": {
+    "cuda_allocated_gb": 2.6562,
+    "tensor_nbytes_gb": 2.6562,
+    "bytes_per_tok": 5440.0
+   },
+   "kv_share_5keep_int4": {
+    "cuda_allocated_gb": 1.3281,
+    "tensor_nbytes_gb": 1.3281,
+    "bytes_per_tok": 2720.0
+   },
+   "xmla_5keep_int8": {
+    "cuda_allocated_gb": 1.2598,
+    "tensor_nbytes_gb": 1.2598,
+    "bytes_per_tok": 2580.0
+   },
+   "xmla_5keep_int4": {
+    "cuda_allocated_gb": 0.6641,
+    "tensor_nbytes_gb": 0.6641,
+    "bytes_per_tok": 1360.0
+   }
+  },
+  {
+   "total_tokens": 1048576,
+   "native_bf16": {
+    "cuda_allocated_gb": 20.0,
+    "tensor_nbytes_gb": 20.0,
+    "bytes_per_tok": 20480.0
+   },
+   "native_int4_g64": {
+    "cuda_allocated_gb": 5.3125,
+    "tensor_nbytes_gb": 5.3125,
+    "bytes_per_tok": 5440.0
+   },
+   "kv_share_5keep_int4": {
+    "cuda_allocated_gb": 2.6562,
+    "tensor_nbytes_gb": 2.6562,
+    "bytes_per_tok": 2720.0
+   },
+   "xmla_5keep_int8": {
+    "cuda_allocated_gb": 2.5195,
+    "tensor_nbytes_gb": 2.5195,
+    "bytes_per_tok": 2580.0
+   },
+   "xmla_5keep_int4": {
+    "cuda_allocated_gb": 1.3281,
+    "tensor_nbytes_gb": 1.3281,
+    "bytes_per_tok": 1360.0
+   }
+  }
+ ],
+ "capacity_24gb_kv_budget": {
+  "native_bf16": {
+   "bytes_per_tok": 20480.0,
+   "real_compression_x": 1.0,
+   "max_32k_seqs_in_24gb": 38,
+   "max_tokens_in_24gb_M": 1.26,
+   "gb_for_1M_tokens": 20.0
+  },
+  "native_int4_g64": {
+   "bytes_per_tok": 5440.0,
+   "real_compression_x": 3.76,
+   "max_32k_seqs_in_24gb": 144,
+   "max_tokens_in_24gb_M": 4.74,
+   "gb_for_1M_tokens": 5.312
+  },
+  "kv_share_5keep_int4": {
+   "bytes_per_tok": 2720.0,
+   "real_compression_x": 7.53,
+   "max_32k_seqs_in_24gb": 289,
+   "max_tokens_in_24gb_M": 9.47,
+   "gb_for_1M_tokens": 2.656
+  },
+  "xmla_5keep_int8": {
+   "bytes_per_tok": 2580.0,
+   "real_compression_x": 7.94,
+   "max_32k_seqs_in_24gb": 304,
+   "max_tokens_in_24gb_M": 9.99,
+   "gb_for_1M_tokens": 2.52
+  },
+  "xmla_5keep_int4": {
+   "bytes_per_tok": 1360.0,
+   "real_compression_x": 15.06,
+   "max_32k_seqs_in_24gb": 578,
+   "max_tokens_in_24gb_M": 18.95,
+   "gb_for_1M_tokens": 1.328
+  }
+ },
+ "decode_latency_10layers": [
+  {
+   "seq_len": 4096,
+   "batch": 1,
+   "native_bf16_ms": 0.2,
+   "kv_share_5keep_int4_ms": 0.624,
+   "xmla_5keep_int4_absorbed_ms": 1.701
+  },
+  {
+   "seq_len": 16384,
+   "batch": 1,
+   "native_bf16_ms": 0.524,
+   "kv_share_5keep_int4_ms": 1.821,
+   "xmla_5keep_int4_absorbed_ms": 1.703
+  },
+  {
+   "seq_len": 32768,
+   "batch": 1,
+   "native_bf16_ms": 0.746,
+   "kv_share_5keep_int4_ms": 4.176,
+   "xmla_5keep_int4_absorbed_ms": 2.12
+  },
+  {
+   "seq_len": 65536,
+   "batch": 1,
+   "native_bf16_ms": 1.206,
+   "kv_share_5keep_int4_ms": 9.041,
+   "xmla_5keep_int4_absorbed_ms": 5.652
+  },
+  {
+   "seq_len": 16384,
+   "batch": 8,
+   "native_bf16_ms": 1.897,
+   "kv_share_5keep_int4_ms": 19.278,
+   "xmla_5keep_int4_absorbed_ms": 22.578
+  },
+  {
+   "seq_len": 32768,
+   "batch": 8,
+   "native_bf16_ms": 3.704,
+   "kv_share_5keep_int4_ms": 39.909,
+   "xmla_5keep_int4_absorbed_ms": 46.787
+  }
+ ],
+ "adapter_file_mib": 50.15,
+ "live_real_packed_verify": [
+  {
+   "config": "baseline",
+   "real_packed_bytes": true,
+   "math": "24/25",
+   "math_acc": 0.96,
+   "long_kv": "20/20",
+   "long_kv_acc": 1.0
+  },
+  {
+   "config": "kv_share_5keep_int4_8x",
+   "real_packed_bytes": true,
+   "math": "23/25",
+   "math_acc": 0.92,
+   "long_kv": "20/20",
+   "long_kv_acc": 1.0
+  },
+  {
+   "config": "xmla_5keep_4x_int8_8x",
+   "real_packed_bytes": true,
+   "math": "21/25",
+   "math_acc": 0.84,
+   "long_kv": "20/20",
+   "long_kv_acc": 1.0
+  },
+  {
+   "config": "xmla_5keep_4x_int4_16x",
+   "real_packed_bytes": true,
+   "math": "21/25",
+   "math_acc": 0.84,
+   "long_kv": "20/20",
+   "long_kv_acc": 1.0
+  }
+ ]
+}
